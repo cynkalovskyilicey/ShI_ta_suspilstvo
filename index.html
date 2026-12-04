@@ -1,0 +1,592 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+
+<title>ШІ та суспільство | Інтерактивний курс</title>
+
+<style>
+:root {
+    --bg: #07111f;
+    --card: #101e32;
+    --card-hover: #172a45;
+    --blue: #2389ff;
+    --cyan: #43d5ff;
+    --text: #edf5ff;
+    --muted: #9aadc5;
+    --border: rgba(87, 158, 255, 0.17);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 5%, rgba(0, 110, 255, 0.16), transparent 30%),
+        radial-gradient(circle at 90% 35%, rgba(0, 190, 255, 0.10), transparent 28%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(7, 17, 31, 0.85);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: linear-gradient(135deg, #1269d9, #13b9e8);
+    box-shadow: 0 0 22px rgba(35, 137, 255, 0.4);
+}
+
+.header-link {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.header-link:hover {
+    color: var(--cyan);
+}
+
+/* HERO */
+
+.hero {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 25px 55px;
+    text-align: center;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid rgba(67, 213, 255, 0.3);
+    border-radius: 30px;
+    color: var(--cyan);
+    background: rgba(35, 137, 255, 0.08);
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 23px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #69caff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    max-width: 720px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 23px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1674ed, #08a9db);
+    color: white;
+    box-shadow: 0 5px 22px rgba(35, 137, 255, 0.25);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 28px rgba(35, 137, 255, 0.45);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+}
+
+.btn-secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+/* INFO */
+
+.info {
+    max-width: 1100px;
+    margin: 0 auto 55px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.info-item {
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(16, 30, 50, 0.7);
+    text-align: center;
+}
+
+.info-icon {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.info-item strong {
+    display: block;
+    font-size: 16px;
+}
+
+.info-item span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* LESSONS */
+
+.lessons {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 25px 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.lesson-card {
+    position: relative;
+    min-height: 190px;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #12233a, #0d192b);
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.lesson-card::before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(35, 137, 255, 0.08);
+    right: -45px;
+    bottom: -55px;
+    transition: 0.3s;
+}
+
+.lesson-card:hover {
+    transform: translateY(-6px);
+    background: var(--card-hover);
+    border-color: rgba(67, 213, 255, 0.65);
+    box-shadow: 0 8px 30px rgba(0, 110, 255, 0.15);
+}
+
+.lesson-card:hover::before {
+    background: rgba(35, 137, 255, 0.2);
+}
+
+.lesson-number {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.lesson-icon {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.lesson-card h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.lesson-bottom {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.lesson-card:hover .lesson-bottom {
+    color: var(--cyan);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 27px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--cyan);
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .lesson-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .header-link {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .lesson-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+    }
+
+    .lesson-card {
+        padding: 16px;
+        min-height: 175px;
+    }
+
+    .lesson-card h3 {
+        font-size: 14px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 370px) {
+    .lesson-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">✦</div>
+        <span>ШІ та суспільство</span>
+    </div>
+
+    <a class="header-link"
+       href="https://ai-mnp.fractal.partners/"
+       target="_blank"
+       rel="noopener">
+        Електронний посібник ↗
+    </a>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-label">
+        ІНТЕРАКТИВНИЙ НАВЧАЛЬНИЙ ПРОСТІР
+    </div>
+
+    <h1>Штучний інтелект<br>і суспільство</h1>
+
+    <p>
+        Досліджуй можливості штучного інтелекту,
+        експериментуй із сучасними інструментами,
+        розвивай критичне мислення та створюй власні
+        цифрові проєкти.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#lessons" class="btn btn-primary">
+            Перейти до уроків ↓
+        </a>
+
+        <a href="https://ai-mnp.fractal.partners/"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-secondary">
+            📖 Електронний посібник
+        </a>
+    </div>
+
+</section>
+
+<section class="info">
+
+    <div class="info-item">
+        <div class="info-icon">📚</div>
+        <strong>16 уроків</strong>
+        <span>Навчальний курс</span>
+    </div>
+
+    <div class="info-item">
+        <div class="info-icon">⚡</div>
+        <strong>Практика</strong>
+        <span>Інтерактивні завдання</span>
+    </div>
+
+    <div class="info-item">
+        <div class="info-icon">💡</div>
+        <strong>Творчість</strong>
+        <span>Власні цифрові продукти</span>
+    </div>
+
+</section>
+
+<section class="lessons" id="lessons">
+
+    <div class="section-heading">
+        <h2>Навчальні модулі</h2>
+        <p>
+            Обирай урок та переходь до навчання
+        </p>
+    </div>
+
+    <div class="lesson-grid">
+
+        <a href="lessons/lesson-01.html" class="lesson-card">
+            <div class="lesson-number">УРОК 01</div>
+            <div class="lesson-icon">🤖</div>
+            <h3>Штучний інтелект у нашому житті. Хто керує нашими рекомендаціями</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-02.html" class="lesson-card">
+            <div class="lesson-number">УРОК 02</div>
+            <div class="lesson-icon">🧠</div>
+            <h3>Урок 2</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-03.html" class="lesson-card">
+            <div class="lesson-number">УРОК 03</div>
+            <div class="lesson-icon">💬</div>
+            <h3>Урок 3</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-04.html" class="lesson-card">
+            <div class="lesson-number">УРОК 04</div>
+            <div class="lesson-icon">✍️</div>
+            <h3>Урок 4</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-05.html" class="lesson-card">
+            <div class="lesson-number">УРОК 05</div>
+            <div class="lesson-icon">🎯</div>
+            <h3>Урок 5</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-06.html" class="lesson-card">
+            <div class="lesson-number">УРОК 06</div>
+            <div class="lesson-icon">📝</div>
+            <h3>Урок 6</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-07.html" class="lesson-card">
+            <div class="lesson-number">УРОК 07</div>
+            <div class="lesson-icon">🎨</div>
+            <h3>Урок 7</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-08.html" class="lesson-card">
+            <div class="lesson-number">УРОК 08</div>
+            <div class="lesson-icon">🔎</div>
+            <h3>Урок 8</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-09.html" class="lesson-card">
+            <div class="lesson-number">УРОК 09</div>
+            <div class="lesson-icon">📊</div>
+            <h3>Урок 9</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-10.html" class="lesson-card">
+            <div class="lesson-number">УРОК 10</div>
+            <div class="lesson-icon">🖼️</div>
+            <h3>Урок 10</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-11.html" class="lesson-card">
+            <div class="lesson-number">УРОК 11</div>
+            <div class="lesson-icon">🌐</div>
+            <h3>Урок 11</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-12.html" class="lesson-card">
+            <div class="lesson-number">УРОК 12</div>
+            <div class="lesson-icon">🎬</div>
+            <h3>Урок 12</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-13.html" class="lesson-card">
+            <div class="lesson-number">УРОК 13</div>
+            <div class="lesson-icon">👥</div>
+            <h3>Урок 13</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-14.html" class="lesson-card">
+            <div class="lesson-number">УРОК 14</div>
+            <div class="lesson-icon">⚖️</div>
+            <h3>Урок 14</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-15.html" class="lesson-card">
+            <div class="lesson-number">УРОК 15</div>
+            <div class="lesson-icon">🛡️</div>
+            <h3>Урок 15</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+        <a href="lessons/lesson-16.html" class="lesson-card">
+            <div class="lesson-number">УРОК 16</div>
+            <div class="lesson-icon">🚀</div>
+            <h3>Урок 16</h3>
+            <div class="lesson-bottom">Перейти до уроку →</div>
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>
+        Інтерактивний курс «ШІ та суспільство»
+    </p>
+    <p style="margin-top: 5px;">
+        <a href="https://ai-mnp.fractal.partners/"
+           target="_blank"
+           rel="noopener">
+            Основний електронний посібник
+        </a>
+    </p>
+    <p style="margin-top: 10px;">
+        © 2026 Кабінет інформатики
+    </p>
+</footer>
+
+</body>
+</html>
