@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
+
 <title>Урок 01 | ШІ та суспільство</title>
 
 <style>
 :root {
     --bg: #071225;
-    --bg2: #0b1b35;
-    --card: rgba(16, 37, 67, 0.88);
+    --card: rgba(16, 37, 67, 0.9);
     --border: rgba(100, 170, 255, 0.2);
     --blue: #3b82f6;
     --cyan: #38bdf8;
@@ -32,13 +32,13 @@ html {
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     background:
-        radial-gradient(circle at 15% 10%, rgba(30, 100, 200, 0.18), transparent 30%),
-        radial-gradient(circle at 85% 35%, rgba(0, 160, 220, 0.12), transparent 30%),
+        radial-gradient(circle at 15% 10%, rgba(30,100,200,.18), transparent 30%),
+        radial-gradient(circle at 85% 35%, rgba(0,160,220,.12), transparent 30%),
         var(--bg);
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.55;
 }
 
 a {
@@ -51,13 +51,13 @@ a:hover {
 }
 
 .container {
-    width: min(1100px, 92%);
+    width: min(1050px, 92%);
     margin: auto;
 }
 
 header {
     border-bottom: 1px solid var(--border);
-    background: rgba(5, 15, 31, 0.85);
+    background: rgba(5,15,31,.9);
     position: sticky;
     top: 0;
     z-index: 10;
@@ -65,7 +65,7 @@ header {
 }
 
 .header-inner {
-    min-height: 65px;
+    min-height: 62px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -79,160 +79,149 @@ header {
 }
 
 .header-link {
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .hero {
-    padding: 65px 0 45px;
+    padding: 55px 0 35px;
     text-align: center;
 }
 
 .label {
     display: inline-block;
-    padding: 6px 14px;
+    padding: 5px 13px;
     border: 1px solid var(--border);
     border-radius: 30px;
     color: var(--cyan);
-    font-size: 13px;
-    margin-bottom: 15px;
-    background: rgba(30, 100, 200, 0.1);
+    font-size: 12px;
+    margin-bottom: 13px;
+    background: rgba(30,100,200,.1);
 }
 
 h1 {
-    font-size: clamp(30px, 5vw, 48px);
+    font-size: clamp(29px, 5vw, 46px);
     line-height: 1.2;
     margin: 10px 0;
 }
 
 .hero p {
-    max-width: 750px;
-    margin: 15px auto;
+    max-width: 680px;
+    margin: 10px auto;
     color: var(--muted);
-    font-size: 17px;
 }
 
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
-    margin-top: 25px;
+    gap: 10px;
+    margin-top: 22px;
 }
 
 .btn {
     display: inline-block;
     border: none;
-    border-radius: 10px;
-    padding: 11px 20px;
-    background: linear-gradient(135deg, #2563eb, #0891b2);
+    border-radius: 9px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg,#2563eb,#0891b2);
     color: white;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    transition: .2s;
 }
 
 .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 22px rgba(56, 189, 248, 0.25);
+    box-shadow: 0 5px 20px rgba(56,189,248,.22);
     text-decoration: none;
 }
 
 .btn.secondary {
-    background: rgba(40, 75, 120, 0.55);
+    background: rgba(40,75,120,.55);
     border: 1px solid var(--border);
 }
 
 .btn:disabled {
-    opacity: 0.5;
+    opacity: .5;
     cursor: not-allowed;
-    transform: none;
 }
 
 .hero-info {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-top: 35px;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-top: 28px;
 }
 
 .info-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
+    border-radius: 12px;
+    padding: 13px;
 }
 
 .info-card strong {
     display: block;
-    font-size: 22px;
+    font-size: 21px;
     color: var(--cyan);
 }
 
 .info-card span {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .section {
-    margin: 35px 0;
-    padding: 28px;
+    margin: 28px 0;
+    padding: 25px;
     border: 1px solid var(--border);
-    border-radius: 18px;
+    border-radius: 16px;
     background: var(--card);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.13);
+    box-shadow: 0 8px 28px rgba(0,0,0,.12);
 }
 
 .section h2 {
-    font-size: 25px;
-    margin: 0 0 8px;
+    font-size: 23px;
+    margin: 0 0 5px;
 }
 
 .section-intro {
     color: var(--muted);
-    margin-top: 0;
+    margin: 0 0 18px;
+    font-size: 14px;
 }
 
 h3 {
     color: #c6e6ff;
-    margin-top: 25px;
-}
-
-.theory-box {
-    background: rgba(30, 100, 200, 0.12);
-    border-left: 3px solid var(--cyan);
-    padding: 15px 18px;
-    border-radius: 8px;
-    margin: 18px 0;
-}
-
-.warning-box {
-    background: rgba(245, 158, 11, 0.09);
-    border-left: 3px solid #fbbf24;
-    padding: 14px 18px;
-    border-radius: 8px;
-    margin: 18px 0;
-    color: #fce7b2;
+    margin: 18px 0 8px;
+    font-size: 17px;
 }
 
 .task {
-    background: rgba(5, 18, 38, 0.55);
+    background: rgba(5,18,38,.55);
     border: 1px solid var(--border);
-    padding: 20px;
-    border-radius: 13px;
-    margin-top: 18px;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
 }
 
 .task-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     color: white;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
+}
+
+.task > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 5px 0 12px;
 }
 
 .question {
-    padding: 14px 0;
-    border-bottom: 1px solid rgba(100, 170, 255, 0.13);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(100,170,255,.13);
 }
 
 .question:last-child {
@@ -240,8 +229,8 @@ h3 {
 }
 
 .question p {
-    margin: 0 0 10px;
-    font-weight: bold;
+    margin: 0 0 8px;
+    font-weight: 600;
 }
 
 select,
@@ -249,7 +238,7 @@ input[type="text"],
 textarea {
     width: 100%;
     max-width: 550px;
-    padding: 11px 13px;
+    padding: 10px 12px;
     background: #102542;
     color: white;
     border: 1px solid #355477;
@@ -260,7 +249,7 @@ textarea {
 
 textarea {
     max-width: 100%;
-    min-height: 85px;
+    min-height: 75px;
     resize: vertical;
 }
 
@@ -273,20 +262,20 @@ input:focus {
 
 .option-list {
     display: grid;
-    gap: 9px;
-    margin: 10px 0;
+    gap: 7px;
+    margin: 9px 0;
 }
 
 .option {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    background: rgba(30, 60, 100, 0.3);
-    border: 1px solid rgba(100, 170, 255, 0.12);
+    gap: 9px;
+    padding: 9px 11px;
+    background: rgba(30,60,100,.3);
+    border: 1px solid rgba(100,170,255,.12);
     border-radius: 8px;
     cursor: pointer;
-    font-weight: normal;
+    font-size: 14px;
 }
 
 .option:hover {
@@ -294,14 +283,14 @@ input:focus {
 }
 
 .option input {
-    margin-top: 5px;
+    margin-top: 4px;
     accent-color: var(--blue);
 }
 
 .feedback {
     display: none;
-    padding: 12px 15px;
-    margin-top: 14px;
+    padding: 12px 14px;
+    margin-top: 13px;
     border-radius: 8px;
     font-size: 14px;
 }
@@ -309,57 +298,97 @@ input:focus {
 .feedback.success {
     display: block;
     color: #bbf7d0;
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(74, 222, 128, 0.3);
+    background: rgba(34,197,94,.12);
+    border: 1px solid rgba(74,222,128,.3);
 }
 
 .feedback.error {
     display: block;
     color: #fecdd3;
-    background: rgba(244, 63, 94, 0.1);
-    border: 1px solid rgba(251, 113, 133, 0.3);
+    background: rgba(244,63,94,.1);
+    border: 1px solid rgba(251,113,133,.3);
 }
 
-.result {
-    margin-top: 15px;
-    font-weight: bold;
-    color: var(--cyan);
+.theory-box {
+    background: rgba(30,100,200,.12);
+    border-left: 3px solid var(--cyan);
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin: 13px 0;
+    font-size: 14px;
+}
+
+.warning-box {
+    background: rgba(245,158,11,.09);
+    border-left: 3px solid #fbbf24;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin: 13px 0;
+    color: #fce7b2;
+    font-size: 13px;
 }
 
 .timeline-row {
     display: grid;
-    grid-template-columns: 1fr 180px;
-    gap: 15px;
+    grid-template-columns: 1fr 145px;
+    gap: 12px;
     align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(100, 170, 255, 0.12);
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(100,170,255,.12);
+    font-size: 14px;
 }
 
 .timeline-row select {
-    max-width: 180px;
+    max-width: 145px;
 }
 
-.practice-step {
-    padding: 15px 0;
-    border-bottom: 1px solid rgba(100, 170, 255, 0.12);
+.practice-question {
+    padding: 15px;
+    background: rgba(5,18,38,.45);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 12px 0;
 }
 
-.practice-step:last-child {
-    border-bottom: none;
+.practice-question > p {
+    font-weight: 600;
+    margin: 0 0 9px;
+}
+
+.practice-question .option-list {
+    margin-bottom: 0;
+}
+
+.practice-result {
+    display: none;
+    margin-top: 18px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(30,100,200,.12);
+}
+
+.practice-result h3 {
+    margin-top: 0;
+}
+
+.practice-result p {
+    margin: 7px 0;
+    font-size: 14px;
 }
 
 .test-question {
-    padding: 17px 0;
-    border-bottom: 1px solid rgba(100, 170, 255, 0.14);
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(100,170,255,.14);
 }
 
 .test-question p {
-    font-weight: bold;
-    margin: 0 0 10px;
+    font-weight: 600;
+    margin: 0 0 9px;
 }
 
 .test-question .option {
-    margin-bottom: 7px;
+    margin-bottom: 6px;
 }
 
 .test-explanation {
@@ -374,39 +403,40 @@ input:focus {
 }
 
 .progress-wrap {
-    height: 8px;
+    height: 7px;
     background: #1c3454;
     border-radius: 10px;
     overflow: hidden;
-    margin: 15px 0;
+    margin: 14px 0 8px;
 }
 
 .progress {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #2563eb, #38bdf8);
-    transition: width 0.3s;
+    background: linear-gradient(90deg,#2563eb,#38bdf8);
+    transition: width .3s;
 }
 
 footer {
     text-align: center;
-    padding: 35px 15px;
+    padding: 30px 15px;
     color: #8298b5;
-    font-size: 13px;
+    font-size: 12px;
 }
 
-@media (max-width: 650px) {
+@media(max-width:650px) {
     .hero-info {
         grid-template-columns: 1fr;
+        gap: 8px;
     }
 
     .section {
-        padding: 19px;
+        padding: 17px;
     }
 
     .timeline-row {
         grid-template-columns: 1fr;
-        gap: 7px;
+        gap: 6px;
     }
 
     .timeline-row select {
@@ -415,7 +445,15 @@ footer {
 
     .header-inner {
         flex-wrap: wrap;
-        padding: 12px 0;
+        padding: 11px 0;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .header-link {
+        font-size: 12px;
     }
 }
 </style>
@@ -425,7 +463,7 @@ footer {
 
 <header>
     <div class="container header-inner">
-        <a class="logo" href="../index.html">ШІ та суспільство</a>
+        <a class="logo" href="index.html">ШІ та суспільство</a>
         <a class="header-link" href="https://ai-mnp.fractal.partners/" target="_blank" rel="noopener">
             Електронний посібник ↗
         </a>
@@ -439,14 +477,13 @@ footer {
     <h1>Штучний інтелект у нашому житті</h1>
     <p>Хто керує нашими рекомендаціями?</p>
     <p>
-        Дізнайся, як працює штучний інтелект, де він використовується
-        та чому смартфон може пропонувати саме той контент, який тебе цікавить.
+        Досліди, як ШІ аналізує наші дії та чому пропонує певний контент.
     </p>
 
     <div class="hero-buttons">
         <a href="#exercises" class="btn">Почати вправи</a>
         <a href="https://ai-mnp.fractal.partners/" target="_blank" rel="noopener"
-           class="btn secondary">Відкрити посібник</a>
+           class="btn secondary">Електронний посібник</a>
     </div>
 
     <div class="hero-info">
@@ -456,7 +493,7 @@ footer {
         </div>
         <div class="info-card">
             <strong>1</strong>
-            <span>практична робота</span>
+            <span>опитування</span>
         </div>
         <div class="info-card">
             <strong>10</strong>
@@ -465,19 +502,14 @@ footer {
     </div>
 </section>
 
+<!-- ІНТЕРАКТИВНІ ВПРАВИ -->
+
 <section class="section" id="exercises">
     <h2>Інтерактивна лабораторія</h2>
-    <p class="section-intro">
-        Виконай завдання, перевір відповіді та дізнайся більше про штучний інтелект.
-    </p>
+    <p class="section-intro">Виконай завдання та перевір свої знання.</p>
 
-    <!-- ВПРАВА 1 -->
     <div class="task">
-        <div class="task-title">Вправа 1. Розпізнай штучний інтелект</div>
-        <p>
-            Визнач, до якого типу належать наведені приклади.
-            Обери найвідповідніший варіант.
-        </p>
+        <div class="task-title">Вправа 1. Розпізнай тип ШІ</div>
 
         <div class="question">
             <p>1. Google Translate автоматично перекладає текст.</p>
@@ -490,7 +522,7 @@ footer {
         </div>
 
         <div class="question">
-            <p>2. Spotify аналізує музичні вподобання та рекомендує пісні.</p>
+            <p>2. Spotify рекомендує музику за вподобаннями.</p>
             <select id="type2">
                 <option value="">Обери відповідь</option>
                 <option value="narrow">Вузький ШІ</option>
@@ -500,7 +532,7 @@ footer {
         </div>
 
         <div class="question">
-            <p>3. ChatGPT створює нове оповідання за текстовим запитом.</p>
+            <p>3. ChatGPT створює оповідання за запитом.</p>
             <select id="type3">
                 <option value="">Обери відповідь</option>
                 <option value="narrow">Вузький ШІ</option>
@@ -510,7 +542,7 @@ footer {
         </div>
 
         <div class="question">
-            <p>4. Універсальна система, яка може виконувати будь-які інтелектуальні завдання на рівні людини.</p>
+            <p>4. Універсальна система, здатна виконувати різні інтелектуальні завдання на рівні людини.</p>
             <select id="type4">
                 <option value="">Обери відповідь</option>
                 <option value="narrow">Вузький ШІ</option>
@@ -523,103 +555,84 @@ footer {
         <div id="typesFeedback" class="feedback"></div>
     </div>
 
-    <!-- ВПРАВА 2 -->
     <div class="task">
         <div class="task-title">Вправа 2. Історія штучного інтелекту</div>
-        <p>
-            Розташуй події в правильній хронологічній послідовності.
-            Для кожної події обери її порядковий номер.
-        </p>
+        <p>Розташуй події від найдавнішої до найновішої.</p>
 
         <div id="timeline">
             <div class="timeline-row">
-                <span>Питання Алана Тюрінга: «Чи можуть машини думати?»</span>
+                <span>Алан Тюрінг ставить питання: «Чи можуть машини думати?»</span>
                 <select data-correct="1">
                     <option value="">Порядок</option>
-                    <option value="1">1</option><option value="2">2</option>
-                    <option value="3">3</option><option value="4">4</option>
-                    <option value="5">5</option><option value="6">6</option>
-                    <option value="7">7</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option><option>7</option>
                 </select>
             </div>
             <div class="timeline-row">
                 <span>Дартмутська конференція та поява терміна «ШІ»</span>
                 <select data-correct="2">
                     <option value="">Порядок</option>
-                    <option value="1">1</option><option value="2">2</option>
-                    <option value="3">3</option><option value="4">4</option>
-                    <option value="5">5</option><option value="6">6</option>
-                    <option value="7">7</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option><option>7</option>
                 </select>
             </div>
             <div class="timeline-row">
-                <span>Перемога комп'ютера Deep Blue над Гаррі Каспаровим</span>
+                <span>Комп'ютер Deep Blue перемагає Гаррі Каспарова</span>
                 <select data-correct="3">
                     <option value="">Порядок</option>
-                    <option value="1">1</option><option value="2">2</option>
-                    <option value="3">3</option><option value="4">4</option>
-                    <option value="5">5</option><option value="6">6</option>
-                    <option value="7">7</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option><option>7</option>
                 </select>
             </div>
             <div class="timeline-row">
                 <span>Революція глибокого навчання — AlexNet</span>
                 <select data-correct="4">
                     <option value="">Порядок</option>
-                    <option value="1">1</option><option value="2">2</option>
-                    <option value="3">3</option><option value="4">4</option>
-                    <option value="5">5</option><option value="6">6</option>
-                    <option value="7">7</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option><option>7</option>
                 </select>
             </div>
             <div class="timeline-row">
-                <span>Перемога AlphaGo над чемпіоном світу з Ґо</span>
+                <span>AlphaGo перемагає чемпіона світу з Ґо</span>
                 <select data-correct="5">
                     <option value="">Порядок</option>
-                    <option value="1">1</option><option value="2">2</option>
-                    <option value="3">3</option><option value="4">4</option>
-                    <option value="5">5</option><option value="6">6</option>
-                    <option value="7">7</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option><option>7</option>
                 </select>
             </div>
             <div class="timeline-row">
                 <span>Поширення генеративного ШІ: ChatGPT, Midjourney, DALL·E</span>
                 <select data-correct="6">
                     <option value="">Порядок</option>
-                    <option value="1">1</option><option value="2">2</option>
-                    <option value="3">3</option><option value="4">4</option>
-                    <option value="5">5</option><option value="6">6</option>
-                    <option value="7">7</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option><option>7</option>
                 </select>
             </div>
             <div class="timeline-row">
-                <span>Поява систем ШІ, здатних створювати реалістичне відео за запитом</span>
+                <span>Поява систем для створення реалістичного відео за запитом</span>
                 <select data-correct="7">
                     <option value="">Порядок</option>
-                    <option value="1">1</option><option value="2">2</option>
-                    <option value="3">3</option><option value="4">4</option>
-                    <option value="5">5</option><option value="6">6</option>
-                    <option value="7">7</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6</option><option>7</option>
                 </select>
             </div>
         </div>
 
-        <button class="btn" onclick="checkTimeline()">Перевірити послідовність</button>
+        <button class="btn" onclick="checkTimeline()">Перевірити</button>
         <div id="timelineFeedback" class="feedback"></div>
     </div>
 
-    <!-- ВПРАВА 3 -->
     <div class="task">
         <div class="task-title">Вправа 3. Де працює ШІ?</div>
-        <p>Поєднай сферу діяльності з прикладом використання штучного інтелекту.</p>
+        <p>Добери приклад до кожної сфери.</p>
 
         <div class="question">
             <p>1. Медицина</p>
             <select id="field1">
                 <option value="">Обери приклад</option>
-                <option value="a">Виявлення підозрілих банківських транзакцій</option>
+                <option value="a">Банківські транзакції</option>
                 <option value="b">Аналіз медичних зображень</option>
-                <option value="c">Моніторинг стану посівів</option>
+                <option value="c">Моніторинг посівів</option>
                 <option value="d">Виявлення мережевих загроз</option>
                 <option value="e">Адаптація навчальних матеріалів</option>
             </select>
@@ -629,9 +642,9 @@ footer {
             <p>2. Фінанси</p>
             <select id="field2">
                 <option value="">Обери приклад</option>
-                <option value="a">Виявлення підозрілих банківських транзакцій</option>
+                <option value="a">Банківські транзакції</option>
                 <option value="b">Аналіз медичних зображень</option>
-                <option value="c">Моніторинг стану посівів</option>
+                <option value="c">Моніторинг посівів</option>
                 <option value="d">Виявлення мережевих загроз</option>
                 <option value="e">Адаптація навчальних матеріалів</option>
             </select>
@@ -641,9 +654,9 @@ footer {
             <p>3. Агрокультура</p>
             <select id="field3">
                 <option value="">Обери приклад</option>
-                <option value="a">Виявлення підозрілих банківських транзакцій</option>
+                <option value="a">Банківські транзакції</option>
                 <option value="b">Аналіз медичних зображень</option>
-                <option value="c">Моніторинг стану посівів</option>
+                <option value="c">Моніторинг посівів</option>
                 <option value="d">Виявлення мережевих загроз</option>
                 <option value="e">Адаптація навчальних матеріалів</option>
             </select>
@@ -653,9 +666,9 @@ footer {
             <p>4. Кібербезпека</p>
             <select id="field4">
                 <option value="">Обери приклад</option>
-                <option value="a">Виявлення підозрілих банківських транзакцій</option>
+                <option value="a">Банківські транзакції</option>
                 <option value="b">Аналіз медичних зображень</option>
-                <option value="c">Моніторинг стану посівів</option>
+                <option value="c">Моніторинг посівів</option>
                 <option value="d">Виявлення мережевих загроз</option>
                 <option value="e">Адаптація навчальних матеріалів</option>
             </select>
@@ -665,9 +678,9 @@ footer {
             <p>5. Освіта</p>
             <select id="field5">
                 <option value="">Обери приклад</option>
-                <option value="a">Виявлення підозрілих банківських транзакцій</option>
+                <option value="a">Банківські транзакції</option>
                 <option value="b">Аналіз медичних зображень</option>
-                <option value="c">Моніторинг стану посівів</option>
+                <option value="c">Моніторинг посівів</option>
                 <option value="d">Виявлення мережевих загроз</option>
                 <option value="e">Адаптація навчальних матеріалів</option>
             </select>
@@ -677,51 +690,40 @@ footer {
         <div id="fieldsFeedback" class="feedback"></div>
     </div>
 
-    <!-- ВПРАВА 4 -->
     <div class="task">
         <div class="task-title">Вправа 4. Детектив рекомендацій</div>
-        <p>
-            Уяви, що алгоритм аналізує поведінку користувача.
-            Прочитай історію та спрогнозуй, що він може запропонувати.
-        </p>
 
         <div class="theory-box">
-            <strong>Історія користувача:</strong>
-            <ul>
-                <li>Переглянув п'ять відео про футбол.</li>
-                <li>Двічі переслав друзям гумористичні ролики.</li>
-                <li>Шукав інформацію про навушники.</li>
-                <li>Швидко пропускав відео про кулінарію.</li>
-            </ul>
+            Користувач переглянув п'ять відео про футбол, переслав друзям два гумористичні ролики, шукав навушники та пропускав відео про кулінарію.
         </div>
 
         <div class="question">
-            <p>1. Яку тематику відео алгоритм може запропонувати найчастіше?</p>
+            <p>1. Яку тематику алгоритм може пропонувати частіше?</p>
             <select id="detective1">
                 <option value="">Обери відповідь</option>
-                <option value="a">Футбол і спортивні події</option>
-                <option value="b">Кулінарні рецепти</option>
-                <option value="c">Відео про садівництво</option>
+                <option value="a">Футбол і спорт</option>
+                <option value="b">Кулінарія</option>
+                <option value="c">Садівництво</option>
             </select>
         </div>
 
         <div class="question">
-            <p>2. Які дії користувача могли стати сигналами для алгоритму?</p>
+            <p>2. Які дії можуть бути сигналами для алгоритму?</p>
             <select id="detective2">
                 <option value="">Обери відповідь</option>
                 <option value="a">Тільки час доби</option>
-                <option value="b">Перегляди, пошук, поширення та пропуск відео</option>
-                <option value="c">Колір екрана смартфона</option>
+                <option value="b">Перегляди, пошук, поширення та пропуски</option>
+                <option value="c">Колір екрана</option>
             </select>
         </div>
 
         <div class="question">
-            <p>3. Чи гарантує алгоритм, що наступне відео точно сподобається користувачу?</p>
+            <p>3. Чи гарантує алгоритм, що наступне відео сподобається?</p>
             <select id="detective3">
                 <option value="">Обери відповідь</option>
                 <option value="a">Так, завжди</option>
-                <option value="b">Так, якщо користувач переглянув п'ять відео</option>
-                <option value="c">Ні, це лише прогноз на основі наявних даних</option>
+                <option value="b">Так, після п'яти переглядів</option>
+                <option value="c">Ні, це лише прогноз</option>
             </select>
         </div>
 
@@ -730,93 +732,116 @@ footer {
     </div>
 </section>
 
-<!-- ПРАКТИКУМ -->
+<!-- ОПИТУВАННЯ -->
+
 <section class="section" id="practice">
-    <h2>Практикум «Хто я для алгоритму?»</h2>
+    <h2>Опитування «Хто я для алгоритму?»</h2>
     <p class="section-intro">
-        Досліди рекомендації, які пропонує тобі соціальна мережа або відеоплатформа.
+        Досліди власну стрічку рекомендацій. Відповідай на запитання за спостереженнями.
     </p>
 
-    <div class="theory-box">
-        <strong>Мета роботи:</strong>
-        з'ясувати, як цифрові дії користувача можуть впливати на рекомендації алгоритмів.
-    </div>
-
     <div class="warning-box">
-        <strong>Безпека:</strong> не потрібно змінювати налаштування акаунта,
-        спеціально лайкати небажаний контент або публікувати особисті дані.
-        Не вставляй сюди паролі, посилання на приватні профілі чи особисту інформацію.
-        Твої відповіді залишаються в цій сторінці та нікуди не надсилаються.
+        Не вказуй ім'я, пароль, адресу чи інші особисті дані. Можеш обрати навчальний приклад замість власного акаунта.
     </div>
 
-    <div class="practice-step">
-        <h3>Крок 1. Спостереження</h3>
-        <p>
-            Відкрий розділ рекомендацій у соціальній мережі або відеоплатформі.
-            Переглянь приблизно 15–20 рекомендацій.
-        </p>
-        <p>Якщо не хочеш аналізувати власний акаунт, використовуй навчальний приклад.</p>
+    <div class="practice-question">
+        <p>1. Яку платформу ти аналізуєш?</p>
+        <div class="option-list">
+            <label class="option"><input type="radio" name="platform" value="TikTok"> TikTok</label>
+            <label class="option"><input type="radio" name="platform" value="Instagram"> Instagram</label>
+            <label class="option"><input type="radio" name="platform" value="YouTube"> YouTube</label>
+            <label class="option"><input type="radio" name="platform" value="Spotify"> Spotify</label>
+            <label class="option"><input type="radio" name="platform" value="Навчальний приклад"> Навчальний приклад</label>
+        </div>
     </div>
 
-    <div class="practice-step">
-        <h3>Крок 2. Аналіз тематики</h3>
-        <p>Які три теми найчастіше зустрічаються у твоїх рекомендаціях?</p>
-        <textarea id="practiceTopics" placeholder="Наприклад: спорт, музика, гумор..."></textarea>
+    <div class="practice-question">
+        <p>2. Які теми найчастіше трапляються в рекомендаціях?</p>
+        <div class="option-list">
+            <label class="option"><input type="checkbox" name="topics" value="Музика"> Музика</label>
+            <label class="option"><input type="checkbox" name="topics" value="Спорт"> Спорт</label>
+            <label class="option"><input type="checkbox" name="topics" value="Ігри"> Ігри</label>
+            <label class="option"><input type="checkbox" name="topics" value="Гумор"> Гумор і розваги</label>
+            <label class="option"><input type="checkbox" name="topics" value="Навчання"> Навчання</label>
+            <label class="option"><input type="checkbox" name="topics" value="Інше"> Інше</label>
+        </div>
     </div>
 
-    <div class="practice-step">
-        <h3>Крок 3. Аналіз інтересів</h3>
-        <p>Які рекомендації справді відповідають твоїм інтересам?</p>
-        <textarea id="practiceInterests" placeholder="Опиши, які рекомендації тобі цікаві та чому..."></textarea>
+    <div class="practice-question">
+        <p>3. Наскільки рекомендації відповідають твоїм інтересам?</p>
+        <div class="option-list">
+            <label class="option"><input type="radio" name="match" value="Переважно відповідають"> Переважно відповідають</label>
+            <label class="option"><input type="radio" name="match" value="Частково відповідають"> Частково відповідають</label>
+            <label class="option"><input type="radio" name="match" value="Переважно не відповідають"> Переважно не відповідають</label>
+            <label class="option"><input type="radio" name="match" value="Важко сказати"> Важко сказати</label>
+        </div>
     </div>
 
-    <div class="practice-step">
-        <h3>Крок 4. Невідповідна рекомендація</h3>
-        <p>Згадай одну рекомендацію, яка тобі нецікава. Чому алгоритм міг її показати?</p>
-        <textarea id="practiceMistake" placeholder="Можливо, алгоритм врахував схожі інтереси, попередні перегляди або інші сигнали..."></textarea>
+    <div class="practice-question">
+        <p>4. Що ти найчастіше робиш із контентом?</p>
+        <div class="option-list">
+            <label class="option"><input type="radio" name="behavior" value="Дивлюся до кінця"> Дивлюся до кінця</label>
+            <label class="option"><input type="radio" name="behavior" value="Швидко переглядаю"> Швидко переглядаю</label>
+            <label class="option"><input type="radio" name="behavior" value="Ставлю вподобання або коментую"> Ставлю вподобання або коментую</label>
+            <label class="option"><input type="radio" name="behavior" value="Ділюся з друзями"> Ділюся з друзями</label>
+        </div>
     </div>
 
-    <div class="practice-step">
-        <h3>Крок 5. Висновок</h3>
-        <p>Чи правильно алгоритм визначив твої інтереси? Чи варто повністю довіряти рекомендаціям?</p>
-        <textarea id="practiceConclusion" placeholder="Сформулюй власний висновок..."></textarea>
+    <div class="practice-question">
+        <p>5. Чи трапляються рекомендації, які зовсім не відповідають твоїм інтересам?</p>
+        <div class="option-list">
+            <label class="option"><input type="radio" name="irrelevant" value="Так, часто"> Так, часто</label>
+            <label class="option"><input type="radio" name="irrelevant" value="Іноді"> Іноді</label>
+            <label class="option"><input type="radio" name="irrelevant" value="Майже ніколи"> Майже ніколи</label>
+        </div>
+    </div>
+
+    <div class="practice-question">
+        <p>6. Чому, на твою думку, алгоритм показує нецікавий контент?</p>
+        <div class="option-list">
+            <label class="option"><input type="radio" name="reason" value="Неправильно визначив інтереси"> Неправильно визначив мої інтереси</label>
+            <label class="option"><input type="radio" name="reason" value="Орієнтується на схожих користувачів"> Орієнтується на схожих користувачів</label>
+            <label class="option"><input type="radio" name="reason" value="Перевіряє нові теми"> Перевіряє нові теми</label>
+            <label class="option"><input type="radio" name="reason" value="Не знаю"> Не знаю</label>
+        </div>
+    </div>
+
+    <div class="practice-question">
+        <p>7. Твій короткий висновок</p>
+        <textarea id="practiceConclusion" placeholder="Чи добре алгоритм розуміє твої інтереси? Чи варто довіряти його рекомендаціям?"></textarea>
     </div>
 
     <div class="hero-buttons">
-        <button class="btn" onclick="showPractice()">Переглянути мою роботу</button>
-        <button class="btn secondary" onclick="clearPractice()">Очистити відповіді</button>
+        <button class="btn" onclick="showPractice()">Сформувати результат</button>
+        <button class="btn secondary" onclick="clearPractice()">Очистити</button>
     </div>
 
-    <div id="practiceResult" class="feedback"></div>
+    <div id="practiceResult" class="practice-result"></div>
 </section>
 
 <!-- ДОМАШНІЙ ЧЕЛЕНДЖ -->
+
 <section class="section">
     <h2>Домашній челендж</h2>
     <div class="task">
         <div class="task-title">Чи змінюється моя стрічка?</div>
-        <p>Проведи невелике спостереження протягом двох днів.</p>
         <ol>
-            <li>Сьогодні зверни увагу на п'ять рекомендацій у стрічці.</li>
-            <li>Протягом наступного дня користуйся платформою звичайним способом.</li>
-            <li>Наступного дня знову переглянь п'ять рекомендацій.</li>
-            <li>Порівняй, чи змінилися теми та пропозиції.</li>
+            <li>Сьогодні зверни увагу на п'ять рекомендацій.</li>
+            <li>Наступного дня користуйся платформою як зазвичай.</li>
+            <li>Знову переглянь п'ять рекомендацій.</li>
+            <li>Порівняй, чи змінилися теми.</li>
         </ol>
         <div class="theory-box">
-            <strong>Запитання:</strong>
-            Чи можна за двома короткими спостереженнями точно визначити,
-            як працює алгоритм? Чому?
+            Чи можна за двома спостереженнями точно визначити принцип роботи алгоритму? Чому?
         </div>
     </div>
 </section>
 
 <!-- ТЕСТ -->
+
 <section class="section" id="test">
     <h2>Підсумковий тест</h2>
-    <p class="section-intro">
-        Перевір, наскільки добре ти засвоїв матеріал уроку.
-        У кожному запитанні одна правильна відповідь.
-    </p>
+    <p class="section-intro">10 запитань. У кожному одна правильна відповідь.</p>
 
     <div class="progress-wrap">
         <div class="progress" id="testProgress"></div>
@@ -826,17 +851,17 @@ footer {
     <div id="testQuestions">
 
         <div class="test-question" data-answer="b"
-             data-explanation="ШІ може навчатися на даних, розпізнавати закономірності та виконувати завдання.">
+             data-explanation="ШІ може навчатися на даних, розпізнавати закономірності та виконувати інтелектуальні завдання.">
             <p>1. Що найточніше описує штучний інтелект?</p>
-            <label class="option"><input type="radio" name="q1" value="a"> Звичайний пристрій для зберігання файлів</label>
+            <label class="option"><input type="radio" name="q1" value="a"> Пристрій для зберігання файлів</label>
             <label class="option"><input type="radio" name="q1" value="b"> Системи, здатні виконувати завдання, що потребують інтелектуальних здібностей</label>
             <label class="option"><input type="radio" name="q1" value="c"> Будь-яка комп'ютерна програма</label>
             <div class="test-explanation"></div>
         </div>
 
         <div class="test-question" data-answer="a"
-             data-explanation="Вузький ШІ спеціалізується на конкретних завданнях, наприклад перекладі або рекомендаціях.">
-            <p>2. Який тип ШІ використовує Spotify для рекомендацій музики?</p>
+             data-explanation="Вузький ШІ спеціалізується на конкретних завданнях.">
+            <p>2. Який тип ШІ використовує Spotify для рекомендацій?</p>
             <label class="option"><input type="radio" name="q2" value="a"> Вузький ШІ</label>
             <label class="option"><input type="radio" name="q2" value="b"> Сильний ШІ (AGI)</label>
             <label class="option"><input type="radio" name="q2" value="c"> Людський інтелект</label>
@@ -846,15 +871,15 @@ footer {
         <div class="test-question" data-answer="c"
              data-explanation="Генеративний ШІ створює новий контент: текст, зображення, музику або відео.">
             <p>3. Яка головна особливість генеративного ШІ?</p>
-            <label class="option"><input type="radio" name="q3" value="a"> Він тільки зберігає інформацію</label>
-            <label class="option"><input type="radio" name="q3" value="b"> Він виконує лише математичні обчислення</label>
-            <label class="option"><input type="radio" name="q3" value="c"> Він створює новий контент</label>
+            <label class="option"><input type="radio" name="q3" value="a"> Зберігає інформацію</label>
+            <label class="option"><input type="radio" name="q3" value="b"> Виконує лише обчислення</label>
+            <label class="option"><input type="radio" name="q3" value="c"> Створює новий контент</label>
             <div class="test-explanation"></div>
         </div>
 
         <div class="test-question" data-answer="b"
              data-explanation="Алан Тюрінг у 1950 році поставив питання про здатність машин мислити.">
-            <p>4. Хто поставив відоме питання «Чи можуть машини думати?»</p>
+            <p>4. Хто поставив питання «Чи можуть машини думати?»</p>
             <label class="option"><input type="radio" name="q4" value="a"> Джон Маккарті</label>
             <label class="option"><input type="radio" name="q4" value="b"> Алан Тюрінг</label>
             <label class="option"><input type="radio" name="q4" value="c"> Гаррі Каспаров</label>
@@ -862,7 +887,7 @@ footer {
         </div>
 
         <div class="test-question" data-answer="a"
-             data-explanation="У 1997 році комп'ютер Deep Blue переміг чемпіона світу з шахів Гаррі Каспарова.">
+             data-explanation="У 1997 році Deep Blue переміг чемпіона світу з шахів Гаррі Каспарова.">
             <p>5. Яка подія відбулася у 1997 році?</p>
             <label class="option"><input type="radio" name="q5" value="a"> Deep Blue переміг Гаррі Каспарова</label>
             <label class="option"><input type="radio" name="q5" value="b"> З'явився ChatGPT</label>
@@ -873,27 +898,27 @@ footer {
         <div class="test-question" data-answer="c"
              data-explanation="У медицині ШІ може допомагати аналізувати зображення та знаходити ознаки захворювань.">
             <p>6. Як ШІ може застосовуватися в медицині?</p>
-            <label class="option"><input type="radio" name="q6" value="a"> Лише для оформлення лікарняних кабінетів</label>
+            <label class="option"><input type="radio" name="q6" value="a"> Лише для оформлення кабінетів</label>
             <label class="option"><input type="radio" name="q6" value="b"> Для заміни всіх лікарів</label>
             <label class="option"><input type="radio" name="q6" value="c"> Для аналізу медичних зображень</label>
             <div class="test-explanation"></div>
         </div>
 
         <div class="test-question" data-answer="b"
-             data-explanation="Колаборативна фільтрація використовує схожість уподобань різних користувачів для рекомендацій.">
+             data-explanation="Колаборативна фільтрація використовує схожість уподобань різних користувачів.">
             <p>7. Що означає колаборативна фільтрація?</p>
             <label class="option"><input type="radio" name="q7" value="a"> Видалення непотрібних файлів</label>
-            <label class="option"><input type="radio" name="q7" value="b"> Рекомендації на основі схожості вподобань користувачів</label>
-            <label class="option"><input type="radio" name="q7" value="c"> Переклад тексту різними мовами</label>
+            <label class="option"><input type="radio" name="q7" value="b"> Рекомендації на основі схожості вподобань</label>
+            <label class="option"><input type="radio" name="q7" value="c"> Переклад тексту</label>
             <div class="test-explanation"></div>
         </div>
 
         <div class="test-question" data-answer="a"
-             data-explanation="На рекомендації можуть впливати перегляди, пошуки, лайки, поширення та інші дії.">
+             data-explanation="На рекомендації можуть впливати перегляди, пошуки, вподобання та поширення.">
             <p>8. Які дії можуть впливати на рекомендації?</p>
-            <label class="option"><input type="radio" name="q8" value="a"> Перегляди, пошуки, підписки та взаємодії з контентом</label>
+            <label class="option"><input type="radio" name="q8" value="a"> Перегляди, пошуки та взаємодії з контентом</label>
             <label class="option"><input type="radio" name="q8" value="b"> Лише модель смартфона</label>
-            <label class="option"><input type="radio" name="q8" value="c"> Тільки колір оформлення додатка</label>
+            <label class="option"><input type="radio" name="q8" value="c"> Колір оформлення додатка</label>
             <div class="test-explanation"></div>
         </div>
 
@@ -907,36 +932,38 @@ footer {
         </div>
 
         <div class="test-question" data-answer="b"
-             data-explanation="Алгоритм формує прогноз на основі даних, але він може помилятися та не завжди враховує справжні бажання людини.">
-            <p>10. Чому не варто беззастережно довіряти рекомендаціям алгоритму?</p>
-            <label class="option"><input type="radio" name="q10" value="a"> Тому що всі рекомендації неправдиві</label>
-            <label class="option"><input type="radio" name="q10" value="b"> Тому що алгоритм прогнозує інтереси, але може помилятися</label>
-            <label class="option"><input type="radio" name="q10" value="c"> Тому що алгоритми не використовують дані</label>
+             data-explanation="Алгоритм прогнозує інтереси на основі даних, але може помилятися.">
+            <p>10. Чому не варто беззастережно довіряти рекомендаціям?</p>
+            <label class="option"><input type="radio" name="q10" value="a"> Усі рекомендації неправдиві</label>
+            <label class="option"><input type="radio" name="q10" value="b"> Алгоритм прогнозує інтереси, але може помилятися</label>
+            <label class="option"><input type="radio" name="q10" value="c"> Алгоритми не використовують дані</label>
             <div class="test-explanation"></div>
         </div>
 
     </div>
 
-    <button class="btn" id="checkTestButton" onclick="checkTest()">Перевірити тест</button>
+    <button class="btn" onclick="checkTest()">Перевірити тест</button>
     <button class="btn secondary" onclick="resetTest()">Пройти ще раз</button>
 
     <div id="testResult" class="feedback"></div>
 </section>
 
+<!-- ПІДСУМОК -->
+
 <section class="section">
     <h2>Підсумок уроку</h2>
     <p>
-        Сьогодні ти дізнався, що штучний інтелект уже є частиною повсякденного життя.
-        Він допомагає знаходити інформацію, створювати контент, аналізувати дані
-        та формувати персональні рекомендації.
+        ШІ аналізує дані, допомагає створювати контент і формує рекомендації.
+        Але його прогнози не завжди точні.
     </p>
+
     <div class="theory-box">
         <strong>Головна думка:</strong>
-        алгоритм може передбачати наші інтереси, але рішення про те,
-        що дивитися, читати та використовувати, залишається за людиною.
+        алгоритм може передбачати наші інтереси, але рішення залишається за людиною.
     </div>
+
     <div class="hero-buttons">
-        <a href="../index.html" class="btn secondary">← До всіх уроків</a>
+        <a href="index.html" class="btn secondary">← До всіх уроків</a>
         <a href="#test" class="btn">Перейти до тесту</a>
     </div>
 </section>
@@ -948,7 +975,14 @@ footer {
 </footer>
 
 <script>
-// ВПРАВА 1. ТИПИ ШІ
+
+// ЗАГАЛЬНА ФУНКЦІЯ ПОВІДОМЛЕНЬ
+function showFeedback(element, message, success) {
+    element.className = "feedback " + (success ? "success" : "error");
+    element.textContent = message;
+}
+
+// ВПРАВА 1
 function checkTypes() {
     const answers = {
         type1: "narrow",
@@ -961,35 +995,27 @@ function checkTypes() {
     let complete = true;
 
     for (let id in answers) {
-        const element = document.getElementById(id);
+        const value = document.getElementById(id).value;
 
-        if (!element.value) {
-            complete = false;
-        }
-
-        if (element.value === answers[id]) {
-            score++;
-        }
+        if (!value) complete = false;
+        if (value === answers[id]) score++;
     }
 
     const box = document.getElementById("typesFeedback");
 
     if (!complete) {
-        showFeedback(box, "Заповни всі чотири відповіді.", false);
+        showFeedback(box, "Заповни всі відповіді.", false);
         return;
     }
 
     showFeedback(
         box,
-        `Правильних відповідей: ${score} із 4. ` +
-        (score === 4
-            ? "Чудово! Ти розрізняєш основні типи ШІ."
-            : "Переглянь матеріал про три типи штучного інтелекту та спробуй ще раз."),
+        `Правильних відповідей: ${score} із 4.`,
         score === 4
     );
 }
 
-// ВПРАВА 2. ХРОНОЛОГІЯ
+// ВПРАВА 2
 function checkTimeline() {
     const selects = document.querySelectorAll("#timeline select");
     let score = 0;
@@ -997,23 +1023,15 @@ function checkTimeline() {
     let used = [];
 
     selects.forEach(select => {
-        if (!select.value) {
-            complete = false;
-        }
-
-        if (select.value) {
-            used.push(select.value);
-        }
-
-        if (select.value === select.dataset.correct) {
-            score++;
-        }
+        if (!select.value) complete = false;
+        if (select.value) used.push(select.value);
+        if (select.value === select.dataset.correct) score++;
     });
 
     const box = document.getElementById("timelineFeedback");
 
     if (!complete) {
-        showFeedback(box, "Розташуй усі події в правильній послідовності.", false);
+        showFeedback(box, "Розташуй усі події.", false);
         return;
     }
 
@@ -1024,15 +1042,12 @@ function checkTimeline() {
 
     showFeedback(
         box,
-        `Правильно розташовано подій: ${score} із 7. ` +
-        (score === 7
-            ? "Чудова робота! Ти знаєш основні етапи розвитку ШІ."
-            : "Перевір роки подій у навчальному матеріалі."),
+        `Правильно розташовано: ${score} із 7 подій.`,
         score === 7
     );
 }
 
-// ВПРАВА 3. СФЕРИ ЗАСТОСУВАННЯ
+// ВПРАВА 3
 function checkFields() {
     const answers = {
         field1: "b",
@@ -1046,30 +1061,27 @@ function checkFields() {
     let complete = true;
 
     for (let id in answers) {
-        const element = document.getElementById(id);
+        const value = document.getElementById(id).value;
 
-        if (!element.value) complete = false;
-        if (element.value === answers[id]) score++;
+        if (!value) complete = false;
+        if (value === answers[id]) score++;
     }
 
     const box = document.getElementById("fieldsFeedback");
 
     if (!complete) {
-        showFeedback(box, "Заповни всі п'ять відповідей.", false);
+        showFeedback(box, "Заповни всі відповіді.", false);
         return;
     }
 
     showFeedback(
         box,
-        `Правильних відповідей: ${score} із 5. ` +
-        (score === 5
-            ? "Чудово! Ти добре знаєш сфери застосування ШІ."
-            : "Спробуй ще раз та зверни увагу на призначення кожної сфери."),
+        `Правильних відповідей: ${score} із 5.`,
         score === 5
     );
 }
 
-// ВПРАВА 4. ДЕТЕКТИВ РЕКОМЕНДАЦІЙ
+// ВПРАВА 4
 function checkDetective() {
     const answers = {
         detective1: "a",
@@ -1081,10 +1093,10 @@ function checkDetective() {
     let complete = true;
 
     for (let id in answers) {
-        const element = document.getElementById(id);
+        const value = document.getElementById(id).value;
 
-        if (!element.value) complete = false;
-        if (element.value === answers[id]) score++;
+        if (!value) complete = false;
+        if (value === answers[id]) score++;
     }
 
     const box = document.getElementById("detectiveFeedback");
@@ -1096,54 +1108,75 @@ function checkDetective() {
 
     showFeedback(
         box,
-        `Правильних відповідей: ${score} із 3. ` +
-        (score === 3
-            ? "Чудово! Ти розумієш принцип рекомендаційних алгоритмів."
-            : "Пам'ятай: алгоритм аналізує різні сигнали, але його прогноз не є гарантією."),
+        `Правильних відповідей: ${score} із 3.`,
         score === 3
     );
 }
 
-// ПРАКТИКУМ
+// ОПИТУВАННЯ
 function showPractice() {
-    const fields = [
-        ["Тематика", "practiceTopics"],
-        ["Інтереси", "practiceInterests"],
-        ["Невідповідна рекомендація", "practiceMistake"],
-        ["Висновок", "practiceConclusion"]
-    ];
+    const platform = document.querySelector('input[name="platform"]:checked');
+    const match = document.querySelector('input[name="match"]:checked');
+    const behavior = document.querySelector('input[name="behavior"]:checked');
+    const irrelevant = document.querySelector('input[name="irrelevant"]:checked');
+    const reason = document.querySelector('input[name="reason"]:checked');
 
-    let result = "<strong>Твоя робота:</strong><br><br>";
-    let filled = 0;
+    const topics = [...document.querySelectorAll('input[name="topics"]:checked')]
+        .map(item => item.value);
 
-    fields.forEach(([title, id]) => {
-        const value = document.getElementById(id).value.trim();
+    const conclusion = document.getElementById("practiceConclusion").value.trim();
 
-        if (value) filled++;
+    if (!platform || topics.length === 0 || !match || !behavior || !irrelevant || !reason || !conclusion) {
+        alert("Дай відповіді на всі запитання опитування.");
+        return;
+    }
 
-        result += `<strong>${title}:</strong><br>`;
-        result += escapeHTML(value || "Відповідь не заповнена.") + "<br><br>";
-    });
+    const result = document.getElementById("practiceResult");
 
-    const box = document.getElementById("practiceResult");
+    result.innerHTML = `
+        <h3>Результат твого спостереження</h3>
+        <p><strong>Платформа:</strong> ${escapeHTML(platform.value)}</p>
+        <p><strong>Популярні теми:</strong> ${topics.map(escapeHTML).join(", ")}</p>
+        <p><strong>Відповідність інтересам:</strong> ${escapeHTML(match.value)}</p>
+        <p><strong>Типова поведінка:</strong> ${escapeHTML(behavior.value)}</p>
+        <p><strong>Невідповідні рекомендації:</strong> ${escapeHTML(irrelevant.value)}</p>
+        <p><strong>Можлива причина:</strong> ${escapeHTML(reason.value)}</p>
+        <p><strong>Мій висновок:</strong> ${escapeHTML(conclusion)}</p>
+        <div class="theory-box">
+            <strong>Подумай:</strong> алгоритм бачить твої цифрові дії,
+            але чи може він повністю знати твої справжні інтереси?
+        </div>
+        <p>Можеш скопіювати результат і зберегти його у своєму документі.</p>
+    `;
 
-    box.className = "feedback " + (filled === 4 ? "success" : "error");
-    box.innerHTML = result +
-        `<strong>Заповнено розділів: ${filled} із 4.</strong><br>` +
-        "За потреби скопіюй свої відповіді та збережи їх у документі.";
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    result.style.display = "block";
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function clearPractice() {
-    if (!confirm("Очистити всі відповіді практикуму?")) return;
+    if (!confirm("Очистити всі відповіді опитування?")) return;
 
-    document.querySelectorAll("#practice textarea").forEach(item => {
-        item.value = "";
+    document.querySelectorAll('#practice input[type="radio"], #practice input[type="checkbox"]')
+        .forEach(item => item.checked = false);
+
+    document.getElementById("practiceConclusion").value = "";
+
+    const result = document.getElementById("practiceResult");
+    result.style.display = "none";
+    result.innerHTML = "";
+}
+
+// БЕЗПЕЧНЕ ВІДОБРАЖЕННЯ ТЕКСТУ
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
     });
-
-    const box = document.getElementById("practiceResult");
-    box.className = "feedback";
-    box.innerHTML = "";
 }
 
 // ТЕСТ
@@ -1173,7 +1206,7 @@ function checkTest() {
     let score = 0;
     let answered = 0;
 
-    testQuestions.forEach((question, index) => {
+    testQuestions.forEach(question => {
         const correct = question.dataset.answer;
         const selected = question.querySelector("input:checked");
         const explanation = question.querySelector(".test-explanation");
@@ -1201,18 +1234,16 @@ function checkTest() {
     if (answered < 10) {
         showFeedback(
             box,
-            `Ти відповів на ${answered} із 10 запитань. ` +
-            `Правильних відповідей наразі: ${score}. ` +
-            "Можеш завершити тест або повернутися до пропущених запитань.",
+            `Заповнено ${answered} із 10. Правильних відповідей: ${score}.`,
             false
         );
     } else {
-        let message = "";
+        let message;
 
         if (score === 10) {
-            message = "Відмінно! Ти чудово засвоїв матеріал.";
+            message = "Відмінно! Усі відповіді правильні.";
         } else if (score >= 8) {
-            message = "Дуже добре! Ти добре розумієш тему.";
+            message = "Дуже добре! Ти добре засвоїв матеріал.";
         } else if (score >= 6) {
             message = "Непогано! Переглянь пояснення до помилок.";
         } else {
@@ -1221,7 +1252,7 @@ function checkTest() {
 
         showFeedback(
             box,
-            `Результат: ${score} із 10 правильних відповідей. ${message}`,
+            `Результат: ${score} із 10. ${message}`,
             score >= 6
         );
     }
@@ -1232,9 +1263,8 @@ function checkTest() {
 function resetTest() {
     if (!confirm("Почати тест спочатку?")) return;
 
-    document.querySelectorAll('#testQuestions input[type="radio"]').forEach(input => {
-        input.checked = false;
-    });
+    document.querySelectorAll('#testQuestions input[type="radio"]')
+        .forEach(input => input.checked = false);
 
     testQuestions.forEach(question => {
         question.style.borderLeft = "none";
@@ -1248,24 +1278,7 @@ function resetTest() {
     updateProgress();
 }
 
-function showFeedback(element, message, success) {
-    element.className = "feedback " + (success ? "success" : "error");
-    element.textContent = message;
-}
-
-function escapeHTML(text) {
-    return text.replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
-}
 </script>
 
 </body>
 </html>
-
