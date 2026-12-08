@@ -1,1 +1,619 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практикум | ШІ та суспільство</title>
+<style>
+:root {
+    --bg:#071225;--card:#102543;--border:#29476b;
+    --blue:#3b82f6;--cyan:#38bdf8;--text:#e7f0ff;
+    --muted:#a7b9d2;--green:#4ade80;--red:#fb7185;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;font-family:"Segoe UI",Arial,sans-serif;
+    background:radial-gradient(circle at 15% 10%,#12315a,transparent 35%),var(--bg);
+    color:var(--text);line-height:1.55;
+}
+.container{width:min(1000px,93%);margin:auto}
+header{padding:17px 0;background:#050f1f;border-bottom:1px solid var(--border)}
+header .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header strong{font-size:18px}
+header a{color:var(--cyan);text-decoration:none}
+.hero{text-align:center;padding:42px 0 25px}
+.hero h1{font-size:clamp(28px,5vw,43px);margin:10px 0}
+.hero p{color:var(--muted)}
+.card{
+    background:rgba(16,37,67,.94);border:1px solid var(--border);
+    border-radius:14px;padding:22px;margin:20px 0;
+}
+h2{margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px}
+.student-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+input[type=text],textarea,select{
+    width:100%;padding:11px;background:#071a32;color:white;
+    border:1px solid #45617f;border-radius:8px;font:inherit;
+}
+textarea{min-height:90px;resize:vertical}
+label.field{display:block;font-size:13px;color:var(--muted)}
+label.field input{margin-top:5px}
+.task{
+    background:rgba(5,18,38,.55);border:1px solid var(--border);
+    border-radius:12px;padding:18px;margin:15px 0;
+}
+.task h3{margin:0 0 8px;color:#c6e6ff;font-size:17px}
+.task p{margin:7px 0 12px}
+.task-number{color:var(--cyan);font-weight:bold;font-size:12px;letter-spacing:1px}
+.options{display:grid;gap:8px;margin:12px 0}
+.option{
+    display:flex;gap:9px;align-items:flex-start;padding:10px;
+    background:#102542;border:1px solid #29476b;border-radius:8px;
+    cursor:pointer;
+}
+.option:hover{border-color:var(--cyan)}
+.option input{margin-top:5px;accent-color:var(--blue)}
+.btn{
+    border:0;border-radius:8px;padding:10px 17px;
+    background:linear-gradient(135deg,#2563eb,#0891b2);
+    color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0;
+}
+.btn.secondary{background:#29476b}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.feedback{display:none;margin-top:12px;padding:12px;border-radius:8px}
+.feedback.good{display:block;background:#123b31;color:#bbf7d0;border:1px solid #267653}
+.feedback.bad{display:block;background:#421d2b;color:#fecdd3;border:1px solid #8e344d}
+.feedback.neutral{display:block;background:#172f50;color:#dbeafe;border:1px solid #355b87}
+.progress-wrap{height:9px;background:#1c3454;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:.3s}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#17365a;color:#8edcff;font-size:12px}
+.result{font-size:19px;font-weight:bold;color:var(--cyan)}
+.snowflake{
+    position:fixed;top:-20px;color:#d9f3ff;pointer-events:none;
+    z-index:1000;animation:fall linear forwards;opacity:.75;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
+@media(max-width:650px){
+    .student-grid{grid-template-columns:1fr}
+    .card{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+    <strong>ШІ та суспільство</strong>
+    <a href="https://ai-mnp.fractal.partners/" target="_blank">Електронний посібник ↗</a>
+</div>
+</header>
+
+<main class="container">
+<section class="hero">
+    <span class="tag">ІНТЕРАКТИВНИЙ ПРАКТИКУМ · 24 ЗАВДАННЯ</span>
+    <h1>Штучний інтелект у нашому житті</h1>
+    <p>Досліджуй, аналізуй, упорядковуй інформацію та перевіряй роботу алгоритмів.</p>
+</section>
+
+<section class="card">
+    <h2>Дані учня</h2>
+    <p class="muted">Заповни перед початком роботи.</p>
+    <div class="student-grid">
+        <label class="field">Прізвище
+            <input type="text" id="surname" placeholder="Прізвище">
+        </label>
+        <label class="field">Ім'я
+            <input type="text" id="firstname" placeholder="Ім'я">
+        </label>
+        <label class="field">Клас
+            <input type="text" id="className" placeholder="Наприклад, 10-А">
+        </label>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Виконання практикуму</h2>
+    <p class="muted">Виконуй завдання послідовно. Після кожного натискай «Перевірити».</p>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <p id="progressText" class="muted">Виконано: 0 із 24</p>
+    <div id="tasks"></div>
+</section>
+
+<section class="card">
+    <h2>Підсумок роботи</h2>
+    <p class="muted">Коли завершиш усі завдання, натисни кнопку нижче.</p>
+    <button class="btn" onclick="finishWork()">Завершити практикум</button>
+    <button class="btn secondary" onclick="resetWork()">Почати спочатку</button>
+    <div id="finalResult" class="feedback"></div>
+</section>
+
+</main>
+
+<script>
+const tasks = [
+
+{
+type:"single",
+title:"Визнач тип штучного інтелекту",
+text:"Google Translate перекладає текст з однієї мови на іншу. До якого типу належить така система?",
+options:["Вузький ШІ","Генеративний ШІ","Сильний ШІ (AGI)"],
+correct:0,
+explain:"Система виконує конкретне завдання — переклад тексту."
+},
+
+{
+type:"single",
+title:"Розпізнай генеративний ШІ",
+text:"Який приклад найкраще демонструє роботу генеративного ШІ?",
+options:["Програма зберігає фотографії у папці","ChatGPT створює оповідання за запитом","Калькулятор додає числа"],
+correct:1,
+explain:"Генеративний ШІ створює новий контент: текст, зображення, музику або відео."
+},
+
+{
+type:"order",
+title:"Упорядкуй історичні події",
+text:"Розташуй події від найдавнішої до найновішої. Для кожної обери відповідний номер.",
+items:[
+"Питання Алана Тюрінга «Чи можуть машини думати?»",
+"Дартмутська конференція та поява терміна «ШІ»",
+"Deep Blue перемагає Гаррі Каспарова",
+"Революція глибокого навчання — AlexNet",
+"AlphaGo перемагає чемпіона світу з Ґо",
+"Поширення генеративного ШІ: ChatGPT, Midjourney, DALL·E",
+"Системи для створення реалістичного відео за запитом"
+],
+correct:[1,2,3,4,5,6,7],
+explain:"Події потрібно розташувати саме в історичній послідовності."
+},
+
+{
+type:"single",
+title:"Знайди відповідність сфері",
+text:"ШІ аналізує медичні знімки, щоб допомогти виявити ознаки захворювання. Яка це сфера?",
+options:["Медицина","Фінанси","Агрокультура","Кібербезпека"],
+correct:0,
+explain:"Аналіз медичних зображень є одним із прикладів застосування ШІ в медицині."
+},
+
+{
+type:"multi",
+title:"Визнач сигнали для алгоритму",
+text:"Користувач взаємодіє з відеоплатформою. Познач усі дії, які можуть допомогти алгоритму зрозуміти його інтереси.",
+options:["Перегляд відео до кінця","Пошук певної теми","Поширення відео друзям","Колір чохла смартфона","Пропуск відео"],
+correct:[0,1,2,4],
+explain:"Перегляди, пошук, поширення та пропуски можуть бути сигналами для системи рекомендацій."
+},
+
+{
+type:"remove",
+title:"Прибери зайві дані",
+text:"Алгоритм має визначити, які відео про спорт можуть зацікавити користувача. Познач дані, які НЕ допомагають визначити його інтереси в цій ситуації.",
+options:["Користувач переглянув 5 футбольних відео","Користувач підписався на спортивний канал","Користувач поставив вподобання спортивному відео","Колір шпалер у кімнаті користувача","Модель його шкільного рюкзака"],
+correct:[3,4],
+explain:"Колір шпалер і модель рюкзака не стосуються перегляду спортивного контенту."
+},
+
+{
+type:"build",
+title:"Доповни промпт",
+text:"Потрібно попросити ШІ проаналізувати рекомендації відеоплатформи. Познач елементи, яких бракує для якісного запиту.",
+options:["Роль або завдання: проаналізуй рекомендації","Контекст: користувач переглядав футбол і гумор","Дані: перегляди, пошуки та вподобання","Вимога: поясни, чому з'являються такі рекомендації","Додай випадковий жарт про погоду"],
+correct:[0,1,2,3],
+explain:"Якісний запит має містити зрозуміле завдання, контекст, дані та очікуваний результат."
+},
+
+{
+type:"remove",
+title:"Очисти промпт від зайвого",
+text:"Залиш у запиті лише те, що допоможе ШІ виконати завдання. Познач фрази, які варто видалити.",
+options:[
+"Проаналізуй рекомендації користувача.",
+"Він переглянув п'ять відео про футбол.",
+"Він шукав спортивні новини.",
+"Мені подобається синій колір.",
+"Визнач, які теми алгоритм може пропонувати частіше.",
+"На вулиці сьогодні хмарно."
+],
+correct:[3,5],
+explain:"Колір і погода не потрібні для аналізу описаних дій користувача."
+},
+
+{
+type:"single",
+title:"Обери найкращий промпт",
+text:"Який запит найкраще підходить для аналізу рекомендацій?",
+options:[
+"Розкажи щось цікаве.",
+"Проаналізуй дії користувача: перегляди, пошуки та вподобання. Поясни, які теми алгоритм може рекомендувати частіше.",
+"Напиши великий текст про комп'ютери."
+],
+correct:1,
+explain:"Тут чітко визначено завдання, наведено дані та вказано, який результат потрібен."
+},
+
+{
+type:"multi",
+title:"Виділи цифровий слід",
+text:"Познач приклади даних, які можуть утворювати цифровий слід людини.",
+options:[
+"Історія пошукових запитів",
+"Вподобання під відео",
+"Коментарі в соціальній мережі",
+"Колір стін у кімнаті",
+"Переглянуті відео"
+],
+correct:[0,1,2,4],
+explain:"Цифровий слід утворюється внаслідок дій людини в цифровому середовищі."
+},
+
+{
+type:"single",
+title:"Зроби висновок за даними",
+text:"Користувач часто переглядає відео про футбол і підписаний на спортивні канали. Яку тематику алгоритм може пропонувати частіше?",
+options:["Спортивні відео","Рецепти десертів","Відео про садівництво"],
+correct:0,
+explain:"Алгоритм може припустити, що спортивний контент цікавий користувачу."
+},
+
+{
+type:"single",
+title:"Знайди помилкове твердження",
+text:"Яке твердження про рекомендаційні алгоритми є неправильним?",
+options:[
+"Алгоритм може враховувати перегляди.",
+"Алгоритм може враховувати пошукові запити.",
+"Алгоритм завжди точно знає, що сподобається користувачу."
+],
+correct:2,
+explain:"Рекомендації є прогнозом, тому алгоритм може помилятися."
+},
+
+{
+type:"order",
+title:"Віднови послідовність роботи рекомендацій",
+text:"Розташуй етапи в логічній послідовності.",
+items:[
+"Користувач переглядає відео",
+"Система отримує дані про взаємодію",
+"Алгоритм аналізує закономірності",
+"Система формує рекомендації",
+"Користувач взаємодіє з новим контентом"
+],
+correct:[1,2,3,4,5],
+explain:"Система отримує дані, аналізує їх і на основі цього формує рекомендації. Нові дії користувача знову стають даними."
+},
+
+{
+type:"single",
+title:"Зрозумій колаборативну фільтрацію",
+text:"Двоє користувачів мають схожі музичні вподобання. Система пропонує одному з них пісню, яка сподобалася іншому. Який принцип використано?",
+options:[
+"Колаборативна фільтрація",
+"Видалення цифрового сліду",
+"Переклад тексту"
+],
+correct:0,
+explain:"Колаборативна фільтрація враховує схожість уподобань різних користувачів."
+},
+
+{
+type:"multi",
+title:"Відбери корисні дані",
+text:"Ти аналізуєш, чому користувачеві рекомендують гумористичні відео. Які дані варто врахувати?",
+options:[
+"Він часто переглядає гумористичні ролики",
+"Він поширює жарти друзям",
+"Він ставить вподобання гумористичним відео",
+"Він має синій рюкзак",
+"Він пропускає відео про кулінарію"
+],
+correct:[0,1,2,4],
+explain:"Взаємодія з різними темами допомагає алгоритму оцінювати інтереси користувача."
+},
+
+{
+type:"single",
+title:"Оціни точність прогнозу",
+text:"Алгоритм запропонував користувачу відео про футбол, але той ним не зацікавився. Що це означає?",
+options:[
+"Алгоритм може помилятися у прогнозах",
+"Алгоритм більше не працює",
+"Користувач не залишає цифрового сліду"
+],
+correct:0,
+explain:"Рекомендація є прогнозом, а не гарантією того, що контент сподобається."
+},
+
+{
+type:"remove",
+title:"Відфільтруй непотрібні рекомендації",
+text:"Користувач цікавиться навчальними відео. Познач теми, які в наведеній ситуації не відповідають його зазначеному інтересу.",
+options:[
+"Пояснення з математики",
+"Відеоуроки з інформатики",
+"Розбір задач з фізики",
+"Огляд автомобільних гонок",
+"Рецепти приготування страв"
+],
+correct:[3,4],
+explain:"Автомобільні гонки та кулінарія не належать до зазначених навчальних інтересів."
+},
+
+{
+type:"single",
+title:"Застосування ШІ в агрокультурі",
+text:"Який приклад демонструє використання ШІ в сільському господарстві?",
+options:[
+"Моніторинг стану посівів",
+"Аналіз банківських транзакцій",
+"Переклад художнього тексту"
+],
+correct:0,
+explain:"ШІ може допомагати аналізувати стан посівів і виявляти проблеми."
+},
+
+{
+type:"single",
+title:"Застосування ШІ у фінансах",
+text:"Яке завдання може виконувати ШІ у фінансовій сфері?",
+options:[
+"Виявлення підозрілих банківських транзакцій",
+"Створення шкільного розкладу дзвінків",
+"Визначення кольору зображення"
+],
+correct:0,
+explain:"ШІ може аналізувати транзакції та допомагати виявляти підозрілі операції."
+},
+
+{
+type:"multi",
+title:"Знайди сфери застосування ШІ",
+text:"Познач усі наведені приклади реального використання ШІ.",
+options:[
+"Аналіз медичних зображень",
+"Виявлення мережевих загроз",
+"Моніторинг посівів",
+"Аналіз банківських транзакцій",
+"Заміна всіх рішень людини без перевірки"
+],
+correct:[0,1,2,3],
+explain:"ШІ застосовують у медицині, кібербезпеці, агрокультурі та фінансах. Він не повинен безумовно замінювати людські рішення."
+},
+
+{
+type:"build",
+title:"Склади запит для аналізу цифрового сліду",
+text:"Обери частини, які мають бути в запиті до ШІ, щоб отримати обґрунтований висновок.",
+options:[
+"Опиши дії користувача.",
+"Наведи конкретні дані про перегляди та пошук.",
+"Поясни можливі інтереси користувача.",
+"Зазнач, що висновок є припущенням, а не точним фактом.",
+"Вигадай відсутні дані."
+],
+correct:[0,1,2,3],
+explain:"Важливо надати фактичні дані, поставити зрозуміле завдання та не просити вигадувати відсутню інформацію."
+},
+
+{
+type:"text",
+title:"Напиши власний промпт",
+text:"Уяви, що потрібно з'ясувати, чому відеоплатформа рекомендує певні ролики. Напиши власний запит до ШІ. У ньому мають бути завдання, контекст і вимога до відповіді.",
+placeholder:"Напиши свій промпт...",
+explain:"Перевір, чи зрозуміло з твого запиту, що саме потрібно проаналізувати та який результат отримати."
+},
+
+{
+type:"text",
+title:"Поясни можливу помилку алгоритму",
+text:"Користувач переглянув одне відео про кулінарію, але не цікавиться цією темою. Після цього платформа почала пропонувати йому багато кулінарних роликів. Поясни, чому так могло статися.",
+placeholder:"Твоя відповідь...",
+explain:"Алгоритм міг сприйняти один перегляд як сигнал інтересу. Але одного сигналу недостатньо, щоб точно визначити вподобання."
+},
+
+{
+type:"text",
+title:"Зроби підсумковий висновок",
+text:"Чи можна повністю довіряти рекомендаціям алгоритмів? Напиши короткий висновок, використавши поняття «цифровий слід», «дані» та «прогноз».",
+placeholder:"Мій висновок...",
+explain:"У висновку важливо показати, що алгоритми аналізують дані цифрового сліду, але їхні рекомендації залишаються прогнозами."
+}
+
+];
+
+let completed = new Set();
+let points = 0;
+let answers = {};
+
+function renderTasks(){
+    const root=document.getElementById("tasks");
+    root.innerHTML="";
+
+    tasks.forEach((t,i)=>{
+        let html=`<div class="task" id="task${i}">
+            <div class="task-number">ЗАВДАННЯ ${i+1} ІЗ 24</div>
+            <h3>${t.title}</h3>
+            <p>${t.text}</p>`;
+
+        if(t.type==="single" || t.type==="multi" || t.type==="remove" || t.type==="build"){
+            html+=`<div class="options">`;
+            t.options.forEach((o,j)=>{
+                const checked=answers[i]?.includes(j)?"checked":"";
+                const inputType=t.type==="single"?"radio":"checkbox";
+                html+=`<label class="option">
+                    <input type="${inputType}" name="task${i}" value="${j}" ${checked}>
+                    <span>${o}</span>
+                </label>`;
+            });
+            html+=`</div>`;
+        }
+
+        if(t.type==="order"){
+            html+=`<div class="options">`;
+            t.items.forEach((item,j)=>{
+                html+=`<label class="field">${item}
+                    <select class="order-select" data-index="${j}">
+                        <option value="">Обери порядок</option>
+                        ${t.items.map((_,n)=>`<option value="${n+1}">${n+1}</option>`).join("")}
+                    </select>
+                </label>`;
+            });
+            html+=`</div>`;
+        }
+
+        if(t.type==="text"){
+            html+=`<textarea placeholder="${t.placeholder}" id="answer${i}">${answers[i]||""}</textarea>`;
+        }
+
+        html+=`<button class="btn" onclick="checkTask(${i})">Перевірити</button>
+            <div class="feedback" id="feedback${i}"></div>
+        </div>`;
+
+        root.innerHTML+=html;
+    });
+}
+
+function getSelected(i){
+    return [...document.querySelectorAll(`input[name="task${i}"]:checked`)]
+        .map(x=>Number(x.value)).sort((a,b)=>a-b);
+}
+
+function sameArray(a,b){
+    return a.length===b.length && a.every((v,i)=>v===b[i]);
+}
+
+function checkTask(i){
+    const t=tasks[i];
+    const box=document.getElementById("feedback"+i);
+    let correct=false;
+    let message=t.explain;
+
+    if(t.type==="single" || t.type==="multi" || t.type==="remove" || t.type==="build"){
+        const selected=getSelected(i);
+        answers[i]=selected;
+
+        if(t.type==="single"){
+            correct=selected.length===1 && selected[0]===t.correct;
+        }else{
+            correct=sameArray(selected,[...t.correct].sort((a,b)=>a-b));
+        }
+
+        if(selected.length===0){
+            box.className="feedback bad";
+            box.textContent="Спочатку обери відповідь.";
+            return;
+        }
+    }
+
+    if(t.type==="order"){
+        const values=[...document.querySelectorAll(`#task${i} .order-select`)]
+            .map(x=>Number(x.value));
+        answers[i]=values;
+        correct=values.every(v=>v>0) &&
+            new Set(values).size===values.length &&
+            sameArray(values,t.correct);
+    }
+
+    if(t.type==="text"){
+        const value=document.getElementById("answer"+i).value.trim();
+        answers[i]=value;
+        if(value.length<20){
+            box.className="feedback bad";
+            box.textContent="Додай більше змісту. Напиши хоча б кілька повних речень.";
+            return;
+        }
+        completed.add(i);
+        box.className="feedback neutral";
+        box.textContent="Відповідь збережено. Перевір її за поясненням: "+message;
+        updateProgress();
+        return;
+    }
+
+    if(correct){
+        if(!completed.has(i)){
+            points++;
+            completed.add(i);
+        }
+        box.className="feedback good";
+        box.textContent="Правильно! "+message;
+    }else{
+        if(completed.has(i)){
+            completed.delete(i);
+            points=Math.max(0,points-1);
+        }
+        box.className="feedback bad";
+        box.textContent="Є неточність. Спробуй ще раз. Підказка: "+message;
+    }
+
+    updateProgress();
+}
+
+function updateProgress(){
+    const count=completed.size;
+    document.getElementById("progress").style.width=(count/24*100)+"%";
+    document.getElementById("progressText").textContent=`Виконано: ${count} із 24`;
+}
+
+function finishWork(){
+    const surname=document.getElementById("surname").value.trim();
+    const firstname=document.getElementById("firstname").value.trim();
+    const className=document.getElementById("className").value.trim();
+    const result=document.getElementById("finalResult");
+
+    if(!surname||!firstname||!className){
+        result.className="feedback bad";
+        result.textContent="Заповни прізвище, ім'я та клас.";
+        return;
+    }
+
+    if(completed.size<24){
+        result.className="feedback bad";
+        result.textContent=`Ти виконав(ла) ${completed.size} із 24 завдань. Заверши решту.`;
+        return;
+    }
+
+    const percent=Math.round(completed.size/24*100);
+
+    result.className="feedback good";
+    result.innerHTML=`
+        <div class="result">Практикум завершено!</div>
+        <p><b>${surname} ${firstname}</b>, ${className}</p>
+        <p>Виконано завдань: ${completed.size} із 24</p>
+        <p>Результат автоматичної перевірки: ${points} балів із 19</p>
+        <p>Відповіді на відкриті завдання збережено на цій сторінці для перегляду.</p>
+        <button class="btn" onclick="window.print()">Зберегти результат / Друк</button>
+    `;
+
+    result.scrollIntoView({behavior:"smooth"});
+}
+
+function resetWork(){
+    if(!confirm("Очистити всі відповіді та почати спочатку?"))return;
+    completed.clear();
+    points=0;
+    answers={};
+    renderTasks();
+    updateProgress();
+    document.getElementById("finalResult").className="feedback";
+}
+
+renderTasks();
+
+// Сніжинки
+function makeSnow(){
+    const snow=document.createElement("div");
+    snow.className="snowflake";
+    snow.textContent="❄";
+    snow.style.left=Math.random()*100+"vw";
+    snow.style.fontSize=(10+Math.random()*15)+"px";
+    snow.style.animationDuration=(7+Math.random()*9)+"s";
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(),17000);
+}
+setInterval(makeSnow,450);
+</script>
+</body>
+</html>
+
