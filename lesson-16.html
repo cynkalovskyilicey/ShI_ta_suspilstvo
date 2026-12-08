@@ -470,27 +470,48 @@ explain:"Важливо надати фактичні дані, поставит
 },
 
 {
-type:"text",
+type:"multi",
 title:"Напиши власний промпт",
-text:"Уяви, що потрібно з'ясувати, чому відеоплатформа рекомендує певні ролики. Напиши власний запит до ШІ. У ньому мають бути завдання, контекст і вимога до відповіді.",
-placeholder:"Напиши свій промпт...",
-explain:"Перевір, чи зрозуміло з твого запиту, що саме потрібно проаналізувати та який результат отримати."
+text:"Уяви, що потрібно з'ясувати, чому відеоплатформа рекомендує певні ролики. Які складові потрібно включити до якісного промпту?",
+options:[
+"Чітко сформулювати завдання для ШІ",
+"Описати контекст ситуації",
+"Надати дані про перегляди та вподобання",
+"Вказати, який результат потрібно отримати",
+"Додати випадкову інформацію, не пов'язану із завданням"
+],
+correct:[0,1,2,3],
+explain:"Якісний промпт має містити завдання, контекст, необхідні дані та очікуваний результат."
 },
 
 {
-type:"text",
+type:"multi",
 title:"Поясни можливу помилку алгоритму",
-text:"Користувач переглянув одне відео про кулінарію, але не цікавиться цією темою. Після цього платформа почала пропонувати йому багато кулінарних роликів. Поясни, чому так могло статися.",
-placeholder:"Твоя відповідь...",
-explain:"Алгоритм міг сприйняти один перегляд як сигнал інтересу. Але одного сигналу недостатньо, щоб точно визначити вподобання."
+text:"Користувач переглянув одне відео про кулінарію, але не цікавиться цією темою. Після цього платформа почала пропонувати йому багато кулінарних роликів. Які пояснення можуть бути правильними?",
+options:[
+"Алгоритм міг сприйняти один перегляд як сигнал інтересу",
+"Система могла зробити поспішний висновок про вподобання користувача",
+"Одного перегляду завжди достатньо, щоб точно визначити інтереси",
+"Алгоритм міг недостатньо врахувати інші дії користувача",
+"Рекомендації алгоритму ніколи не бувають помилковими"
+],
+correct:[0,1,3],
+explain:"Алгоритм може помилково оцінити інтереси за недостатньою кількістю даних."
 },
 
 {
-type:"text",
+type:"multi",
 title:"Зроби підсумковий висновок",
-text:"Чи можна повністю довіряти рекомендаціям алгоритмів? Напиши короткий висновок, використавши поняття «цифровий слід», «дані» та «прогноз».",
-placeholder:"Мій висновок...",
-explain:"У висновку важливо показати, що алгоритми аналізують дані цифрового сліду, але їхні рекомендації залишаються прогнозами."
+text:"Чи можна повністю довіряти рекомендаціям алгоритмів? Обери правильні твердження.",
+options:[
+"Алгоритми аналізують дані цифрового сліду користувача",
+"Рекомендації алгоритму є прогнозом, а не гарантованим результатом",
+"Алгоритми завжди правильно визначають інтереси людини",
+"Людина повинна критично оцінювати запропоновану інформацію",
+"Чим більше даних, тим абсолютно безпомилковішим стає будь-який алгоритм"
+],
+correct:[0,1,3],
+explain:"Алгоритми аналізують цифровий слід і формують прогнози, але їхні рекомендації можуть бути неточними."
 }
 
 ];
@@ -540,6 +561,7 @@ function startLab(event){
     document.getElementById("saveMessage").textContent=
         "Роботу розпочато. Результати перевірених завдань надсилатимуться до журналу.";
 
+    renderTasks();
     updateProgress();
     sendProgress("У процесі");
 
@@ -605,10 +627,6 @@ function renderTasks(){
             html+=`</div>`;
         }
 
-        if(t.type==="text"){
-            html+=`<textarea placeholder="${t.placeholder}" id="answer${i}">${answers[i]||""}</textarea>`;
-        }
-
         html+=`<button class="btn" onclick="checkTask(${i})">Перевірити</button>
             <div class="feedback" id="feedback${i}"></div>
         </div>`;
@@ -633,63 +651,6 @@ function sameArray(a,b){
 
 
 /* =====================================================
-   ПЕРЕВІРКА ТЕКСТОВИХ ВІДПОВІДЕЙ ЗА ЗМІСТОМ
-===================================================== */
-
-function evaluateText(i,value){
-    const text=value.toLowerCase().replace(/[’‘`]/g,"'");
-
-    if(i===21){
-        const hasTask=/проаналіз|аналіз|з'ясува|визнач|поясн|дослід/.test(text);
-        const hasContext=/рекомендац|відео|платформ|користувач|перегляд/.test(text);
-        const hasResult=/поясн|причин|виснов|які теми|чому|результат|дані/.test(text);
-
-        const count=[hasTask,hasContext,hasResult].filter(Boolean).length;
-
-        return {
-            ok:count===3,
-            message:count===3
-                ?"У запиті є завдання, контекст і вимога до відповіді."
-                :"У промпті мають бути три складові: чітке завдання, контекст ситуації та вимога до результату."
-        };
-    }
-
-    if(i===22){
-        const hasAlgorithm=/алгоритм|система|платформ/.test(text);
-        const hasOneView=/одн|один|перегляд|відео/.test(text);
-        const hasInference=/сигнал|інтерес|припущ|виріш|вваж|сприйня/.test(text);
-        const hasLimitation=/помил|неточ|недостат|не означ|не можна|замало|недостатньо|одного.*недостат/.test(text);
-
-        const count=[hasAlgorithm,hasOneView,hasInference,hasLimitation].filter(Boolean).length;
-
-        return {
-            ok:count>=3 && hasAlgorithm && hasOneView,
-            message:count>=3 && hasAlgorithm && hasOneView
-                ?"Пояснення враховує роботу алгоритму, один перегляд і можливу помилку прогнозу."
-                :"Поясни, як алгоритм міг сприйняти один перегляд як сигнал інтересу та чому цього недостатньо для точного висновку."
-        };
-    }
-
-    if(i===23){
-        const hasTrace=/цифров/.test(text)&&/слід/.test(text);
-        const hasData=/дан/.test(text);
-        const hasForecast=/прогноз|передбач|рекомендац/.test(text);
-
-        const count=[hasTrace,hasData,hasForecast].filter(Boolean).length;
-
-        return {
-            ok:count===3,
-            message:count===3
-                ?"Висновок містить усі три необхідні поняття: цифровий слід, дані та прогноз."
-                :"У висновку потрібно використати всі три поняття: «цифровий слід», «дані» та «прогноз»."
-        };
-    }
-
-    return {ok:false,message:"Не вдалося перевірити відповідь."};
-}
-
-
-/* =====================================================
    ПЕРЕВІРКА КОНКРЕТНОГО ЗАВДАННЯ
 ===================================================== */
 
@@ -702,14 +663,19 @@ function checkTask(i){
     let correct=false;
     let message=t.explain;
 
-    if(t.type==="single" || t.type==="multi" || t.type==="remove" || t.type==="build"){
+    if(t.type==="single" || t.type==="multi" ||
+       t.type==="remove" || t.type==="build"){
+
         const selected=getSelected(i);
         answers[i]=selected;
 
         if(t.type==="single"){
             correct=selected.length===1 && selected[0]===t.correct;
         }else{
-            correct=sameArray(selected,[...t.correct].sort((a,b)=>a-b));
+            correct=sameArray(
+                selected,
+                [...t.correct].sort((a,b)=>a-b)
+            );
         }
 
         if(selected.length===0){
@@ -720,28 +686,15 @@ function checkTask(i){
     }
 
     if(t.type==="order"){
-        const values=[...document.querySelectorAll(`#task${i} .order-select`)]
-            .map(x=>Number(x.value));
+        const values=[
+            ...document.querySelectorAll(`#task${i} .order-select`)
+        ].map(x=>Number(x.value));
 
         answers[i]=values;
 
         correct=values.every(v=>v>0) &&
             new Set(values).size===values.length &&
             sameArray(values,t.correct);
-    }
-
-    if(t.type==="text"){
-        const value=document.getElementById("answer"+i).value.trim();
-        answers[i]=value;
-
-        if(value.length<20){
-            correct=false;
-            message="Додай більше змісту. Напиши кілька повних речень.";
-        }else{
-            const evaluation=evaluateText(i,value);
-            correct=evaluation.ok;
-            message=evaluation.message;
-        }
     }
 
     const wasCompleted=completed.has(i);
@@ -914,7 +867,7 @@ function finishWork(){
         <p><b>${student.surname} ${student.firstName}</b>, ${student.studentClass}</p>
         <p>Виконано завдань: ${completed.size} із 24</p>
         <p>Результат: ${points} балів із ${MAX_POINTS}</p>
-        <p>Результат надіслано до журналу вчителя. Перевірити запис можна в журналі.</p>
+        <p>Запит на збереження результату надіслано до журналу вчителя.</p>
         <button class="btn" onclick="window.print()">Зберегти результат / Друк</button>
     `;
 
