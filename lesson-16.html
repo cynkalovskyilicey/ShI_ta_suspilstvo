@@ -38,7 +38,7 @@ input[type=text],textarea,select{
 }
 textarea{min-height:90px;resize:vertical}
 label.field{display:block;font-size:13px;color:var(--muted)}
-label.field input{margin-top:5px}
+label.field input,label.field select{margin-top:5px}
 .task{
     background:rgba(5,18,38,.55);border:1px solid var(--border);
     border-radius:12px;padding:18px;margin:15px 0;
@@ -74,6 +74,27 @@ label.field input{margin-top:5px}
     z-index:1000;animation:fall linear forwards;opacity:.75;
 }
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
+
+.registration-submit{
+    margin-top:17px;padding:12px 20px;width:100%;
+    border:0;border-radius:8px;
+    background:linear-gradient(135deg,#2563eb,#0891b2);
+    color:white;font-weight:bold;font-size:15px;cursor:pointer;
+}
+.save-row{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;flex-wrap:wrap;margin-top:14px;
+}
+.save-message{color:var(--muted);font-size:12px;flex:1;min-width:180px}
+.save-button{
+    border:1px solid #397bb5;border-radius:8px;padding:10px 15px;
+    background:#183b5b;color:#e1f1ff;font-weight:700;cursor:pointer;
+}
+.save-button:disabled{opacity:.5;cursor:not-allowed}
+body:not(.started) #practiceCard,
+body:not(.started) #summaryCard{display:none}
+body.started #registrationCard{display:none}
+
 @media(max-width:650px){
     .student-grid{grid-template-columns:1fr}
     .card{padding:15px}
@@ -96,41 +117,92 @@ label.field input{margin-top:5px}
     <p>Досліджуй, аналізуй, упорядковуй інформацію та перевіряй роботу алгоритмів.</p>
 </section>
 
-<section class="card">
+<section class="card" id="registrationCard">
     <h2>Дані учня</h2>
     <p class="muted">Заповни перед початком роботи.</p>
-    <div class="student-grid">
-        <label class="field">Прізвище
-            <input type="text" id="surname" placeholder="Прізвище">
-        </label>
-        <label class="field">Ім'я
-            <input type="text" id="firstname" placeholder="Ім'я">
-        </label>
-        <label class="field">Клас
-            <input type="text" id="className" placeholder="Наприклад, 10-А">
-        </label>
-    </div>
+
+    <form id="studentForm" onsubmit="startLab(event)">
+        <div class="student-grid">
+            <label class="field">Прізвище
+                <input type="text" id="surname" placeholder="Прізвище" required maxlength="60">
+            </label>
+
+            <label class="field">Ім'я
+                <input type="text" id="firstname" placeholder="Ім'я" required maxlength="60">
+            </label>
+
+            <label class="field">Клас
+                <select id="className" required>
+                    <option value="">Оберіть клас</option>
+                    <option value="10-Т/П">10-Т/П</option>
+                </select>
+            </label>
+        </div>
+
+        <button class="registration-submit" type="submit">
+            Почати практикум →
+        </button>
+    </form>
 </section>
 
-<section class="card">
+<section class="card" id="practiceCard">
     <h2>Виконання практикуму</h2>
     <p class="muted">Виконуй завдання послідовно. Після кожного натискай «Перевірити».</p>
-    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
-    <p id="progressText" class="muted">Виконано: 0 із 24</p>
+
+    <div class="progress-wrap">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <p id="progressText" class="muted">Виконано: 0 із 24 · 0 із 24 балів</p>
+
+    <div class="save-row">
+        <span class="save-message" id="saveMessage">
+            Результати надсилатимуться до журналу після перевірки завдань.
+        </span>
+        <button type="button" class="save-button" id="saveButton"
+                onclick="manualSave()" disabled>
+            💾 Зберегти результат
+        </button>
+    </div>
+
     <div id="tasks"></div>
 </section>
 
-<section class="card">
+<section class="card" id="summaryCard">
     <h2>Підсумок роботи</h2>
     <p class="muted">Коли завершиш усі завдання, натисни кнопку нижче.</p>
+
     <button class="btn" onclick="finishWork()">Завершити практикум</button>
     <button class="btn secondary" onclick="resetWork()">Почати спочатку</button>
+
     <div id="finalResult" class="feedback"></div>
 </section>
 
 </main>
 
 <script>
+/* =====================================================
+   ПІДКЛЮЧЕННЯ ДО ЖУРНАЛУ
+===================================================== */
+
+const RESULTS_WEB_APP_URL =
+"https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
+
+const EXERCISE_NAME = "Практикум 16 — Штучний інтелект у нашому житті";
+const MAX_POINTS = 24;
+
+let student = null;
+let startedAt = null;
+let attemptId = null;
+let attemptFinished = false;
+let saveQueue = Promise.resolve();
+let sendingResult = false;
+
+
+/* =====================================================
+   ЗАВДАННЯ
+===================================================== */
+
 const tasks = [
 
 {
@@ -423,9 +495,70 @@ explain:"У висновку важливо показати, що алгори�
 
 ];
 
+
+/* =====================================================
+   СТАН РОБОТИ
+===================================================== */
+
 let completed = new Set();
 let points = 0;
 let answers = {};
+
+
+/* =====================================================
+   РЕЄСТРАЦІЯ
+===================================================== */
+
+function startLab(event){
+    event.preventDefault();
+
+    const form=document.getElementById("studentForm");
+    if(!form.reportValidity())return;
+
+    student={
+        surname:document.getElementById("surname").value.trim(),
+        firstName:document.getElementById("firstname").value.trim(),
+        studentClass:document.getElementById("className").value
+    };
+
+    if(!student.surname||!student.firstName||!student.studentClass){
+        alert("Заповни, будь ласка, усі поля.");
+        return;
+    }
+
+    startedAt=Date.now();
+    attemptId=createAttemptId();
+    attemptFinished=false;
+
+    completed=new Set();
+    points=0;
+    answers={};
+
+    document.body.classList.add("started");
+
+    document.getElementById("saveButton").disabled=false;
+    document.getElementById("saveMessage").textContent=
+        "Роботу розпочато. Результати перевірених завдань надсилатимуться до журналу.";
+
+    updateProgress();
+    sendProgress("У процесі");
+
+    document.getElementById("practiceCard").scrollIntoView({behavior:"smooth"});
+}
+
+function createAttemptId(){
+    if(window.crypto&&typeof window.crypto.randomUUID==="function"){
+        return window.crypto.randomUUID();
+    }
+
+    return "lesson-16-"+Date.now()+"-"+
+        Math.random().toString(36).substring(2,12);
+}
+
+
+/* =====================================================
+   ВІДОБРАЖЕННЯ ЗАВДАНЬ
+===================================================== */
 
 function renderTasks(){
     const root=document.getElementById("tasks");
@@ -439,27 +572,36 @@ function renderTasks(){
 
         if(t.type==="single" || t.type==="multi" || t.type==="remove" || t.type==="build"){
             html+=`<div class="options">`;
+
             t.options.forEach((o,j)=>{
                 const checked=answers[i]?.includes(j)?"checked":"";
                 const inputType=t.type==="single"?"radio":"checkbox";
+
                 html+=`<label class="option">
                     <input type="${inputType}" name="task${i}" value="${j}" ${checked}>
                     <span>${o}</span>
                 </label>`;
             });
+
             html+=`</div>`;
         }
 
         if(t.type==="order"){
             html+=`<div class="options">`;
+
             t.items.forEach((item,j)=>{
+                const selected=answers[i]?.[j]||"";
+
                 html+=`<label class="field">${item}
                     <select class="order-select" data-index="${j}">
                         <option value="">Обери порядок</option>
-                        ${t.items.map((_,n)=>`<option value="${n+1}">${n+1}</option>`).join("")}
+                        ${t.items.map((_,n)=>
+                            `<option value="${n+1}" ${Number(selected)===n+1?"selected":""}>${n+1}</option>`
+                        ).join("")}
                     </select>
                 </label>`;
             });
+
             html+=`</div>`;
         }
 
@@ -475,6 +617,11 @@ function renderTasks(){
     });
 }
 
+
+/* =====================================================
+   ПЕРЕВІРКА ВІДПОВІДЕЙ
+===================================================== */
+
 function getSelected(i){
     return [...document.querySelectorAll(`input[name="task${i}"]:checked`)]
         .map(x=>Number(x.value)).sort((a,b)=>a-b);
@@ -484,9 +631,74 @@ function sameArray(a,b){
     return a.length===b.length && a.every((v,i)=>v===b[i]);
 }
 
+
+/* =====================================================
+   ПЕРЕВІРКА ТЕКСТОВИХ ВІДПОВІДЕЙ ЗА ЗМІСТОМ
+===================================================== */
+
+function evaluateText(i,value){
+    const text=value.toLowerCase().replace(/[’‘`]/g,"'");
+
+    if(i===21){
+        const hasTask=/проаналіз|аналіз|з'ясува|визнач|поясн|дослід/.test(text);
+        const hasContext=/рекомендац|відео|платформ|користувач|перегляд/.test(text);
+        const hasResult=/поясн|причин|виснов|які теми|чому|результат|дані/.test(text);
+
+        const count=[hasTask,hasContext,hasResult].filter(Boolean).length;
+
+        return {
+            ok:count===3,
+            message:count===3
+                ?"У запиті є завдання, контекст і вимога до відповіді."
+                :"У промпті мають бути три складові: чітке завдання, контекст ситуації та вимога до результату."
+        };
+    }
+
+    if(i===22){
+        const hasAlgorithm=/алгоритм|система|платформ/.test(text);
+        const hasOneView=/одн|один|перегляд|відео/.test(text);
+        const hasInference=/сигнал|інтерес|припущ|виріш|вваж|сприйня/.test(text);
+        const hasLimitation=/помил|неточ|недостат|не означ|не можна|замало|недостатньо|одного.*недостат/.test(text);
+
+        const count=[hasAlgorithm,hasOneView,hasInference,hasLimitation].filter(Boolean).length;
+
+        return {
+            ok:count>=3 && hasAlgorithm && hasOneView,
+            message:count>=3 && hasAlgorithm && hasOneView
+                ?"Пояснення враховує роботу алгоритму, один перегляд і можливу помилку прогнозу."
+                :"Поясни, як алгоритм міг сприйняти один перегляд як сигнал інтересу та чому цього недостатньо для точного висновку."
+        };
+    }
+
+    if(i===23){
+        const hasTrace=/цифров/.test(text)&&/слід/.test(text);
+        const hasData=/дан/.test(text);
+        const hasForecast=/прогноз|передбач|рекомендац/.test(text);
+
+        const count=[hasTrace,hasData,hasForecast].filter(Boolean).length;
+
+        return {
+            ok:count===3,
+            message:count===3
+                ?"Висновок містить усі три необхідні поняття: цифровий слід, дані та прогноз."
+                :"У висновку потрібно використати всі три поняття: «цифровий слід», «дані» та «прогноз»."
+        };
+    }
+
+    return {ok:false,message:"Не вдалося перевірити відповідь."};
+}
+
+
+/* =====================================================
+   ПЕРЕВІРКА КОНКРЕТНОГО ЗАВДАННЯ
+===================================================== */
+
 function checkTask(i){
+    if(!student||!startedAt)return;
+
     const t=tasks[i];
     const box=document.getElementById("feedback"+i);
+
     let correct=false;
     let message=t.explain;
 
@@ -510,7 +722,9 @@ function checkTask(i){
     if(t.type==="order"){
         const values=[...document.querySelectorAll(`#task${i} .order-select`)]
             .map(x=>Number(x.value));
+
         answers[i]=values;
+
         correct=values.every(v=>v>0) &&
             new Set(values).size===values.length &&
             sameArray(values,t.correct);
@@ -519,101 +733,255 @@ function checkTask(i){
     if(t.type==="text"){
         const value=document.getElementById("answer"+i).value.trim();
         answers[i]=value;
+
         if(value.length<20){
-            box.className="feedback bad";
-            box.textContent="Додай більше змісту. Напиши хоча б кілька повних речень.";
-            return;
+            correct=false;
+            message="Додай більше змісту. Напиши кілька повних речень.";
+        }else{
+            const evaluation=evaluateText(i,value);
+            correct=evaluation.ok;
+            message=evaluation.message;
         }
-        completed.add(i);
-        box.className="feedback neutral";
-        box.textContent="Відповідь збережено. Перевір її за поясненням: "+message;
-        updateProgress();
-        return;
     }
 
+    const wasCompleted=completed.has(i);
+    let changed=false;
+
     if(correct){
-        if(!completed.has(i)){
-            points++;
+        if(!wasCompleted){
             completed.add(i);
+            points++;
+            changed=true;
         }
+
         box.className="feedback good";
         box.textContent="Правильно! "+message;
+
+        if(changed){
+            sendProgress("У процесі");
+        }
     }else{
-        if(completed.has(i)){
+        if(wasCompleted){
             completed.delete(i);
             points=Math.max(0,points-1);
+            changed=true;
         }
+
         box.className="feedback bad";
-        box.textContent="Є неточність. Спробуй ще раз. Підказка: "+message;
+        box.textContent="Є неточність. Спробуй ще раз. "+message;
+
+        if(changed){
+            sendProgress("У процесі");
+        }
     }
 
     updateProgress();
 }
 
+
+/* =====================================================
+   ПРОГРЕС
+===================================================== */
+
 function updateProgress(){
     const count=completed.size;
-    document.getElementById("progress").style.width=(count/24*100)+"%";
-    document.getElementById("progressText").textContent=`Виконано: ${count} із 24`;
+
+    document.getElementById("progress").style.width=
+        (count/tasks.length*100)+"%";
+
+    document.getElementById("progressText").textContent=
+        `Виконано: ${count} із 24 · ${points} із ${MAX_POINTS} балів`;
 }
 
+
+/* =====================================================
+   ФОРМУВАННЯ РЕЗУЛЬТАТУ ДЛЯ ЖУРНАЛУ
+===================================================== */
+
+function createPayload(status){
+    return {
+        surname:student.surname,
+        firstName:student.firstName,
+        studentClass:student.studentClass,
+        exercise:EXERCISE_NAME,
+        completed:completed.size,
+        total:tasks.length,
+        points:points,
+        maxPoints:MAX_POINTS,
+        duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
+        attemptId:attemptId,
+        status:status
+    };
+}
+
+
+/* =====================================================
+   НАДСИЛАННЯ РЕЗУЛЬТАТУ
+===================================================== */
+
+function sendProgress(status){
+    if(!student||!startedAt||!attemptId){
+        return Promise.resolve();
+    }
+
+    const payload=createPayload(status);
+
+    saveQueue=saveQueue.catch(function(){}).then(function(){
+        return sendRequest(payload);
+    });
+
+    return saveQueue;
+}
+
+
+function sendRequest(payload){
+    const message=document.getElementById("saveMessage");
+    const button=document.getElementById("saveButton");
+
+    sendingResult=true;
+    button.disabled=true;
+    button.textContent="Надсилання...";
+
+    message.textContent="Надсилаємо результат до журналу...";
+
+    const formData=new URLSearchParams();
+    formData.append("data",JSON.stringify(payload));
+
+    return fetch(RESULTS_WEB_APP_URL,{
+        method:"POST",
+        mode:"no-cors",
+        body:formData
+    })
+    .then(function(){
+        message.textContent=
+            "Запит на збереження надіслано. Перевірити запис можна в журналі вчителя.";
+    })
+    .catch(function(error){
+        console.error("Помилка надсилання:",error);
+
+        message.textContent=
+            "Не вдалося надіслати результат. Перевір підключення та спробуй зберегти ще раз.";
+    })
+    .finally(function(){
+        sendingResult=false;
+        button.disabled=false;
+        button.textContent="💾 Зберегти результат";
+    });
+}
+
+
+/* =====================================================
+   РУЧНЕ ЗБЕРЕЖЕННЯ
+===================================================== */
+
+function manualSave(){
+    if(!student||!attemptId||sendingResult)return;
+
+    const status=attemptFinished?"Завершено":"У процесі";
+
+    sendProgress(status);
+}
+
+
+/* =====================================================
+   ЗАВЕРШЕННЯ ПРАКТИКУМУ
+===================================================== */
+
 function finishWork(){
-    const surname=document.getElementById("surname").value.trim();
-    const firstname=document.getElementById("firstname").value.trim();
-    const className=document.getElementById("className").value.trim();
     const result=document.getElementById("finalResult");
 
-    if(!surname||!firstname||!className){
+    if(!student){
         result.className="feedback bad";
-        result.textContent="Заповни прізвище, ім'я та клас.";
+        result.textContent="Спочатку зареєструйся.";
         return;
     }
 
-    if(completed.size<24){
+    if(completed.size<tasks.length){
         result.className="feedback bad";
-        result.textContent=`Ти виконав(ла) ${completed.size} із 24 завдань. Заверши решту.`;
+        result.textContent=
+            `Ти виконав(ла) ${completed.size} із 24 завдань. Заверши решту.`;
+
+        result.scrollIntoView({behavior:"smooth"});
         return;
     }
 
-    const percent=Math.round(completed.size/24*100);
+    attemptFinished=true;
 
     result.className="feedback good";
+
     result.innerHTML=`
         <div class="result">Практикум завершено!</div>
-        <p><b>${surname} ${firstname}</b>, ${className}</p>
+        <p><b>${student.surname} ${student.firstName}</b>, ${student.studentClass}</p>
         <p>Виконано завдань: ${completed.size} із 24</p>
-        <p>Результат автоматичної перевірки: ${points} балів із 19</p>
-        <p>Відповіді на відкриті завдання збережено на цій сторінці для перегляду.</p>
+        <p>Результат: ${points} балів із ${MAX_POINTS}</p>
+        <p>Результат надіслано до журналу вчителя. Перевірити запис можна в журналі.</p>
         <button class="btn" onclick="window.print()">Зберегти результат / Друк</button>
     `;
+
+    sendProgress("Завершено");
 
     result.scrollIntoView({behavior:"smooth"});
 }
 
+
+/* =====================================================
+   ПОЧАТИ СПОЧАТКУ
+===================================================== */
+
 function resetWork(){
     if(!confirm("Очистити всі відповіді та почати спочатку?"))return;
+
     completed.clear();
     points=0;
     answers={};
+
+    attemptFinished=false;
+    startedAt=Date.now();
+    attemptId=createAttemptId();
+
     renderTasks();
     updateProgress();
+
     document.getElementById("finalResult").className="feedback";
+    document.getElementById("finalResult").innerHTML="";
+
+    document.getElementById("saveMessage").textContent=
+        "Розпочато нову спробу. Результати надсилатимуться до журналу.";
+
+    sendProgress("У процесі");
+
+    document.getElementById("practiceCard").scrollIntoView({behavior:"smooth"});
 }
 
-renderTasks();
 
-// Сніжинки
+/* =====================================================
+   ПОЧАТКОВЕ ВІДОБРАЖЕННЯ
+===================================================== */
+
+renderTasks();
+updateProgress();
+
+
+/* =====================================================
+   СНІЖИНКИ
+===================================================== */
+
 function makeSnow(){
     const snow=document.createElement("div");
+
     snow.className="snowflake";
     snow.textContent="❄";
     snow.style.left=Math.random()*100+"vw";
     snow.style.fontSize=(10+Math.random()*15)+"px";
     snow.style.animationDuration=(7+Math.random()*9)+"s";
+
     document.body.appendChild(snow);
+
     setTimeout(()=>snow.remove(),17000);
 }
+
 setInterval(makeSnow,450);
+
 </script>
 </body>
 </html>
-
