@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -9,9 +10,7 @@
 <style>
 *{box-sizing:border-box}
 body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    color:#eaf2ff;
+    margin:0;font-family:Arial,sans-serif;color:#eaf2ff;
     background:
       radial-gradient(circle at 15% 10%,#15345a 0,transparent 35%),
       radial-gradient(circle at 85% 85%,#281b52 0,transparent 35%),
@@ -42,7 +41,10 @@ p{line-height:1.6}
     border:1px solid #29466c;background:#10233d;
     color:#aabbd3;font-weight:bold
 }
-.step.active{background:linear-gradient(135deg,#2563eb,#5140a9);color:white;border-color:#5285c7}
+.step.active{
+    background:linear-gradient(135deg,#2563eb,#5140a9);
+    color:white;border-color:#5285c7
+}
 label{display:block;color:#b9cbe3;font-size:13px;margin:13px 0 6px}
 input,textarea,select{
     width:100%;padding:12px 13px;border-radius:8px;
@@ -55,8 +57,7 @@ textarea{min-height:85px;resize:vertical;line-height:1.5}
 .btn{
     border:1px solid #42638b;border-radius:8px;
     padding:11px 16px;color:#eaf2ff;
-    background:#183456;font-weight:bold;
-    transition:.2s
+    background:#183456;font-weight:bold;transition:.2s
 }
 .btn:hover{border-color:#60a5fa;background:#214675}
 .btn.primary{background:linear-gradient(135deg,#2563eb,#5140a9);border:0}
@@ -86,6 +87,13 @@ hr{border:0;border-top:1px solid #29466c;margin:20px 0}
     background:#102b49;border:1px solid #31577f;
     color:#c8dcf8;font-size:13px;line-height:1.6
 }
+.file-box{
+    margin-top:12px;padding:13px;
+    border:1px dashed #42638b;border-radius:9px;
+    background:#0b2039
+}
+.file-box p{margin:0 0 10px}
+.file-button{display:inline-flex;align-items:center;gap:7px}
 footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 @media(max-width:650px){
     .grid{grid-template-columns:1fr}
@@ -113,8 +121,9 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 
 <div class="notice">
     Працюйте зі структурою сторінки, додавайте картки й текстові блоки.
+    Можна також вибрати готовий HTML-файл із комп'ютера — конструктор
+    підставить його назву в посилання картки.
     Результат можна переглянути та завантажити як готовий HTML-файл.
-    Поточна сторінка вашого сайту при цьому не змінюється.
 </div>
 
 <div class="steps" style="margin-top:22px">
@@ -202,6 +211,7 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     <div class="notice">
         <strong>Зверніть увагу:</strong> JSON зберігає структуру проєкту для подальшого редагування.
         HTML — це готова сторінка, яку можна завантажити до основного GitHub-репозиторію.
+        Вибрані HTML-файли уроків потрібно окремо розмістити в репозиторії.
     </div>
 
     <div class="actions">
@@ -213,10 +223,10 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     <hr>
     <h3>Порядок розміщення</h3>
     <ol class="muted" style="line-height:2">
-        <li>Завантажте HTML-файл.</li>
-        <li>Перевірте його на своєму комп'ютері.</li>
-        <li>Додайте файл до репозиторію interactives-.</li>
-        <li>Відкрийте сторінку через GitHub Pages.</li>
+        <li>Завантажте HTML-файл сторінки.</li>
+        <li>Завантажте самі файли уроків, якщо їх ще немає в репозиторії.</li>
+        <li>Розмістіть сторінку та уроки в потрібному репозиторії GitHub.</li>
+        <li>Перевірте посилання через GitHub Pages.</li>
     </ol>
 
     <div class="actions">
@@ -228,9 +238,12 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 </div>
 
 <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+<input type="file" id="htmlFile" accept=".html,.htm,text/html" hidden>
 
 <script>
 const STORAGE_KEY = "siteConstructorAI_v1";
+
+let selectedCardForHTML = null;
 
 let project = {
     title: "Штучний інтелект",
@@ -405,6 +418,33 @@ function createCardEditor(section,card,index){
     addField(box,"Назва картки",card,"title");
     addTextField(box,"Опис",card,"description");
     addField(box,"Посилання",card,"link");
+
+    // Вибір готового HTML-файлу
+    const fileBox = document.createElement("div");
+    fileBox.className = "file-box";
+
+    const fileText = document.createElement("p");
+    fileText.className = "muted";
+    fileText.textContent = card.link
+        ? "Посилання картки: "+card.link
+        : "Можна вибрати готовий HTML-файл із комп'ютера.";
+
+    const fileButton = document.createElement("button");
+    fileButton.type = "button";
+    fileButton.className = "btn file-button";
+    fileButton.textContent = "📄 Вибрати HTML-файл";
+    fileButton.onclick = ()=>chooseHTMLFile(card);
+
+    fileBox.append(fileText,fileButton);
+
+    const hint = document.createElement("p");
+    hint.className = "muted";
+    hint.style.margin = "10px 0 0";
+    hint.textContent = "Файл не копіюється в конструктор. Його потрібно окремо завантажити до того самого репозиторію GitHub.";
+    fileBox.append(hint);
+
+    box.append(fileBox);
+
     addField(box,"Текст кнопки",card,"button");
 
     const checkLabel = document.createElement("label");
@@ -422,6 +462,66 @@ function createCardEditor(section,card,index){
 
     return box;
 }
+
+function chooseHTMLFile(card){
+    selectedCardForHTML = card;
+    const input = document.getElementById("htmlFile");
+    input.value = "";
+    input.click();
+}
+
+document.getElementById("htmlFile").addEventListener("change",event=>{
+    const file = event.target.files[0];
+    if(!file || !selectedCardForHTML)return;
+
+    const card = selectedCardForHTML;
+    const reader = new FileReader();
+
+    reader.onload = ()=>{
+        try{
+            const html = String(reader.result || "");
+            const parser = new DOMParser();
+            const documentHTML = parser.parseFromString(html,"text/html");
+            const pageName = documentHTML.querySelector("title")?.textContent.trim();
+
+            card.link = file.name;
+
+            if(pageName && (!card.title || card.title==="Нова картка")){
+                card.title = pageName;
+            }
+
+            if(!card.button){
+                card.button = "Відкрити";
+            }
+
+            renderEditor();
+
+            alert(
+                "HTML-файл вибрано!\n\n"+
+                "Файл: "+file.name+
+                (pageName ? "\nНазва сторінки: "+pageName : "")+
+                "\n\nТепер збережіть проєкт і не забудьте завантажити сам HTML-файл до репозиторію GitHub."
+            );
+        }catch(error){
+            card.link = file.name;
+            renderEditor();
+            alert("Файл вибрано. Посилання додано: "+file.name);
+        }
+
+        selectedCardForHTML = null;
+        event.target.value = "";
+    };
+
+    reader.onerror = ()=>{
+        card.link = file.name;
+        renderEditor();
+        selectedCardForHTML = null;
+        event.target.value = "";
+        alert("Не вдалося прочитати назву сторінки, але посилання на файл додано.");
+    };
+
+    reader.readAsText(file);
+});
 
 function addField(parent,label,object,key){
     const l = document.createElement("label");
