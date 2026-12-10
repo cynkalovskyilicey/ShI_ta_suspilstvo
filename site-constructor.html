@@ -101,12 +101,26 @@ hr{border:0;border-top:1px solid #29466c;margin:20px 0}
 }
 .empty strong{display:block;color:#dceaff;font-size:17px;margin-bottom:8px}
 footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
+.mode-card{
+    border:1px solid #355477;border-radius:13px;
+    background:#0b1d34;padding:20px;flex:1;min-width:260px
+}
+.mode-card h2{margin-bottom:10px}
+.mode-card p{color:#9eb2ce;font-size:14px;min-height:45px}
+.mode-card .btn{width:100%;margin-top:10px}
+.editor-textarea{
+    width:100%;min-height:550px;font-family:Consolas,monospace;
+    font-size:13px;line-height:1.55;tab-size:4;
+    white-space:pre;overflow:auto;resize:vertical
+}
+.editor-status{font-size:13px;color:#9eb2ce;margin-top:10px}
 @media(max-width:650px){
     .grid{grid-template-columns:1fr}
     .app{padding:15px 10px}
     .panel{padding:16px}
     h1{font-size:25px}
     .preview-frame{height:650px}
+    .editor-textarea{min-height:400px}
 }
 </style>
 </head>
@@ -117,20 +131,44 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 <header class="top">
     <div>
         <div class="brand">Універсальний <span>конструктор сайтів</span></div>
-        <div class="small">Кабінет інформатики · Створення навчальних вебсторінок</div>
+        <div class="small">Кабінет інформатики · Створення та редагування вебсторінок</div>
     </div>
     <div class="actions" style="margin:0">
-        <button class="btn" onclick="newProject()">＋ Новий проєкт</button>
+        <button class="btn" onclick="showMode('create')">＋ Створити</button>
+        <button class="btn" onclick="showMode('edit')">✎ Редагувати HTML</button>
         <button class="btn" onclick="saveProject()">Зберегти JSON</button>
         <button class="btn" onclick="loadProject()">Відкрити JSON</button>
     </div>
 </header>
 
 <div class="notice">
-    Створюйте власні навчальні сайти на будь-яку тематику.
-    Додавайте розділи, картки, текстові блоки та посилання на готові HTML-сторінки.
-    Переглядайте результат і завантажуйте готовий HTML-файл для розміщення на GitHub Pages.
+    Універсальний інструмент для роботи з вебсторінками.
+    Можна створити нову сторінку з нуля або відкрити вже готовий HTML-файл,
+    внести зміни, переглянути результат і зберегти оновлену сторінку.
 </div>
+
+<!-- ВИБІР РЕЖИМУ -->
+<section id="modeSelection" class="panel" style="margin-top:20px">
+    <h1>З чого почнемо?</h1>
+    <p class="muted">Оберіть потрібний режим роботи.</p>
+
+    <div class="grid">
+        <div class="mode-card">
+            <h2>＋ Створити з нуля</h2>
+            <p>Створення нової вебсторінки: налаштування, розділи, картки, текстові блоки та посилання.</p>
+            <button class="btn primary" onclick="showMode('create')">Створити нову сторінку</button>
+        </div>
+
+        <div class="mode-card">
+            <h2>✎ Редагувати готову</h2>
+            <p>Відкрити наявний HTML-файл, змінити його код, переглянути сторінку та зберегти результат.</p>
+            <button class="btn primary" onclick="showMode('edit')">Відкрити готову сторінку</button>
+        </div>
+    </div>
+</section>
+
+<!-- РЕЖИМ СТВОРЕННЯ -->
+<div id="builderMode" class="hidden">
 
 <div class="steps" style="margin-top:22px">
     <button class="step active" onclick="showStep(1)" id="step1">1. Налаштування</button>
@@ -139,7 +177,6 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     <button class="step" onclick="showStep(4)" id="step4">4. Результат</button>
 </div>
 
-<!-- ЕТАП 1 -->
 <section id="page1" class="panel">
     <h1>Налаштування сайту</h1>
     <p class="muted">Вкажіть основну інформацію майбутньої сторінки.</p>
@@ -173,11 +210,11 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     <input id="footerText" value="© 2026 Кабінет інформатики">
 
     <div class="actions">
+        <button class="btn" onclick="showMode('home')">← До вибору режиму</button>
         <button class="btn primary" onclick="showStep(2)">Далі: наповнення →</button>
     </div>
 </section>
 
-<!-- ЕТАП 2 -->
 <section id="page2" class="panel hidden">
     <h1>Наповнення сайту</h1>
     <p class="muted">Створюйте власну структуру. Тематика, кількість розділів і карток не обмежені.</p>
@@ -196,7 +233,6 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     </div>
 </section>
 
-<!-- ЕТАП 3 -->
 <section id="page3" class="panel hidden">
     <h1>Попередній перегляд</h1>
     <p class="muted">Так виглядатиме майбутня сторінка на вашому сайті.</p>
@@ -209,7 +245,6 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     </div>
 </section>
 
-<!-- ЕТАП 4 -->
 <section id="page4" class="panel hidden">
     <h1>Збереження та генерація</h1>
     <p>Ваш проєкт готовий до збереження.</p>
@@ -240,17 +275,72 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     </div>
 </section>
 
+</div>
+
+<!-- РЕЖИМ РЕДАГУВАННЯ ГОТОВОГО HTML -->
+<section id="htmlEditMode" class="panel hidden" style="margin-top:20px">
+    <h1>Редагування готової вебсторінки</h1>
+    <p class="muted">
+        Відкрийте HTML-файл зі свого комп'ютера. Його вміст з'явиться в редакторі.
+        Зміни можна одразу перевіряти в попередньому перегляді.
+    </p>
+
+    <div class="notice">
+        Цей режим редагує вихідний HTML-код сторінки. Він не замінює її власну структуру
+        шаблоном конструктора, тому наявні стилі та скрипти залишаються у файлі.
+    </div>
+
+    <div class="file-box">
+        <h3>1. Відкрити HTML-файл</h3>
+        <p class="muted" id="loadedFileName">Файл ще не вибрано.</p>
+        <div class="actions">
+            <button class="btn primary" onclick="document.getElementById('existingHtmlFile').click()">
+                📄 Вибрати HTML-файл із комп'ютера
+            </button>
+            <button class="btn" onclick="clearExistingHTML()">Очистити редактор</button>
+        </div>
+    </div>
+
+    <label>2. Код вебсторінки (HTML, CSS, JavaScript)</label>
+    <textarea id="htmlSource" class="editor-textarea" spellcheck="false"
+    placeholder="Спочатку виберіть HTML-файл із комп'ютера..."></textarea>
+
+    <div class="editor-status" id="editorStatus">Очікування HTML-файлу.</div>
+
+    <div class="actions">
+        <button class="btn primary" onclick="updateExistingPreview()">Оновити попередній перегляд</button>
+        <button class="btn" onclick="downloadEditedHTML()">Зберегти змінений HTML</button>
+    </div>
+
+    <hr>
+
+    <h2>3. Попередній перегляд</h2>
+    <p class="muted">Тут відображається сторінка з поточного коду редактора.</p>
+
+    <iframe id="existingPreview" class="preview-frame"
+    title="Перегляд відредагованої сторінки"
+    sandbox="allow-forms allow-modals allow-popups allow-scripts"></iframe>
+
+    <div class="actions">
+        <button class="btn" onclick="showMode('home')">← До вибору режиму</button>
+        <button class="btn primary" onclick="downloadEditedHTML()">Завантажити готову сторінку</button>
+    </div>
+</section>
+
 <footer>Універсальний конструктор сайтів · Кабінет інформатики</footer>
 </div>
 
 <input type="file" id="jsonFile" accept=".json,application/json" hidden>
 <input type="file" id="htmlFile" accept=".html,.htm,text/html" hidden>
+<input type="file" id="existingHtmlFile" accept=".html,.htm,text/html" hidden>
 
 <script>
 const STORAGE_KEY = "universalSiteConstructor_v2";
 const OLD_STORAGE_KEY = "siteConstructorAI_v1";
 
 let selectedCardForHTML = null;
+let existingHTMLFileName = "edited-page.html";
+let existingHTMLLoaded = false;
 
 function createBlankProject(){
     return {
@@ -265,6 +355,20 @@ function createBlankProject(){
 }
 
 let project = createBlankProject();
+
+function showMode(mode){
+    document.getElementById("modeSelection").classList.toggle("hidden",mode!=="home");
+    document.getElementById("builderMode").classList.toggle("hidden",mode!=="create");
+    document.getElementById("htmlEditMode").classList.toggle("hidden",mode!=="edit");
+
+    if(mode==="create"){
+        writeSettings();
+        renderEditor();
+        showStep(1);
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
 
 function readSettings(){
     project.title = document.getElementById("pageTitle").value;
@@ -312,7 +416,7 @@ function newProject(){
     project = createBlankProject();
     writeSettings();
     renderEditor();
-    showStep(1);
+    showMode("create");
 
     localStorage.setItem(STORAGE_KEY,JSON.stringify(project));
 }
@@ -497,46 +601,38 @@ document.getElementById("htmlFile").addEventListener("change",event=>{
     const reader = new FileReader();
 
     reader.onload = ()=>{
-        try{
-            const html = String(reader.result || "");
-            const parser = new DOMParser();
-            const documentHTML = parser.parseFromString(html,"text/html");
-            const pageName = documentHTML.querySelector("title")?.textContent.trim();
+        const html = String(reader.result || "");
+        const parser = new DOMParser();
+        const documentHTML = parser.parseFromString(html,"text/html");
+        const pageName = documentHTML.querySelector("title")?.textContent.trim();
 
-            card.link = file.name;
+        card.link = file.name;
 
-            if(pageName && (!card.title || card.title==="Нова картка")){
-                card.title = pageName;
-            }
-
-            if(!card.button){
-                card.button = "Відкрити";
-            }
-
-            renderEditor();
-
-            alert(
-                "HTML-файл вибрано!\n\n"+
-                "Файл: "+file.name+
-                (pageName ? "\nНазва сторінки: "+pageName : "")+
-                "\n\nНе забудьте окремо завантажити сам файл до репозиторію GitHub."
-            );
-        }catch(error){
-            card.link = file.name;
-            renderEditor();
-            alert("Файл вибрано. Посилання додано: "+file.name);
+        if(pageName && (!card.title || card.title==="Нова картка")){
+            card.title = pageName;
         }
+
+        if(!card.button){
+            card.button = "Відкрити";
+        }
+
+        renderEditor();
+
+        alert(
+            "HTML-файл вибрано!\n\n"+
+            "Файл: "+file.name+
+            (pageName ? "\nНазва сторінки: "+pageName : "")+
+            "\n\nНе забудьте окремо завантажити сам файл до репозиторію GitHub."
+        );
 
         selectedCardForHTML = null;
         event.target.value = "";
     };
 
     reader.onerror = ()=>{
-        card.link = file.name;
-        renderEditor();
         selectedCardForHTML = null;
         event.target.value = "";
-        alert("Не вдалося прочитати назву сторінки, але посилання на файл додано.");
+        alert("Не вдалося прочитати файл.");
     };
 
     reader.readAsText(file);
@@ -765,7 +861,7 @@ function downloadBlob(blob,name){
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function loadProject(){
@@ -789,6 +885,7 @@ document.getElementById("jsonFile").addEventListener("change",event=>{
             project = normalizeProject(loaded);
             writeSettings();
             renderEditor();
+            showMode("create");
             showStep(2);
 
             localStorage.setItem(STORAGE_KEY,JSON.stringify(project));
@@ -837,6 +934,95 @@ function normalizeProject(data){
     };
 }
 
+/* РЕДАГУВАННЯ ГОТОВОГО HTML */
+
+document.getElementById("existingHtmlFile").addEventListener("change",event=>{
+    const file = event.target.files[0];
+    if(!file)return;
+
+    const reader = new FileReader();
+
+    reader.onload = ()=>{
+        const html = String(reader.result || "");
+
+        document.getElementById("htmlSource").value = html;
+        existingHTMLFileName = file.name;
+        existingHTMLLoaded = true;
+
+        document.getElementById("loadedFileName").textContent =
+            "Відкрито файл: "+file.name;
+
+        document.getElementById("editorStatus").textContent =
+            "Файл завантажено. Можна редагувати його код.";
+
+        updateExistingPreview();
+
+        event.target.value = "";
+    };
+
+    reader.onerror = ()=>{
+        alert("Не вдалося прочитати HTML-файл.");
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+});
+
+document.getElementById("htmlSource").addEventListener("input",()=>{
+    document.getElementById("editorStatus").textContent =
+        "Є зміни. Натисніть «Оновити попередній перегляд», щоб перевірити результат.";
+});
+
+function updateExistingPreview(){
+    const html = document.getElementById("htmlSource").value;
+
+    if(!html.trim()){
+        alert("Спочатку відкрийте HTML-файл або введіть код.");
+        return;
+    }
+
+    document.getElementById("existingPreview").srcdoc = html;
+
+    document.getElementById("editorStatus").textContent =
+        "Попередній перегляд оновлено. Не забудьте зберегти зміни.";
+
+}
+
+function downloadEditedHTML(){
+    const html = document.getElementById("htmlSource").value;
+
+    if(!html.trim()){
+        alert("Немає HTML-коду для збереження. Спочатку відкрийте файл.");
+        return;
+    }
+
+    let name = existingHTMLFileName || "edited-page.html";
+
+    if(!/\.(html|htm)$/i.test(name)){
+        name += ".html";
+    }
+
+    const blob = new Blob([html],{type:"text/html;charset=utf-8"});
+    downloadBlob(blob,name);
+
+    document.getElementById("editorStatus").textContent =
+        "Файл збережено: "+name;
+}
+
+function clearExistingHTML(){
+    if(existingHTMLLoaded && !confirm("Очистити редактор? Незбережені зміни буде втрачено.")){
+        return;
+    }
+
+    document.getElementById("htmlSource").value = "";
+    document.getElementById("existingPreview").srcdoc = "";
+    document.getElementById("loadedFileName").textContent = "Файл ще не вибрано.";
+    document.getElementById("editorStatus").textContent = "Очікування HTML-файлу.";
+
+    existingHTMLFileName = "edited-page.html";
+    existingHTMLLoaded = false;
+}
+
 // Відкриття попереднього проєкту ШІ зі старого сховища браузера
 function openOldProject(){
     const saved = localStorage.getItem(OLD_STORAGE_KEY);
@@ -856,9 +1042,10 @@ function openOldProject(){
         project = normalizeProject(loaded);
         writeSettings();
         renderEditor();
+        showMode("create");
         showStep(2);
 
-        alert("Попередній проєкт успішно відкрито. Тепер можна редагувати його або зберегти окремим JSON-файлом.");
+        alert("Попередній проєкт успішно відкрито.");
     }catch(error){
         alert("Не вдалося відкрити попередній проєкт.");
     }
@@ -881,6 +1068,7 @@ function restoreLocal(){
 restoreLocal();
 writeSettings();
 renderEditor();
+showMode("home");
 </script>
 </body>
 </html>
