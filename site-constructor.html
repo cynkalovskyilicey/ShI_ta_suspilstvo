@@ -107,7 +107,6 @@ hr{border:0;border-top:1px solid #29466c;margin:22px 0}
  змінювати текст, посилання, додавати та видаляти картки й розділи.
 </div>
 
-<!-- ВИБІР РЕЖИМУ -->
 <section id="modeSelection" class="panel" style="margin-top:20px">
  <h1>З чого почнемо?</h1>
  <p class="muted">Оберіть режим роботи.</p>
@@ -127,7 +126,6 @@ hr{border:0;border-top:1px solid #29466c;margin:22px 0}
  </div>
 </section>
 
-<!-- СТВОРЕННЯ З НУЛЯ -->
 <div id="builderMode" class="hidden">
 
  <div class="steps">
@@ -219,7 +217,6 @@ hr{border:0;border-top:1px solid #29466c;margin:22px 0}
  </section>
 </div>
 
-<!-- РЕДАГУВАННЯ ГОТОВОЇ СТОРІНКИ -->
 <section id="htmlEditMode" class="panel hidden" style="margin-top:20px">
  <h1>Редагування готової вебсторінки</h1>
  <p class="muted">Відкрийте HTML-файл, виберіть елементи на сторінці та редагуйте їх.</p>
@@ -800,8 +797,8 @@ function makeEditorHTML(source){
   });
 
   const doctype=document.doctype
-   ? "<!DOCTYPE "+document.doctype.name+">\\\\n"
-   : "<!DOCTYPE html>\\\\n";
+   ? "<!DOCTYPE "+document.doctype.name+">\\n"
+   : "<!DOCTYPE html>\\n";
 
   parent.postMessage({
    type:"visual-editor-html",
@@ -1045,8 +1042,9 @@ function makeEditorHTML(source){
   editorCode+
   '</scr'+'ipt>';
 
- if(/<\\/body>/i.test(source)){
-  return source.replace(/<\\/body>/i,scriptTag+"</body>");
+ // ВИПРАВЛЕНО: правильний регулярний вираз для пошуку закривального body
+ if(/<\/body>/i.test(source)){
+  return source.replace(/<\/body>/i,scriptTag+"</body>");
  }
 
  return source+scriptTag;
