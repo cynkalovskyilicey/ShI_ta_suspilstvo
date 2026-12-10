@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -64,8 +65,18 @@ textarea{min-height:85px;resize:vertical;line-height:1.5}
  font-size:13px;line-height:1.55;white-space:pre;overflow:auto
 }
 .edit-toolbar{
- display:flex;gap:8px;flex-wrap:wrap;padding:14px;
- background:#102b49;border:1px solid #42638b;border-radius:10px;margin:15px 0
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ padding:14px;
+ background:#102b49;
+ border:1px solid #42638b;
+ border-radius:10px;
+ margin:15px 0;
+ position:sticky;
+ top:8px;
+ z-index:100;
+ box-shadow:0 5px 18px rgba(0,0,0,.3);
 }
 .edit-toolbar .btn{font-size:13px;padding:9px 12px}
 .status{font-size:13px;color:#9eb2ce;margin:10px 0}
@@ -256,7 +267,7 @@ hr{border:0;border-top:1px solid #29466c;margin:22px 0}
   <iframe id="existingPreview"
    class="preview-frame"
    title="Візуальне редагування"
-   sandbox="allow-scripts allow-forms allow-popups"></iframe>
+   sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
 
   <div class="status" id="editorStatus">Очікування дій.</div>
 
@@ -880,8 +891,6 @@ function makeEditorHTML(source){
    return;
   }
 
-  /* ДОДАВАННЯ РОЗДІЛУ ТЕПЕР НЕ ПОТРЕБУЄ ВИБРАНОГО ЕЛЕМЕНТА */
-
   if(action==="addSection"){
    const title=prompt("Назва нового розділу:","Новий розділ");
    if(title===null)return;
@@ -914,8 +923,6 @@ function makeEditorHTML(source){
 
    return;
   }
-
-  /* ДОДАВАННЯ КАРТКИ ПРАЦЮЄ І БЕЗ ПОПЕРЕДНЬОГО ВИБОРУ */
 
   if(action==="addCard"){
    const title=prompt("Назва нової картки:","Нова картка");
@@ -988,8 +995,6 @@ function makeEditorHTML(source){
    return;
   }
 
-  /* ДОДАВАННЯ ПОСИЛАННЯ ТАКОЖ ПРАЦЮЄ БЕЗ ВИБОРУ */
-
   if(action==="addLink"){
    const url=prompt("Адреса посилання:","lesson-01.html");
    if(!url)return;
@@ -1024,8 +1029,6 @@ function makeEditorHTML(source){
 
    return;
   }
-
-  /* ІНШІ КОМАНДИ ПОТРЕБУЮТЬ ВИБРАНОГО ЕЛЕМЕНТА */
 
   if(!selected){
    alert("Спочатку виберіть елемент на сторінці.");
