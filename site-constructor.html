@@ -6,751 +6,453 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Універсальний конструктор сайтів</title>
-
 <style>
 *{box-sizing:border-box}
 body{
-    margin:0;font-family:Arial,sans-serif;color:#eaf2ff;
-    background:
-      radial-gradient(circle at 15% 10%,#15345a 0,transparent 35%),
-      radial-gradient(circle at 85% 85%,#281b52 0,transparent 35%),
-      #071426;
+ margin:0;font-family:Arial,sans-serif;color:#eaf2ff;
+ background:radial-gradient(circle at 15% 10%,#15345a 0,transparent 35%),
+ radial-gradient(circle at 85% 85%,#281b52 0,transparent 35%),#071426
 }
-button,input,textarea,select{font:inherit}
+button,input,textarea{font:inherit}
 button{cursor:pointer}
 .app{max-width:1250px;margin:auto;padding:25px 18px}
-.top{
-    display:flex;justify-content:space-between;align-items:center;
-    gap:15px;flex-wrap:wrap;margin-bottom:25px
-}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
 .brand{font-size:22px;font-weight:bold}
 .brand span{color:#60a5fa}
-.small{color:#9eb2ce;font-size:13px;margin-top:5px}
-.panel{
-    background:rgba(17,35,61,.9);
-    border:1px solid #29466c;
-    border-radius:15px;padding:22px;margin-bottom:18px
-}
+.small,.muted{color:#9eb2ce;font-size:13px;margin-top:5px}
+.panel{background:rgba(17,35,61,.9);border:1px solid #29466c;border-radius:15px;padding:22px;margin-bottom:18px}
 h1{font-size:30px;margin:0 0 8px}
 h2{font-size:21px;margin:0 0 18px}
 h3{font-size:17px;margin:0 0 12px}
 p{line-height:1.6}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.step{
-    padding:11px 17px;border-radius:9px;
-    border:1px solid #29466c;background:#10233d;
-    color:#aabbd3;font-weight:bold
-}
-.step.active{
-    background:linear-gradient(135deg,#2563eb,#5140a9);
-    color:white;border-color:#5285c7
-}
 label{display:block;color:#b9cbe3;font-size:13px;margin:13px 0 6px}
-input,textarea,select{
-    width:100%;padding:12px 13px;border-radius:8px;
-    border:1px solid #355477;background:#091a30;
-    color:#eaf2ff;outline:none
+input,textarea{
+ width:100%;padding:12px 13px;border-radius:8px;
+ border:1px solid #355477;background:#091a30;color:#eaf2ff;outline:none
 }
-input:focus,textarea:focus,select:focus{border-color:#60a5fa}
+input:focus,textarea:focus{border-color:#60a5fa}
 textarea{min-height:85px;resize:vertical;line-height:1.5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .btn{
-    border:1px solid #42638b;border-radius:8px;
-    padding:11px 16px;color:#eaf2ff;
-    background:#183456;font-weight:bold;transition:.2s
+ border:1px solid #42638b;border-radius:8px;padding:11px 16px;
+ color:#eaf2ff;background:#183456;font-weight:bold;transition:.2s
 }
 .btn:hover{border-color:#60a5fa;background:#214675}
 .btn.primary{background:linear-gradient(135deg,#2563eb,#5140a9);border:0}
 .btn.danger{background:#552b3b;border-color:#87445a}
-.btn.light{background:transparent}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.element{
-    border:1px solid #355477;border-radius:11px;
-    padding:16px;margin:13px 0;background:#0b1d34
-}
-.element-head{
-    display:flex;justify-content:space-between;
-    align-items:center;gap:10px;flex-wrap:wrap
-}
-.element-head strong{font-size:15px}
-.element-actions{display:flex;gap:6px}
-.element-actions button{padding:7px 10px;font-size:13px}
-.muted{color:#9eb2ce;font-size:13px}
-hr{border:0;border-top:1px solid #29466c;margin:20px 0}
 .hidden{display:none!important}
-.preview-frame{
-    width:100%;height:750px;border:1px solid #355477;
-    border-radius:12px;background:#071426
-}
 .notice{
-    padding:13px 15px;border-radius:9px;
-    background:#102b49;border:1px solid #31577f;
-    color:#c8dcf8;font-size:13px;line-height:1.6
+ padding:13px 15px;border-radius:9px;background:#102b49;
+ border:1px solid #31577f;color:#c8dcf8;font-size:13px;line-height:1.6
 }
-.file-box{
-    margin-top:12px;padding:13px;
-    border:1px dashed #42638b;border-radius:9px;
-    background:#0b2039
-}
-.file-box p{margin:0 0 10px}
-.file-button{display:inline-flex;align-items:center;gap:7px}
-.empty{
-    text-align:center;padding:35px 15px;
-    border:1px dashed #42638b;border-radius:11px;
-    color:#9eb2ce;margin:15px 0
-}
-.empty strong{display:block;color:#dceaff;font-size:17px;margin-bottom:8px}
-footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
-.mode-card{
-    border:1px solid #355477;border-radius:13px;
-    background:#0b1d34;padding:20px;flex:1;min-width:260px
-}
-.mode-card h2{margin-bottom:10px}
+.mode-card{border:1px solid #355477;border-radius:13px;background:#0b1d34;padding:20px}
 .mode-card p{color:#9eb2ce;font-size:14px;min-height:45px}
 .mode-card .btn{width:100%;margin-top:10px}
+.element{border:1px solid #355477;border-radius:11px;padding:16px;margin:13px 0;background:#0b1d34}
+.element-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.element-actions{display:flex;gap:6px}
+.element-actions button{padding:7px 10px;font-size:13px}
+.empty{text-align:center;padding:35px 15px;border:1px dashed #42638b;border-radius:11px;color:#9eb2ce;margin:15px 0}
+.empty strong{display:block;color:#dceaff;font-size:17px;margin-bottom:8px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.step{padding:11px 17px;border-radius:9px;border:1px solid #29466c;background:#10233d;color:#aabbd3;font-weight:bold}
+.step.active{background:linear-gradient(135deg,#2563eb,#5140a9);color:white}
+.preview-frame{width:100%;height:750px;border:1px solid #355477;border-radius:12px;background:white}
 .editor-textarea{
-    width:100%;min-height:550px;font-family:Consolas,monospace;
-    font-size:13px;line-height:1.55;tab-size:4;
-    white-space:pre;overflow:auto;resize:vertical
+ width:100%;min-height:450px;font-family:Consolas,monospace;
+ font-size:13px;line-height:1.55;white-space:pre;overflow:auto
 }
-.editor-status{font-size:13px;color:#9eb2ce;margin-top:10px}
+.edit-toolbar{
+ display:flex;gap:8px;flex-wrap:wrap;padding:14px;
+ background:#102b49;border:1px solid #42638b;border-radius:10px;margin:15px 0
+}
+.edit-toolbar .btn{font-size:13px;padding:9px 12px}
+.status{font-size:13px;color:#9eb2ce;margin:10px 0}
+footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 @media(max-width:650px){
-    .grid{grid-template-columns:1fr}
-    .app{padding:15px 10px}
-    .panel{padding:16px}
-    h1{font-size:25px}
-    .preview-frame{height:650px}
-    .editor-textarea{min-height:400px}
+ .grid{grid-template-columns:1fr}
+ .app{padding:15px 10px}
+ .panel{padding:16px}
+ h1{font-size:25px}
+ .preview-frame{height:650px}
+ .editor-textarea{min-height:350px}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
 
 <header class="top">
-    <div>
-        <div class="brand">Універсальний <span>конструктор сайтів</span></div>
-        <div class="small">Кабінет інформатики · Створення та редагування вебсторінок</div>
-    </div>
-    <div class="actions" style="margin:0">
-        <button class="btn" onclick="showMode('create')">＋ Створити</button>
-        <button class="btn" onclick="showMode('edit')">✎ Редагувати HTML</button>
-        <button class="btn" onclick="saveProject()">Зберегти JSON</button>
-        <button class="btn" onclick="loadProject()">Відкрити JSON</button>
-    </div>
+ <div>
+  <div class="brand">Універсальний <span>конструктор сайтів</span></div>
+  <div class="small">Кабінет інформатики · Створення та редагування вебсторінок</div>
+ </div>
+ <div class="actions" style="margin:0">
+  <button class="btn" onclick="showMode('home')">Головна</button>
+  <button class="btn" onclick="showMode('create')">＋ Створити</button>
+  <button class="btn" onclick="showMode('edit')">✎ Редагувати HTML</button>
+  <button class="btn" onclick="saveProject()">Зберегти JSON</button>
+  <button class="btn" onclick="loadProject()">Відкрити JSON</button>
+ </div>
 </header>
 
 <div class="notice">
-    Універсальний інструмент для роботи з вебсторінками.
-    Можна створити нову сторінку з нуля або відкрити вже готовий HTML-файл,
-    внести зміни, переглянути результат і зберегти оновлену сторінку.
+ Створюйте нові вебсторінки або редагуйте вже готові HTML-файли.
+ У режимі візуального редагування можна вибирати елементи прямо на сторінці,
+ змінювати текст, посилання, додавати та видаляти картки й розділи.
 </div>
 
 <!-- ВИБІР РЕЖИМУ -->
 <section id="modeSelection" class="panel" style="margin-top:20px">
-    <h1>З чого почнемо?</h1>
-    <p class="muted">Оберіть потрібний режим роботи.</p>
-
-    <div class="grid">
-        <div class="mode-card">
-            <h2>＋ Створити з нуля</h2>
-            <p>Створення нової вебсторінки: налаштування, розділи, картки, текстові блоки та посилання.</p>
-            <button class="btn primary" onclick="showMode('create')">Створити нову сторінку</button>
-        </div>
-
-        <div class="mode-card">
-            <h2>✎ Редагувати готову</h2>
-            <p>Відкрити наявний HTML-файл, змінити його код, переглянути сторінку та зберегти результат.</p>
-            <button class="btn primary" onclick="showMode('edit')">Відкрити готову сторінку</button>
-        </div>
-    </div>
+ <h1>З чого почнемо?</h1>
+ <p class="muted">Оберіть режим роботи.</p>
+ <div class="grid">
+  <div class="mode-card">
+   <h2>＋ Створити з нуля</h2>
+   <p>Нова вебсторінка з розділами, картками, текстом і посиланнями.</p>
+   <button class="btn primary" onclick="showMode('create')">Створити сторінку</button>
+  </div>
+  <div class="mode-card">
+   <h2>✎ Редагувати готову</h2>
+   <p>Відкрити наявний HTML-файл і редагувати його візуально або через код.</p>
+   <button class="btn primary" onclick="showMode('edit')">Відкрити сторінку</button>
+  </div>
+ </div>
 </section>
 
-<!-- РЕЖИМ СТВОРЕННЯ -->
+<!-- СТВОРЕННЯ З НУЛЯ -->
 <div id="builderMode" class="hidden">
+ <div class="steps">
+  <button class="step active" onclick="showStep(1)" id="step1">1. Налаштування</button>
+  <button class="step" onclick="showStep(2)" id="step2">2. Наповнення</button>
+  <button class="step" onclick="showStep(3)" id="step3">3. Перегляд</button>
+  <button class="step" onclick="showStep(4)" id="step4">4. Результат</button>
+ </div>
 
-<div class="steps" style="margin-top:22px">
-    <button class="step active" onclick="showStep(1)" id="step1">1. Налаштування</button>
-    <button class="step" onclick="showStep(2)" id="step2">2. Наповнення</button>
-    <button class="step" onclick="showStep(3)" id="step3">3. Перегляд</button>
-    <button class="step" onclick="showStep(4)" id="step4">4. Результат</button>
+ <section id="page1" class="panel">
+  <h1>Налаштування сайту</h1>
+  <p class="muted">Вкажіть основну інформацію майбутньої сторінки.</p>
+  <div class="grid">
+   <div><label>Назва сторінки</label><input id="pageTitle" placeholder="Наприклад: Математика"></div>
+   <div><label>Іконка сторінки</label><input id="pageIcon" placeholder="📚"></div>
+  </div>
+  <label>Короткий опис сторінки</label>
+  <textarea id="pageSubtitle" placeholder="Опис майбутнього сайту..."></textarea>
+  <div class="grid">
+   <div><label>Посилання «На головну»</label><input id="backLink" value="index.html"></div>
+   <div><label>Назва HTML-файлу</label><input id="fileName" value="my-site.html"></div>
+  </div>
+  <label>Текст у нижній частині сторінки</label>
+  <input id="footerText" value="© 2026 Кабінет інформатики">
+  <div class="actions">
+   <button class="btn" onclick="showMode('home')">← Назад</button>
+   <button class="btn primary" onclick="showStep(2)">Далі →</button>
+  </div>
+ </section>
+
+ <section id="page2" class="panel hidden">
+  <h1>Наповнення сайту</h1>
+  <p class="muted">Додавайте розділи, картки та текстові блоки.</p>
+  <div id="sectionsEditor"></div>
+  <div class="actions">
+   <button class="btn primary" onclick="addSection()">＋ Додати розділ</button>
+   <button class="btn" onclick="addInfo()">＋ Додати текстовий блок</button>
+  </div>
+  <hr>
+  <div class="actions">
+   <button class="btn" onclick="showStep(1)">← Назад</button>
+   <button class="btn primary" onclick="showStep(3)">Перегляд →</button>
+  </div>
+ </section>
+
+ <section id="page3" class="panel hidden">
+  <h1>Попередній перегляд</h1>
+  <iframe id="preview" class="preview-frame" title="Попередній перегляд"></iframe>
+  <div class="actions">
+   <button class="btn" onclick="showStep(2)">← Редагувати</button>
+   <button class="btn primary" onclick="showStep(4)">До збереження →</button>
+  </div>
+ </section>
+
+ <section id="page4" class="panel hidden">
+  <h1>Збереження</h1>
+  <div class="notice">JSON зберігає структуру проєкту для подальшого редагування. HTML — готова вебсторінка.</div>
+  <div class="actions">
+   <button class="btn primary" onclick="downloadHTML()">Завантажити HTML</button>
+   <button class="btn" onclick="saveProject()">Зберегти JSON</button>
+   <button class="btn" onclick="showStep(3)">Переглянути</button>
+  </div>
+ </section>
 </div>
 
-<section id="page1" class="panel">
-    <h1>Налаштування сайту</h1>
-    <p class="muted">Вкажіть основну інформацію майбутньої сторінки.</p>
-
-    <div class="grid">
-        <div>
-            <label>Назва сторінки</label>
-            <input id="pageTitle" placeholder="Наприклад: Математика">
-        </div>
-        <div>
-            <label>Іконка сторінки (емодзі)</label>
-            <input id="pageIcon" placeholder="📚">
-        </div>
-    </div>
-
-    <label>Короткий опис сторінки</label>
-    <textarea id="pageSubtitle" placeholder="Напишіть короткий опис майбутнього сайту..."></textarea>
-
-    <div class="grid">
-        <div>
-            <label>Посилання «На головну»</label>
-            <input id="backLink" value="index.html">
-        </div>
-        <div>
-            <label>Назва HTML-файлу результату</label>
-            <input id="fileName" value="my-site.html">
-        </div>
-    </div>
-
-    <label>Текст у нижній частині сторінки</label>
-    <input id="footerText" value="© 2026 Кабінет інформатики">
-
-    <div class="actions">
-        <button class="btn" onclick="showMode('home')">← До вибору режиму</button>
-        <button class="btn primary" onclick="showStep(2)">Далі: наповнення →</button>
-    </div>
-</section>
-
-<section id="page2" class="panel hidden">
-    <h1>Наповнення сайту</h1>
-    <p class="muted">Створюйте власну структуру. Тематика, кількість розділів і карток не обмежені.</p>
-
-    <div id="sectionsEditor"></div>
-
-    <div class="actions">
-        <button class="btn primary" onclick="addSection()">＋ Додати розділ</button>
-        <button class="btn" onclick="addInfo()">＋ Додати текстовий блок</button>
-    </div>
-
-    <hr>
-    <div class="actions">
-        <button class="btn" onclick="showStep(1)">← Назад</button>
-        <button class="btn primary" onclick="showStep(3)">Попередній перегляд →</button>
-    </div>
-</section>
-
-<section id="page3" class="panel hidden">
-    <h1>Попередній перегляд</h1>
-    <p class="muted">Так виглядатиме майбутня сторінка на вашому сайті.</p>
-
-    <iframe id="preview" class="preview-frame" title="Попередній перегляд"></iframe>
-
-    <div class="actions">
-        <button class="btn" onclick="showStep(2)">← Повернутися до редагування</button>
-        <button class="btn primary" onclick="showStep(4)">До збереження →</button>
-    </div>
-</section>
-
-<section id="page4" class="panel hidden">
-    <h1>Збереження та генерація</h1>
-    <p>Ваш проєкт готовий до збереження.</p>
-
-    <div class="notice">
-        <strong>Зверніть увагу:</strong> JSON-файл зберігає структуру проєкту для подальшого редагування.
-        HTML — це готова вебсторінка.
-        Якщо картки посилаються на окремі HTML-файли, їх потрібно також завантажити до репозиторію.
-    </div>
-
-    <div class="actions">
-        <button class="btn primary" onclick="downloadHTML()">Завантажити HTML-сторінку</button>
-        <button class="btn" onclick="saveProject()">Зберегти JSON-проєкт</button>
-        <button class="btn" onclick="showStep(3)">Переглянути ще раз</button>
-    </div>
-
-    <hr>
-    <h3>Як розмістити сайт на GitHub Pages</h3>
-    <ol class="muted" style="line-height:2">
-        <li>Завантажте HTML-файл сторінки.</li>
-        <li>За потреби завантажте файли окремих уроків або матеріалів.</li>
-        <li>Розмістіть файли в потрібному репозиторії GitHub.</li>
-        <li>Перевірте посилання через GitHub Pages.</li>
-    </ol>
-
-    <div class="actions">
-        <button class="btn" onclick="showStep(2)">← Повернутися до редактора</button>
-    </div>
-</section>
-
-</div>
-
-<!-- РЕЖИМ РЕДАГУВАННЯ ГОТОВОГО HTML -->
+<!-- РЕДАГУВАННЯ ГОТОВОЇ СТОРІНКИ -->
 <section id="htmlEditMode" class="panel hidden" style="margin-top:20px">
-    <h1>Редагування готової вебсторінки</h1>
-    <p class="muted">
-        Відкрийте HTML-файл зі свого комп'ютера. Його вміст з'явиться в редакторі.
-        Зміни можна одразу перевіряти в попередньому перегляді.
-    </p>
+ <h1>Редагування готової вебсторінки</h1>
+ <p class="muted">Відкрийте HTML-файл, виберіть елементи на сторінці та редагуйте їх.</p>
 
-    <div class="notice">
-        Цей режим редагує вихідний HTML-код сторінки. Він не замінює її власну структуру
-        шаблоном конструктора, тому наявні стилі та скрипти залишаються у файлі.
-    </div>
+ <div class="file-box">
+  <h3>1. Відкрити сторінку</h3>
+  <p class="muted" id="loadedFileName">Файл ще не вибрано.</p>
+  <button class="btn primary" onclick="document.getElementById('existingHtmlFile').click()">📄 Вибрати HTML-файл із комп'ютера</button>
+ </div>
 
-    <div class="file-box">
-        <h3>1. Відкрити HTML-файл</h3>
-        <p class="muted" id="loadedFileName">Файл ще не вибрано.</p>
-        <div class="actions">
-            <button class="btn primary" onclick="document.getElementById('existingHtmlFile').click()">
-                📄 Вибрати HTML-файл із комп'ютера
-            </button>
-            <button class="btn" onclick="clearExistingHTML()">Очистити редактор</button>
-        </div>
-    </div>
+ <div id="visualWorkspace" class="hidden">
+  <hr>
+  <h2>2. Візуальний редактор</h2>
+  <div class="notice">
+   Натисніть на потрібний елемент сторінки. Він буде виділений рамкою.
+   Потім скористайтеся кнопками нижче. Зміни можна скасувати кнопкою «Скасувати останню дію».
+  </div>
 
-    <label>2. Код вебсторінки (HTML, CSS, JavaScript)</label>
-    <textarea id="htmlSource" class="editor-textarea" spellcheck="false"
-    placeholder="Спочатку виберіть HTML-файл із комп'ютера..."></textarea>
+  <div class="edit-toolbar">
+   <button class="btn primary" onclick="sendEditCommand('editText')">✎ Змінити текст</button>
+   <button class="btn" onclick="sendEditCommand('editLink')">🔗 Змінити посилання</button>
+   <button class="btn" onclick="sendEditCommand('addLink')">＋ Додати посилання</button>
+   <button class="btn" onclick="sendEditCommand('addSection')">＋ Додати розділ</button>
+   <button class="btn" onclick="sendEditCommand('addCard')">＋ Додати картку</button>
+   <button class="btn danger" onclick="sendEditCommand('delete')">✕ Видалити елемент</button>
+   <button class="btn" onclick="sendEditCommand('undo')">↶ Скасувати останню дію</button>
+  </div>
 
-    <div class="editor-status" id="editorStatus">Очікування HTML-файлу.</div>
+  <div id="selectedInfo" class="status">Елемент не вибрано. Натисніть на нього в перегляді.</div>
 
-    <div class="actions">
-        <button class="btn primary" onclick="updateExistingPreview()">Оновити попередній перегляд</button>
-        <button class="btn" onclick="downloadEditedHTML()">Зберегти змінений HTML</button>
-    </div>
+  <iframe id="existingPreview" class="preview-frame"
+   title="Візуальне редагування"
+   sandbox="allow-scripts allow-forms allow-popups"></iframe>
 
-    <hr>
+  <div class="status" id="editorStatus">Очікування дій.</div>
 
-    <h2>3. Попередній перегляд</h2>
-    <p class="muted">Тут відображається сторінка з поточного коду редактора.</p>
+  <hr>
+  <h2>3. Код сторінки (для додаткових змін)</h2>
+  <p class="muted">Код оновлюється після візуальних змін. Можна редагувати його вручну.</p>
+  <textarea id="htmlSource" class="editor-textarea" spellcheck="false"></textarea>
 
-    <iframe id="existingPreview" class="preview-frame"
-    title="Перегляд відредагованої сторінки"
-    sandbox="allow-forms allow-modals allow-popups allow-scripts"></iframe>
+  <div class="actions">
+   <button class="btn" onclick="updateExistingPreview()">Оновити перегляд із коду</button>
+   <button class="btn primary" onclick="downloadEditedHTML()">Зберегти готову HTML-сторінку</button>
+  </div>
+ </div>
 
-    <div class="actions">
-        <button class="btn" onclick="showMode('home')">← До вибору режиму</button>
-        <button class="btn primary" onclick="downloadEditedHTML()">Завантажити готову сторінку</button>
-    </div>
+ <div class="actions">
+  <button class="btn" onclick="showMode('home')">← До вибору режиму</button>
+ </div>
 </section>
 
 <footer>Універсальний конструктор сайтів · Кабінет інформатики</footer>
 </div>
 
 <input type="file" id="jsonFile" accept=".json,application/json" hidden>
-<input type="file" id="htmlFile" accept=".html,.htm,text/html" hidden>
 <input type="file" id="existingHtmlFile" accept=".html,.htm,text/html" hidden>
+<input type="file" id="htmlFile" accept=".html,.htm,text/html" hidden>
 
 <script>
-const STORAGE_KEY = "universalSiteConstructor_v2";
-const OLD_STORAGE_KEY = "siteConstructorAI_v1";
+const STORAGE_KEY="universalSiteConstructor_v2";
+const OLD_STORAGE_KEY="siteConstructorAI_v1";
 
-let selectedCardForHTML = null;
-let existingHTMLFileName = "edited-page.html";
-let existingHTMLLoaded = false;
+let project=createBlankProject();
+let existingHTMLFileName="edited-page.html";
+let existingHTMLLoaded=false;
+let visualEditorReady=false;
+let lastVisualHTML="";
 
 function createBlankProject(){
-    return {
-        title:"",
-        icon:"📚",
-        subtitle:"",
-        backLink:"index.html",
-        fileName:"my-site.html",
-        footer:"© 2026 Кабінет інформатики",
-        sections:[]
-    };
+ return {
+  title:"",icon:"📚",subtitle:"",backLink:"index.html",
+  fileName:"my-site.html",footer:"© 2026 Кабінет інформатики",sections:[]
+ };
 }
 
-let project = createBlankProject();
-
 function showMode(mode){
-    document.getElementById("modeSelection").classList.toggle("hidden",mode!=="home");
-    document.getElementById("builderMode").classList.toggle("hidden",mode!=="create");
-    document.getElementById("htmlEditMode").classList.toggle("hidden",mode!=="edit");
-
-    if(mode==="create"){
-        writeSettings();
-        renderEditor();
-        showStep(1);
-    }
-
-    window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById("modeSelection").classList.toggle("hidden",mode!=="home");
+ document.getElementById("builderMode").classList.toggle("hidden",mode!=="create");
+ document.getElementById("htmlEditMode").classList.toggle("hidden",mode!=="edit");
+ if(mode==="create"){writeSettings();renderEditor();showStep(1);}
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function readSettings(){
-    project.title = document.getElementById("pageTitle").value;
-    project.icon = document.getElementById("pageIcon").value;
-    project.subtitle = document.getElementById("pageSubtitle").value;
-    project.backLink = document.getElementById("backLink").value;
-    project.fileName = document.getElementById("fileName").value;
-    project.footer = document.getElementById("footerText").value;
+ project.title=document.getElementById("pageTitle").value;
+ project.icon=document.getElementById("pageIcon").value;
+ project.subtitle=document.getElementById("pageSubtitle").value;
+ project.backLink=document.getElementById("backLink").value;
+ project.fileName=document.getElementById("fileName").value;
+ project.footer=document.getElementById("footerText").value;
 }
 
 function writeSettings(){
-    document.getElementById("pageTitle").value = project.title || "";
-    document.getElementById("pageIcon").value = project.icon || "📚";
-    document.getElementById("pageSubtitle").value = project.subtitle || "";
-    document.getElementById("backLink").value = project.backLink || "index.html";
-    document.getElementById("fileName").value = project.fileName || "my-site.html";
-    document.getElementById("footerText").value = project.footer || "";
+ document.getElementById("pageTitle").value=project.title||"";
+ document.getElementById("pageIcon").value=project.icon||"📚";
+ document.getElementById("pageSubtitle").value=project.subtitle||"";
+ document.getElementById("backLink").value=project.backLink||"index.html";
+ document.getElementById("fileName").value=project.fileName||"my-site.html";
+ document.getElementById("footerText").value=project.footer||"";
 }
 
 function escapeHTML(value){
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    })[char]);
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
 }
 
 function showStep(number){
-    readSettings();
-
-    for(let i=1;i<=4;i++){
-        document.getElementById("page"+i).classList.toggle("hidden",i!==number);
-        document.getElementById("step"+i).classList.toggle("active",i===number);
-    }
-
-    if(number===2) renderEditor();
-    if(number===3) updatePreview();
-
-    window.scrollTo({top:0,behavior:"smooth"});
+ readSettings();
+ for(let i=1;i<=4;i++){
+  document.getElementById("page"+i).classList.toggle("hidden",i!==number);
+  document.getElementById("step"+i).classList.toggle("active",i===number);
+ }
+ if(number===2)renderEditor();
+ if(number===3)updatePreview();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function newProject(){
-    if(!confirm("Створити новий порожній проєкт? Незбережені зміни не потраплять до нового проєкту.")){
-        return;
-    }
-
-    project = createBlankProject();
-    writeSettings();
-    renderEditor();
-    showMode("create");
-
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(project));
+ if(!confirm("Створити новий порожній проєкт?"))return;
+ project=createBlankProject();
+ writeSettings();
+ renderEditor();
+ showMode("create");
 }
 
 function renderEditor(){
-    const root = document.getElementById("sectionsEditor");
-    root.innerHTML = "";
-
-    if(project.sections.length===0){
-        const empty = document.createElement("div");
-        empty.className = "empty";
-
-        const strong = document.createElement("strong");
-        strong.textContent = "Ваш сайт поки порожній";
-
-        const text = document.createElement("div");
-        text.textContent = "Додайте перший розділ із картками або інформаційний текстовий блок.";
-
-        empty.append(strong,text);
-        root.append(empty);
-        return;
-    }
-
-    project.sections.forEach((section,index)=>{
-        const box = document.createElement("div");
-        box.className = "element";
-
-        const header = document.createElement("div");
-        header.className = "element-head";
-
-        const title = document.createElement("strong");
-        title.textContent = section.type==="info"
-            ? "Текстовий блок "+(index+1)
-            : "Розділ "+(index+1);
-
-        const controls = document.createElement("div");
-        controls.className = "element-actions";
-
-        controls.append(
-            actionButton("↑",()=>moveSection(index,-1)),
-            actionButton("↓",()=>moveSection(index,1)),
-            actionButton("Видалити",()=>deleteSection(index),"danger")
-        );
-
-        header.append(title,controls);
-        box.append(header);
-
-        const nameLabel = document.createElement("label");
-        nameLabel.textContent = section.type==="info" ? "Заголовок блоку" : "Назва розділу";
-
-        const nameInput = document.createElement("input");
-        nameInput.value = section.title || "";
-        nameInput.addEventListener("input",()=>{
-            section.title = nameInput.value;
-        });
-
-        box.append(nameLabel,nameInput);
-
-        if(section.type==="info"){
-            const textLabel = document.createElement("label");
-            textLabel.textContent = "Текст";
-
-            const textArea = document.createElement("textarea");
-            textArea.value = section.text || "";
-            textArea.addEventListener("input",()=>{
-                section.text = textArea.value;
-            });
-
-            box.append(textLabel,textArea);
-        }else{
-            const cardsTitle = document.createElement("p");
-            cardsTitle.className = "muted";
-            cardsTitle.textContent = "Картки цього розділу";
-            box.append(cardsTitle);
-
-            (section.cards || []).forEach((card,cardIndex)=>{
-                box.append(createCardEditor(section,card,cardIndex));
-            });
-
-            const add = document.createElement("button");
-            add.className = "btn";
-            add.textContent = "＋ Додати картку";
-            add.onclick = ()=>addCard(index);
-            box.append(add);
-        }
-
-        root.append(box);
-    });
+ const root=document.getElementById("sectionsEditor");
+ root.innerHTML="";
+ if(project.sections.length===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.innerHTML="<strong>Ваш сайт поки порожній</strong>Додайте перший розділ або текстовий блок.";
+  root.append(empty);return;
+ }
+ project.sections.forEach((section,index)=>{
+  const box=document.createElement("div");
+  box.className="element";
+  const header=document.createElement("div");
+  header.className="element-head";
+  const title=document.createElement("strong");
+  title.textContent=section.type==="info"?"Текстовий блок "+(index+1):"Розділ "+(index+1);
+  const controls=document.createElement("div");
+  controls.className="element-actions";
+  controls.append(
+   actionButton("↑",()=>moveSection(index,-1)),
+   actionButton("↓",()=>moveSection(index,1)),
+   actionButton("Видалити",()=>deleteSection(index),"danger")
+  );
+  header.append(title,controls);box.append(header);
+  addField(box,section.type==="info"?"Заголовок блоку":"Назва розділу",section,"title");
+  if(section.type==="info"){
+   addTextField(box,"Текст",section,"text");
+  }else{
+   (section.cards||[]).forEach((card,cardIndex)=>box.append(createCardEditor(section,card,cardIndex)));
+   const add=actionButton("＋ Додати картку",()=>addCard(index));
+   box.append(add);
+  }
+  root.append(box);
+ });
 }
 
 function actionButton(text,callback,style=""){
-    const button = document.createElement("button");
-    button.className = "btn "+style;
-    button.textContent = text;
-    button.onclick = callback;
-    return button;
+ const button=document.createElement("button");
+ button.className="btn "+style;
+ button.textContent=text;button.onclick=callback;return button;
 }
-
-function createCardEditor(section,card,index){
-    const box = document.createElement("div");
-    box.className = "element";
-    box.style.background = "#10243d";
-
-    const head = document.createElement("div");
-    head.className = "element-head";
-
-    const name = document.createElement("strong");
-    name.textContent = "Картка "+(index+1);
-
-    const controls = document.createElement("div");
-    controls.className = "element-actions";
-
-    controls.append(
-        actionButton("↑",()=>moveCard(section,index,-1)),
-        actionButton("↓",()=>moveCard(section,index,1)),
-        actionButton("✕",()=>deleteCard(section,index),"danger")
-    );
-
-    head.append(name,controls);
-    box.append(head);
-
-    addField(box,"Іконка",card,"icon");
-    addField(box,"Назва картки",card,"title");
-    addTextField(box,"Опис",card,"description");
-    addField(box,"Посилання",card,"link");
-
-    const fileBox = document.createElement("div");
-    fileBox.className = "file-box";
-
-    const fileText = document.createElement("p");
-    fileText.className = "muted";
-    fileText.textContent = card.link
-        ? "Поточне посилання: "+card.link
-        : "Можна вибрати готовий HTML-файл із комп'ютера.";
-
-    const fileButton = document.createElement("button");
-    fileButton.type = "button";
-    fileButton.className = "btn file-button";
-    fileButton.textContent = "📄 Вибрати HTML-файл";
-    fileButton.onclick = ()=>chooseHTMLFile(card);
-
-    fileBox.append(fileText,fileButton);
-
-    const hint = document.createElement("p");
-    hint.className = "muted";
-    hint.style.margin = "10px 0 0";
-    hint.textContent = "Файл не завантажується автоматично на GitHub. Його потрібно окремо розмістити в репозиторії.";
-    fileBox.append(hint);
-
-    box.append(fileBox);
-
-    addField(box,"Текст кнопки",card,"button");
-
-    const checkLabel = document.createElement("label");
-    const check = document.createElement("input");
-    check.type = "checkbox";
-    check.style.width = "auto";
-    check.checked = card.newTab !== false;
-    check.onchange = ()=>card.newTab = check.checked;
-
-    checkLabel.style.display = "flex";
-    checkLabel.style.alignItems = "center";
-    checkLabel.style.gap = "9px";
-    checkLabel.append(check,document.createTextNode("Відкривати посилання в новій вкладці"));
-    box.append(checkLabel);
-
-    return box;
-}
-
-function chooseHTMLFile(card){
-    selectedCardForHTML = card;
-    const input = document.getElementById("htmlFile");
-    input.value = "";
-    input.click();
-}
-
-document.getElementById("htmlFile").addEventListener("change",event=>{
-    const file = event.target.files[0];
-    if(!file || !selectedCardForHTML)return;
-
-    const card = selectedCardForHTML;
-    const reader = new FileReader();
-
-    reader.onload = ()=>{
-        const html = String(reader.result || "");
-        const parser = new DOMParser();
-        const documentHTML = parser.parseFromString(html,"text/html");
-        const pageName = documentHTML.querySelector("title")?.textContent.trim();
-
-        card.link = file.name;
-
-        if(pageName && (!card.title || card.title==="Нова картка")){
-            card.title = pageName;
-        }
-
-        if(!card.button){
-            card.button = "Відкрити";
-        }
-
-        renderEditor();
-
-        alert(
-            "HTML-файл вибрано!\n\n"+
-            "Файл: "+file.name+
-            (pageName ? "\nНазва сторінки: "+pageName : "")+
-            "\n\nНе забудьте окремо завантажити сам файл до репозиторію GitHub."
-        );
-
-        selectedCardForHTML = null;
-        event.target.value = "";
-    };
-
-    reader.onerror = ()=>{
-        selectedCardForHTML = null;
-        event.target.value = "";
-        alert("Не вдалося прочитати файл.");
-    };
-
-    reader.readAsText(file);
-});
 
 function addField(parent,label,object,key){
-    const l = document.createElement("label");
-    l.textContent = label;
-    const input = document.createElement("input");
-    input.value = object[key] || "";
-    input.addEventListener("input",()=>object[key]=input.value);
-    parent.append(l,input);
+ const l=document.createElement("label");l.textContent=label;
+ const input=document.createElement("input");input.value=object[key]||"";
+ input.addEventListener("input",()=>object[key]=input.value);
+ parent.append(l,input);
 }
 
 function addTextField(parent,label,object,key){
-    const l = document.createElement("label");
-    l.textContent = label;
-    const area = document.createElement("textarea");
-    area.value = object[key] || "";
-    area.addEventListener("input",()=>object[key]=area.value);
-    parent.append(l,area);
+ const l=document.createElement("label");l.textContent=label;
+ const area=document.createElement("textarea");area.value=object[key]||"";
+ area.addEventListener("input",()=>object[key]=area.value);
+ parent.append(l,area);
+}
+
+function createCardEditor(section,card,index){
+ const box=document.createElement("div");
+ box.className="element";box.style.background="#10243d";
+ const head=document.createElement("div");head.className="element-head";
+ const name=document.createElement("strong");name.textContent="Картка "+(index+1);
+ const controls=document.createElement("div");controls.className="element-actions";
+ controls.append(
+  actionButton("↑",()=>moveCard(section,index,-1)),
+  actionButton("↓",()=>moveCard(section,index,1)),
+  actionButton("✕",()=>deleteCard(section,index),"danger")
+ );
+ head.append(name,controls);box.append(head);
+ addField(box,"Іконка",card,"icon");
+ addField(box,"Назва картки",card,"title");
+ addTextField(box,"Опис",card,"description");
+ addField(box,"Посилання",card,"link");
+ addField(box,"Текст кнопки",card,"button");
+ const label=document.createElement("label");
+ const check=document.createElement("input");
+ check.type="checkbox";check.style.width="auto";check.checked=card.newTab!==false;
+ check.onchange=()=>card.newTab=check.checked;
+ label.style.display="flex";label.style.alignItems="center";label.style.gap="9px";
+ label.append(check,document.createTextNode("Відкривати в новій вкладці"));
+ box.append(label);
+ return box;
 }
 
 function addSection(){
-    project.sections.push({
-        type:"cards",
-        title:"Новий розділ",
-        cards:[]
-    });
-    renderEditor();
+ project.sections.push({type:"cards",title:"Новий розділ",cards:[]});
+ renderEditor();
 }
-
 function addInfo(){
-    project.sections.push({
-        type:"info",
-        title:"Інформаційний блок",
-        text:""
-    });
-    renderEditor();
+ project.sections.push({type:"info",title:"Інформаційний блок",text:""});
+ renderEditor();
 }
-
-function addCard(sectionIndex){
-    project.sections[sectionIndex].cards.push({
-        icon:"📘",
-        title:"Нова картка",
-        description:"",
-        link:"",
-        button:"Відкрити",
-        newTab:true
-    });
-    renderEditor();
+function addCard(index){
+ project.sections[index].cards.push({
+  icon:"📘",title:"Нова картка",description:"",
+  link:"",button:"Відкрити",newTab:true
+ });
+ renderEditor();
 }
-
 function deleteSection(index){
-    if(confirm("Видалити цей розділ?")){
-        project.sections.splice(index,1);
-        renderEditor();
-    }
+ if(confirm("Видалити цей розділ?")){
+  project.sections.splice(index,1);renderEditor();
+ }
 }
-
 function deleteCard(section,index){
-    if(confirm("Видалити цю картку?")){
-        section.cards.splice(index,1);
-        renderEditor();
-    }
+ if(confirm("Видалити цю картку?")){
+  section.cards.splice(index,1);renderEditor();
+ }
 }
-
 function moveSection(index,direction){
-    const target = index+direction;
-    if(target<0 || target>=project.sections.length)return;
-
-    [project.sections[index],project.sections[target]] =
-    [project.sections[target],project.sections[index]];
-
-    renderEditor();
+ const target=index+direction;
+ if(target<0||target>=project.sections.length)return;
+ [project.sections[index],project.sections[target]]=[project.sections[target],project.sections[index]];
+ renderEditor();
 }
-
 function moveCard(section,index,direction){
-    const target = index+direction;
-    if(target<0 || target>=section.cards.length)return;
-
-    [section.cards[index],section.cards[target]] =
-    [section.cards[target],section.cards[index]];
-
-    renderEditor();
+ const target=index+direction;
+ if(target<0||target>=section.cards.length)return;
+ [section.cards[index],section.cards[target]]=[section.cards[target],section.cards[index]];
+ renderEditor();
 }
 
 function generateHTML(){
-    readSettings();
-
-    const sectionsHTML = project.sections.map(section=>{
-        if(section.type==="info"){
-            return `
-<section class="info">
-<h2>${escapeHTML(section.title)}</h2>
-<p>${escapeHTML(section.text).replace(/\n/g,"<br>")}</p>
-</section>`;
-        }
-
-        const cardsHTML = (section.cards||[]).map(card=>`
+ readSettings();
+ const sectionsHTML=project.sections.map(section=>{
+  if(section.type==="info"){
+   return `<section class="info"><h2>${escapeHTML(section.title)}</h2><p>${escapeHTML(section.text).replace(/\n/g,"<br>")}</p></section>`;
+  }
+  const cardsHTML=(section.cards||[]).map(card=>`
 <article class="card">
 <div class="card-icon">${escapeHTML(card.icon)}</div>
 <h3>${escapeHTML(card.title)}</h3>
 <p>${escapeHTML(card.description).replace(/\n/g,"<br>")}</p>
-${card.link ? `<a href="${escapeHTML(card.link)}" ${card.newTab!==false?'target="_blank" rel="noopener noreferrer"':''}>
-${escapeHTML(card.button || "Відкрити")} <span>→</span></a>` : ""}
+${card.link?`<a href="${escapeHTML(card.link)}" ${card.newTab!==false?'target="_blank" rel="noopener noreferrer"':''}>${escapeHTML(card.button||"Відкрити")} <span>→</span></a>`:""}
 </article>`).join("");
+  return `<section class="section"><h2 class="section-title">${escapeHTML(section.title)}</h2><div class="cards">${cardsHTML}</div></section>`;
+ }).join("\n");
 
-        return `
-<section class="section">
-<h2 class="section-title">${escapeHTML(section.title)}</h2>
-<div class="cards">${cardsHTML}</div>
-</section>`;
-    }).join("\n");
-
-    const pageTitle = project.title || "Навчальна сторінка";
-
-    return `<!DOCTYPE html>
+ const pageTitle=project.title||"Навчальна сторінка";
+ return `<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
@@ -760,71 +462,37 @@ ${escapeHTML(card.button || "Відкрити")} <span>→</span></a>` : ""}
 <title>${escapeHTML(pageTitle)}</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#eaf2ff;
-background:radial-gradient(circle at 15% 10%,#15345a 0,transparent 35%),
-radial-gradient(circle at 85% 85%,#281b52 0,transparent 35%),#071426}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#eaf2ff;background:radial-gradient(circle at 15% 10%,#15345a 0,transparent 35%),radial-gradient(circle at 85% 85%,#281b52 0,transparent 35%),#071426}
 .container{max-width:1150px;margin:0 auto;padding:30px 20px}
 header{text-align:center;padding:45px 15px 40px}
-.logo{width:76px;height:76px;display:flex;align-items:center;justify-content:center;
-margin:0 auto 22px;border-radius:22px;font-size:38px;
-background:linear-gradient(135deg,#2563eb,#7045c5);
-box-shadow:0 10px 35px rgba(37,99,235,.3)}
-h1{margin:0 0 15px;font-size:clamp(28px,5vw,42px);letter-spacing:-1px}
+.logo{width:76px;height:76px;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;border-radius:22px;font-size:38px;background:linear-gradient(135deg,#2563eb,#7045c5)}
+h1{margin:0 0 15px;font-size:clamp(28px,5vw,42px)}
 .subtitle{max-width:700px;margin:0 auto;color:#aabbd3;font-size:16px;line-height:1.7}
-.back{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:10px 16px;
-border:1px solid #29466c;border-radius:9px;color:#c8dcf8;
-background:rgba(17,35,61,.75);text-decoration:none;font-size:14px;transition:.2s}
-.back:hover{border-color:#60a5fa;background:rgba(37,99,235,.2)}
+.back{display:inline-flex;margin-bottom:10px;padding:10px 16px;border:1px solid #29466c;border-radius:9px;color:#c8dcf8;text-decoration:none}
 .section{margin-top:42px}
-.section-title{margin:0 0 22px;padding-left:13px;border-left:4px solid #5285c7;
-font-size:21px;line-height:1.4}
+.section-title{margin:0 0 22px;padding-left:13px;border-left:4px solid #5285c7;font-size:21px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
-.card{display:flex;flex-direction:column;min-height:260px;padding:25px;
-border:1px solid #29466c;border-radius:16px;background:rgba(17,35,61,.88);
-transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
-.card:hover{transform:translateY(-7px);border-color:#60a5fa;
-background:rgba(20,42,73,.96);
-box-shadow:0 0 12px rgba(59,130,246,.35),0 0 28px rgba(59,130,246,.22),
-0 0 45px rgba(124,58,237,.13),0 15px 35px rgba(0,0,0,.3)}
-.card-icon{width:58px;height:58px;display:flex;align-items:center;justify-content:center;
-margin-bottom:20px;border-radius:14px;font-size:29px;
-background:linear-gradient(135deg,#174a82,#392d75);transition:box-shadow .3s,transform .3s}
-.card:hover .card-icon{transform:scale(1.05);box-shadow:0 0 12px rgba(59,130,246,.35),0 0 22px rgba(124,58,237,.2)}
-.card h3{margin:0 0 12px;font-size:21px;line-height:1.35}
+.card{display:flex;flex-direction:column;min-height:260px;padding:25px;border:1px solid #29466c;border-radius:16px;background:rgba(17,35,61,.88);transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:#60a5fa;box-shadow:0 0 25px #2563eb55}
+.card-icon{width:58px;height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;border-radius:14px;font-size:29px;background:linear-gradient(135deg,#174a82,#392d75)}
+.card h3{margin:0 0 12px;font-size:21px}
 .card p{margin:0 0 22px;color:#aabbd3;font-size:14px;line-height:1.6}
-.card a{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-margin-top:auto;padding:12px 17px;border-radius:8px;color:white;
-background:linear-gradient(135deg,#2563eb,#5140a9);text-decoration:none;
-font-size:14px;font-weight:bold;transition:filter .2s,box-shadow .2s}
-.card a:hover{filter:brightness(1.15);box-shadow:0 0 15px rgba(59,130,246,.35)}
-.card a span{transition:transform .2s}
-.card a:hover span{transform:translateX(4px)}
-.info{margin-top:45px;padding:22px 25px;border:1px solid #29466c;
-border-radius:14px;background:rgba(12,29,52,.7)}
-.info h2{margin:0 0 10px;font-size:18px}
-.info p{margin:0;color:#aabbd3;font-size:14px;line-height:1.7}
-footer{margin-top:55px;padding:20px 10px;border-top:1px solid #203955;
-color:#8297b2;text-align:center;font-size:13px}
-@media(max-width:600px){
-.container{padding:15px}header{padding:35px 5px}
-.section{margin-top:35px}.card{min-height:240px}.info{padding:18px}}
-@media(prefers-reduced-motion:reduce){
-.card,.card-icon,.card a,.card a span{transition:none}
-.card:hover,.card:hover .card-icon{transform:none}}
+.card a{display:inline-flex;justify-content:center;margin-top:auto;padding:12px 17px;border-radius:8px;color:white;background:linear-gradient(135deg,#2563eb,#5140a9);text-decoration:none;font-weight:bold}
+.info{margin-top:45px;padding:22px 25px;border:1px solid #29466c;border-radius:14px;background:rgba(12,29,52,.7)}
+.info p{color:#aabbd3;line-height:1.7}
+footer{margin-top:55px;padding:20px 10px;border-top:1px solid #203955;color:#8297b2;text-align:center;font-size:13px}
+@media(max-width:600px){.container{padding:15px}header{padding:35px 5px}.section{margin-top:35px}}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<a class="back" href="${escapeHTML(project.backLink || "index.html")}">← На головну</a>
-<div class="logo">${escapeHTML(project.icon || "📚")}</div>
+<a class="back" href="${escapeHTML(project.backLink||"index.html")}">← На головну</a>
+<div class="logo">${escapeHTML(project.icon||"📚")}</div>
 <h1>${escapeHTML(pageTitle)}</h1>
 <div class="subtitle">${escapeHTML(project.subtitle).replace(/\n/g,"<br>")}</div>
 </header>
-<main>
-${sectionsHTML}
-</main>
+<main>${sectionsHTML}</main>
 <footer>${escapeHTML(project.footer)}</footer>
 </div>
 </body>
@@ -832,237 +500,334 @@ ${sectionsHTML}
 }
 
 function updatePreview(){
-    document.getElementById("preview").srcdoc = generateHTML();
+ document.getElementById("preview").srcdoc=generateHTML();
 }
-
 function downloadHTML(){
-    const html = generateHTML();
-    const blob = new Blob([html],{type:"text/html;charset=utf-8"});
-    downloadBlob(blob,project.fileName || "my-site.html");
+ downloadBlob(new Blob([generateHTML()],{type:"text/html;charset=utf-8"}),project.fileName||"my-site.html");
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function saveProject(){
-    readSettings();
-
-    const data = JSON.stringify(project,null,2);
-    localStorage.setItem(STORAGE_KEY,data);
-
-    const blob = new Blob([data],{type:"application/json;charset=utf-8"});
-    downloadBlob(blob,"site-constructor-project.json");
-
-    alert("Проєкт збережено. JSON-файл завантажено на комп'ютер.");
+ readSettings();
+ const data=JSON.stringify(project,null,2);
+ localStorage.setItem(STORAGE_KEY,data);
+ downloadBlob(new Blob([data],{type:"application/json;charset=utf-8"}),"site-constructor-project.json");
+ alert("JSON-проєкт збережено.");
 }
-
-function downloadBlob(blob,name){
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function loadProject(){
-    document.getElementById("jsonFile").click();
-}
+function loadProject(){document.getElementById("jsonFile").click();}
 
 document.getElementById("jsonFile").addEventListener("change",event=>{
-    const file = event.target.files[0];
-    if(!file)return;
-
-    const reader = new FileReader();
-
-    reader.onload = ()=>{
-        try{
-            const loaded = JSON.parse(reader.result);
-
-            if(!loaded || !Array.isArray(loaded.sections)){
-                throw new Error("Неправильна структура проєкту");
-            }
-
-            project = normalizeProject(loaded);
-            writeSettings();
-            renderEditor();
-            showMode("create");
-            showStep(2);
-
-            localStorage.setItem(STORAGE_KEY,JSON.stringify(project));
-
-            alert("Проєкт успішно відкрито.");
-        }catch(error){
-            alert("Не вдалося відкрити файл. Перевірте, чи це JSON-файл конструктора.");
-        }
-
-        event.target.value = "";
-    };
-
-    reader.readAsText(file);
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const loaded=JSON.parse(reader.result);
+   if(!loaded||!Array.isArray(loaded.sections))throw new Error();
+   project=normalizeProject(loaded);
+   writeSettings();renderEditor();showMode("create");showStep(2);
+   localStorage.setItem(STORAGE_KEY,JSON.stringify(project));
+   alert("Проєкт відкрито.");
+  }catch(error){alert("Не вдалося відкрити JSON-файл конструктора.");}
+  event.target.value="";
+ };
+ reader.readAsText(file);
 });
 
 function normalizeProject(data){
-    return {
-        title:data.title || "",
-        icon:data.icon || "📚",
-        subtitle:data.subtitle || "",
-        backLink:data.backLink || "index.html",
-        fileName:data.fileName || "my-site.html",
-        footer:data.footer || "© 2026 Кабінет інформатики",
-        sections:data.sections.map(section=>{
-            if(section.type==="info"){
-                return {
-                    type:"info",
-                    title:section.title || "",
-                    text:section.text || ""
-                };
-            }
-
-            return {
-                type:"cards",
-                title:section.title || "",
-                cards:(section.cards || []).map(card=>({
-                    icon:card.icon || "📘",
-                    title:card.title || "",
-                    description:card.description || "",
-                    link:card.link || "",
-                    button:card.button || "Відкрити",
-                    newTab:card.newTab !== false
-                }))
-            };
-        })
-    };
+ return {
+  title:data.title||"",icon:data.icon||"📚",subtitle:data.subtitle||"",
+  backLink:data.backLink||"index.html",fileName:data.fileName||"my-site.html",
+  footer:data.footer||"© 2026 Кабінет інформатики",
+  sections:data.sections.map(section=>{
+   if(section.type==="info")return {type:"info",title:section.title||"",text:section.text||""};
+   return {
+    type:"cards",title:section.title||"",
+    cards:(section.cards||[]).map(card=>({
+     icon:card.icon||"📘",title:card.title||"",description:card.description||"",
+     link:card.link||"",button:card.button||"Відкрити",newTab:card.newTab!==false
+    }))
+   };
+  })
+ };
 }
 
-/* РЕДАГУВАННЯ ГОТОВОГО HTML */
+/* ВІДКРИТТЯ ГОТОВОГО HTML */
 
 document.getElementById("existingHtmlFile").addEventListener("change",event=>{
-    const file = event.target.files[0];
-    if(!file)return;
-
-    const reader = new FileReader();
-
-    reader.onload = ()=>{
-        const html = String(reader.result || "");
-
-        document.getElementById("htmlSource").value = html;
-        existingHTMLFileName = file.name;
-        existingHTMLLoaded = true;
-
-        document.getElementById("loadedFileName").textContent =
-            "Відкрито файл: "+file.name;
-
-        document.getElementById("editorStatus").textContent =
-            "Файл завантажено. Можна редагувати його код.";
-
-        updateExistingPreview();
-
-        event.target.value = "";
-    };
-
-    reader.onerror = ()=>{
-        alert("Не вдалося прочитати HTML-файл.");
-        event.target.value = "";
-    };
-
-    reader.readAsText(file);
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  document.getElementById("htmlSource").value=String(reader.result||"");
+  existingHTMLFileName=file.name;
+  existingHTMLLoaded=true;
+  visualEditorReady=false;
+  document.getElementById("loadedFileName").textContent="Відкрито: "+file.name;
+  document.getElementById("visualWorkspace").classList.remove("hidden");
+  updateExistingPreview();
+  event.target.value="";
+ };
+ reader.onerror=()=>{alert("Не вдалося прочитати файл.");event.target.value="";};
+ reader.readAsText(file);
 });
 
-document.getElementById("htmlSource").addEventListener("input",()=>{
-    document.getElementById("editorStatus").textContent =
-        "Є зміни. Натисніть «Оновити попередній перегляд», щоб перевірити результат.";
-});
+/* ВБУДОВУВАННЯ ВІЗУАЛЬНОГО РЕДАКТОРА */
+
+function makeEditorHTML(source){
+ const editorScript=`
+<script>
+(function(){
+ let selected=null;
+ let previous=[];
+ let originalOutline="";
+ let isEditingText=false;
+
+ function cleanClone(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll("script[data-visual-editor]").forEach(el=>el.remove());
+  clone.querySelectorAll("[data-editor-selected]").forEach(el=>{
+   el.removeAttribute("data-editor-selected");
+   el.style.outline="";
+   el.style.outlineOffset="";
+  });
+  clone.querySelectorAll("[contenteditable]").forEach(el=>el.removeAttribute("contenteditable"));
+  return clone;
+ }
+
+ function exportPage(){
+  const clone=cleanClone();
+  const doctype=document.doctype?
+   "<!DOCTYPE "+document.doctype.name+
+   (document.doctype.publicId?' PUBLIC "'+document.doctype.publicId+'"':'')+
+   (document.doctype.systemId?' "'+document.doctype.systemId+'"':'')+">\\n":"";
+  parent.postMessage({type:"visual-editor-html",html:doctype+clone.outerHTML},"*");
+ }
+
+ function sendSelection(){
+  if(!selected)return;
+  parent.postMessage({
+   type:"visual-editor-selection",
+   tag:selected.tagName.toLowerCase(),
+   text:(selected.innerText||selected.textContent||"").trim().slice(0,160),
+   link:selected.closest("a")?.getAttribute("href")||"",
+   className:typeof selected.className==="string"?selected.className:""
+  },"*");
+ }
+
+ function selectElement(el){
+  if(!el||el===document.body||el===document.documentElement)return;
+  if(selected){
+   selected.style.outline=originalOutline;
+   selected.style.outlineOffset="";
+   selected.removeAttribute("data-editor-selected");
+  }
+  selected=el;
+  originalOutline=selected.style.outline||"";
+  selected.style.outline="3px solid #f59e0b";
+  selected.style.outlineOffset="2px";
+  selected.setAttribute("data-editor-selected","1");
+  sendSelection();
+ }
+
+ document.addEventListener("click",function(event){
+  const el=event.target.closest("h1,h2,h3,h4,p,a,article,section,li,button,img,div");
+  if(!el)return;
+  if(el.closest("[data-editor-toolbar]"))return;
+  event.preventDefault();
+  event.stopPropagation();
+  selectElement(el);
+ },true);
+
+ function command(action){
+  if(action==="undo"){
+   if(previous.length){
+    document.open();
+    document.write(previous.pop());
+    document.close();
+   }
+   return;
+  }
+
+  if(!selected){
+   alert("Спочатку виберіть елемент на сторінці.");
+   return;
+  }
+
+  previous.push((document.doctype?"<!DOCTYPE html>":"")+document.documentElement.outerHTML);
+
+  if(action==="editText"){
+   const target=selected;
+   target.contentEditable="true";
+   target.focus();
+   isEditingText=true;
+   target.addEventListener("blur",function finish(){
+    target.removeAttribute("contenteditable");
+    target.removeEventListener("blur",finish);
+    isEditingText=false;
+    exportPage();
+   });
+   parent.postMessage({type:"visual-editor-status",message:"Редагуйте текст безпосередньо на сторінці. Клацніть поза елементом для завершення."},"*");
+   return;
+  }
+
+  if(action==="editLink"){
+   let link=selected.closest("a");
+   if(!link)link=selected.querySelector("a");
+   if(!link){
+    alert("У вибраному елементі не знайдено посилання. Скористайтеся кнопкою «Додати посилання».");
+    return;
+   }
+   const value=prompt("Введіть нову адресу посилання:",link.getAttribute("href")||"");
+   if(value!==null){link.setAttribute("href",value);exportPage();}
+   return;
+  }
+
+  if(action==="addLink"){
+   const url=prompt("Введіть адресу посилання:","lesson-01.html");
+   if(!url)return;
+   const text=prompt("Текст посилання:","Відкрити матеріал");
+   if(text===null)return;
+   const a=document.createElement("a");
+   a.href=url;a.textContent=text;
+   a.style.display="inline-block";
+   a.style.margin="8px";
+   a.style.padding="10px 15px";
+   a.style.borderRadius="8px";
+   a.style.background="#2563eb";
+   a.style.color="white";
+   a.style.textDecoration="none";
+   selected.appendChild(a);
+   exportPage();return;
+  }
+
+  if(action==="addSection"){
+   const title=prompt("Назва нового розділу:","Новий розділ");
+   if(title===null)return;
+   const main=document.querySelector("main")||document.body;
+   const sample=main.querySelector("section");
+   const section=document.createElement("section");
+   section.className=sample&&typeof sample.className==="string"?sample.className:"section";
+   const h=document.createElement("h2");
+   h.textContent=title;
+   h.className="section-title";
+   section.appendChild(h);
+   main.appendChild(section);
+   selectElement(section);
+   exportPage();return;
+  }
+
+  if(action==="addCard"){
+   const title=prompt("Назва нової картки:","Нова картка");
+   if(title===null)return;
+   const description=prompt("Опис картки:","Опис навчального матеріалу");
+   if(description===null)return;
+   const url=prompt("Посилання (можна залишити порожнім):","lesson-01.html");
+   const container=selected.closest("section")||selected.closest("main")||document.querySelector("main")||document.body;
+   const sample=container.querySelector("article");
+   const card=document.createElement("article");
+   card.className=sample&&typeof sample.className==="string"?sample.className:"card";
+   const icon=document.createElement("div");
+   icon.className="card-icon";icon.textContent="📘";
+   const heading=document.createElement("h3");heading.textContent=title;
+   const paragraph=document.createElement("p");paragraph.textContent=description;
+   card.append(icon,heading,paragraph);
+   if(url){
+    const a=document.createElement("a");
+    a.href=url;a.textContent="Відкрити →";
+    card.appendChild(a);
+   }
+   container.appendChild(card);
+   selectElement(card);
+   exportPage();return;
+  }
+
+  if(action==="delete"){
+   if(!confirm("Видалити вибраний елемент?"))return;
+   const parent=selected.parentElement;
+   selected.remove();
+   selected=null;
+   parent.postMessage;
+   parent===document.body?null:null;
+   window.parent.postMessage({type:"visual-editor-selection",tag:"",text:"Елемент видалено",link:""},"*");
+   exportPage();
+  }
+ }
+
+ window.addEventListener("message",function(event){
+  if(!event.data||event.data.type!=="visual-editor-command")return;
+  command(event.data.action);
+ });
+
+ exportPage();
+ parent.postMessage({type:"visual-editor-ready"},"*");
+})();
+<\/script>`;
+
+ const scriptTag='<script data-visual-editor="true">'+editorScript.match(/<script>([\\s\\S]*)<\\\\\\/script>/)[1]+'<\\/script>';
+ if(/<\\/body>/i.test(source))return source.replace(/<\\/body>/i,scriptTag+"</body>");
+ return source+scriptTag;
+}
 
 function updateExistingPreview(){
-    const html = document.getElementById("htmlSource").value;
-
-    if(!html.trim()){
-        alert("Спочатку відкрийте HTML-файл або введіть код.");
-        return;
-    }
-
-    document.getElementById("existingPreview").srcdoc = html;
-
-    document.getElementById("editorStatus").textContent =
-        "Попередній перегляд оновлено. Не забудьте зберегти зміни.";
-
+ const source=document.getElementById("htmlSource").value;
+ if(!source.trim()){alert("Спочатку відкрийте HTML-файл.");return;}
+ visualEditorReady=false;
+ const frame=document.getElementById("existingPreview");
+ frame.srcdoc=makeEditorHTML(source);
+ document.getElementById("editorStatus").textContent="Попередній перегляд оновлюється...";
 }
+
+function sendEditCommand(action){
+ const frame=document.getElementById("existingPreview");
+ if(!visualEditorReady){
+  alert("Спочатку дочекайтеся завантаження сторінки.");
+  return;
+ }
+ frame.contentWindow.postMessage({type:"visual-editor-command",action},"*");
+}
+
+window.addEventListener("message",event=>{
+ if(event.source!==document.getElementById("existingPreview").contentWindow)return;
+ const data=event.data;
+ if(!data)return;
+
+ if(data.type==="visual-editor-ready"){
+  visualEditorReady=true;
+  document.getElementById("editorStatus").textContent="Редактор готовий. Натисніть на елемент сторінки, щоб вибрати його.";
+ }
+ if(data.type==="visual-editor-html"){
+  document.getElementById("htmlSource").value=data.html;
+  document.getElementById("editorStatus").textContent="Зміни внесено. Можна продовжувати редагування або зберегти файл.";
+ }
+ if(data.type==="visual-editor-selection"){
+  const info=document.getElementById("selectedInfo");
+  info.textContent=data.tag?
+   "Вибрано: "+data.tag+(data.text?" · "+data.text:"")+(data.link?" · Посилання: "+data.link:""):
+   data.text||"Елемент не вибрано.";
+ }
+ if(data.type==="visual-editor-status"){
+  document.getElementById("editorStatus").textContent=data.message;
+ }
+});
 
 function downloadEditedHTML(){
-    const html = document.getElementById("htmlSource").value;
-
-    if(!html.trim()){
-        alert("Немає HTML-коду для збереження. Спочатку відкрийте файл.");
-        return;
-    }
-
-    let name = existingHTMLFileName || "edited-page.html";
-
-    if(!/\.(html|htm)$/i.test(name)){
-        name += ".html";
-    }
-
-    const blob = new Blob([html],{type:"text/html;charset=utf-8"});
-    downloadBlob(blob,name);
-
-    document.getElementById("editorStatus").textContent =
-        "Файл збережено: "+name;
+ const html=document.getElementById("htmlSource").value;
+ if(!html.trim()){alert("Немає коду для збереження.");return;}
+ downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),existingHTMLFileName||"edited-page.html");
+ document.getElementById("editorStatus").textContent="HTML-файл завантажено. Тепер його можна розмістити на GitHub.";
 }
 
-function clearExistingHTML(){
-    if(existingHTMLLoaded && !confirm("Очистити редактор? Незбережені зміни буде втрачено.")){
-        return;
-    }
-
-    document.getElementById("htmlSource").value = "";
-    document.getElementById("existingPreview").srcdoc = "";
-    document.getElementById("loadedFileName").textContent = "Файл ще не вибрано.";
-    document.getElementById("editorStatus").textContent = "Очікування HTML-файлу.";
-
-    existingHTMLFileName = "edited-page.html";
-    existingHTMLLoaded = false;
-}
-
-// Відкриття попереднього проєкту ШІ зі старого сховища браузера
-function openOldProject(){
-    const saved = localStorage.getItem(OLD_STORAGE_KEY);
-
-    if(!saved){
-        alert("У цьому браузері попередній проєкт не знайдено. Якщо у вас є його JSON-файл, скористайтеся кнопкою «Відкрити JSON».");
-        return;
-    }
-
-    try{
-        const loaded = JSON.parse(saved);
-
-        if(!loaded || !Array.isArray(loaded.sections)){
-            throw new Error("Неправильна структура");
-        }
-
-        project = normalizeProject(loaded);
-        writeSettings();
-        renderEditor();
-        showMode("create");
-        showStep(2);
-
-        alert("Попередній проєкт успішно відкрито.");
-    }catch(error){
-        alert("Не вдалося відкрити попередній проєкт.");
-    }
-}
-
-// Відновлення останнього універсального проєкту
 function restoreLocal(){
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if(!saved)return;
-
-    try{
-        const loaded = JSON.parse(saved);
-
-        if(loaded && Array.isArray(loaded.sections)){
-            project = normalizeProject(loaded);
-        }
-    }catch(error){}
+ const saved=localStorage.getItem(STORAGE_KEY);
+ if(!saved)return;
+ try{
+  const loaded=JSON.parse(saved);
+  if(loaded&&Array.isArray(loaded.sections))project=normalizeProject(loaded);
+ }catch(error){}
 }
 
 restoreLocal();
