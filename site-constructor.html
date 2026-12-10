@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Конструктор сайту — Кабінет інформатики</title>
+<title>Універсальний конструктор сайтів</title>
 
 <style>
 *{box-sizing:border-box}
@@ -94,6 +94,12 @@ hr{border:0;border-top:1px solid #29466c;margin:20px 0}
 }
 .file-box p{margin:0 0 10px}
 .file-button{display:inline-flex;align-items:center;gap:7px}
+.empty{
+    text-align:center;padding:35px 15px;
+    border:1px dashed #42638b;border-radius:11px;
+    color:#9eb2ce;margin:15px 0
+}
+.empty strong{display:block;color:#dceaff;font-size:17px;margin-bottom:8px}
 footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 @media(max-width:650px){
     .grid{grid-template-columns:1fr}
@@ -110,20 +116,20 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 
 <header class="top">
     <div>
-        <div class="brand">Конструктор <span>сайту</span></div>
-        <div class="small">Кабінет інформатики · Редактор сторінок</div>
+        <div class="brand">Універсальний <span>конструктор сайтів</span></div>
+        <div class="small">Кабінет інформатики · Створення навчальних вебсторінок</div>
     </div>
     <div class="actions" style="margin:0">
-        <button class="btn" onclick="saveProject()">Зберегти проєкт</button>
+        <button class="btn" onclick="newProject()">＋ Новий проєкт</button>
+        <button class="btn" onclick="saveProject()">Зберегти JSON</button>
         <button class="btn" onclick="loadProject()">Відкрити JSON</button>
     </div>
 </header>
 
 <div class="notice">
-    Працюйте зі структурою сторінки, додавайте картки й текстові блоки.
-    Можна також вибрати готовий HTML-файл із комп'ютера — конструктор
-    підставить його назву в посилання картки.
-    Результат можна переглянути та завантажити як готовий HTML-файл.
+    Створюйте власні навчальні сайти на будь-яку тематику.
+    Додавайте розділи, картки, текстові блоки та посилання на готові HTML-сторінки.
+    Переглядайте результат і завантажуйте готовий HTML-файл для розміщення на GitHub Pages.
 </div>
 
 <div class="steps" style="margin-top:22px">
@@ -135,22 +141,22 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 
 <!-- ЕТАП 1 -->
 <section id="page1" class="panel">
-    <h1>Налаштування сторінки</h1>
-    <p class="muted">Основна інформація, яка відображатиметься у верхній частині сторінки.</p>
+    <h1>Налаштування сайту</h1>
+    <p class="muted">Вкажіть основну інформацію майбутньої сторінки.</p>
 
     <div class="grid">
         <div>
             <label>Назва сторінки</label>
-            <input id="pageTitle" value="Штучний інтелект">
+            <input id="pageTitle" placeholder="Наприклад: Математика">
         </div>
         <div>
             <label>Іконка сторінки (емодзі)</label>
-            <input id="pageIcon" value="🤖">
+            <input id="pageIcon" placeholder="📚">
         </div>
     </div>
 
     <label>Короткий опис сторінки</label>
-    <textarea id="pageSubtitle">Навчання, дослідження та практичне використання систем штучного інтелекту. Від роботи з промптами до створення власних цифрових проєктів.</textarea>
+    <textarea id="pageSubtitle" placeholder="Напишіть короткий опис майбутнього сайту..."></textarea>
 
     <div class="grid">
         <div>
@@ -159,12 +165,12 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
         </div>
         <div>
             <label>Назва HTML-файлу результату</label>
-            <input id="fileName" value="artificial-intelligence.html">
+            <input id="fileName" value="my-site.html">
         </div>
     </div>
 
     <label>Текст у нижній частині сторінки</label>
-    <input id="footerText" value="© 2026 Кабінет інформатики 1.7">
+    <input id="footerText" value="© 2026 Кабінет інформатики">
 
     <div class="actions">
         <button class="btn primary" onclick="showStep(2)">Далі: наповнення →</button>
@@ -173,14 +179,14 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
 
 <!-- ЕТАП 2 -->
 <section id="page2" class="panel hidden">
-    <h1>Наповнення сторінки</h1>
-    <p class="muted">Створюйте розділи, картки та інформаційні блоки.</p>
+    <h1>Наповнення сайту</h1>
+    <p class="muted">Створюйте власну структуру. Тематика, кількість розділів і карток не обмежені.</p>
 
     <div id="sectionsEditor"></div>
 
     <div class="actions">
-        <button class="btn primary" onclick="addSection()">+ Додати розділ</button>
-        <button class="btn" onclick="addInfo()">+ Додати текстовий блок</button>
+        <button class="btn primary" onclick="addSection()">＋ Додати розділ</button>
+        <button class="btn" onclick="addInfo()">＋ Додати текстовий блок</button>
     </div>
 
     <hr>
@@ -209,9 +215,9 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     <p>Ваш проєкт готовий до збереження.</p>
 
     <div class="notice">
-        <strong>Зверніть увагу:</strong> JSON зберігає структуру проєкту для подальшого редагування.
-        HTML — це готова сторінка, яку можна завантажити до основного GitHub-репозиторію.
-        Вибрані HTML-файли уроків потрібно окремо розмістити в репозиторії.
+        <strong>Зверніть увагу:</strong> JSON-файл зберігає структуру проєкту для подальшого редагування.
+        HTML — це готова вебсторінка.
+        Якщо картки посилаються на окремі HTML-файли, їх потрібно також завантажити до репозиторію.
     </div>
 
     <div class="actions">
@@ -221,11 +227,11 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     </div>
 
     <hr>
-    <h3>Порядок розміщення</h3>
+    <h3>Як розмістити сайт на GitHub Pages</h3>
     <ol class="muted" style="line-height:2">
         <li>Завантажте HTML-файл сторінки.</li>
-        <li>Завантажте самі файли уроків, якщо їх ще немає в репозиторії.</li>
-        <li>Розмістіть сторінку та уроки в потрібному репозиторії GitHub.</li>
+        <li>За потреби завантажте файли окремих уроків або матеріалів.</li>
+        <li>Розмістіть файли в потрібному репозиторії GitHub.</li>
         <li>Перевірте посилання через GitHub Pages.</li>
     </ol>
 
@@ -234,46 +240,31 @@ footer{text-align:center;color:#7188a6;font-size:12px;padding:20px}
     </div>
 </section>
 
-<footer>Конструктор сайту · Кабінет інформатики</footer>
+<footer>Універсальний конструктор сайтів · Кабінет інформатики</footer>
 </div>
 
 <input type="file" id="jsonFile" accept=".json,application/json" hidden>
 <input type="file" id="htmlFile" accept=".html,.htm,text/html" hidden>
 
 <script>
-const STORAGE_KEY = "siteConstructorAI_v1";
+const STORAGE_KEY = "universalSiteConstructor_v2";
+const OLD_STORAGE_KEY = "siteConstructorAI_v1";
 
 let selectedCardForHTML = null;
 
-let project = {
-    title: "Штучний інтелект",
-    icon: "🤖",
-    subtitle: "Навчання, дослідження та практичне використання систем штучного інтелекту. Від роботи з промптами до створення власних цифрових проєктів.",
-    backLink: "index.html",
-    fileName: "artificial-intelligence.html",
-    footer: "© 2026 Кабінет інформатики 1.7",
-    sections: [
-        {
-            type: "cards",
-            title: "Навчальний курс",
-            cards: [
-                {
-                    icon: "🧠",
-                    title: "Штучний інтелект і суспільство",
-                    description: "Навчальна платформа курсу. Теоретичні матеріали, практичні завдання, дослідження можливостей ШІ та робота над навчальними проєктами.",
-                    link: "https://ai-mnp.fractal.partners/",
-                    button: "Перейти до курсу",
-                    newTab: true
-                }
-            ]
-        },
-        {
-            type: "info",
-            title: "Напрями роботи",
-            text: "У розділі поступово збиратимуться практичні роботи, експерименти з різними інструментами ШІ, завдання зі створення зображень і відео, робота з промптами та учнівські проєкти."
-        }
-    ]
-};
+function createBlankProject(){
+    return {
+        title:"",
+        icon:"📚",
+        subtitle:"",
+        backLink:"index.html",
+        fileName:"my-site.html",
+        footer:"© 2026 Кабінет інформатики",
+        sections:[]
+    };
+}
+
+let project = createBlankProject();
 
 function readSettings(){
     project.title = document.getElementById("pageTitle").value;
@@ -286,10 +277,10 @@ function readSettings(){
 
 function writeSettings(){
     document.getElementById("pageTitle").value = project.title || "";
-    document.getElementById("pageIcon").value = project.icon || "";
+    document.getElementById("pageIcon").value = project.icon || "📚";
     document.getElementById("pageSubtitle").value = project.subtitle || "";
-    document.getElementById("backLink").value = project.backLink || "";
-    document.getElementById("fileName").value = project.fileName || "new-page.html";
+    document.getElementById("backLink").value = project.backLink || "index.html";
+    document.getElementById("fileName").value = project.fileName || "my-site.html";
     document.getElementById("footerText").value = project.footer || "";
 }
 
@@ -313,9 +304,37 @@ function showStep(number){
     window.scrollTo({top:0,behavior:"smooth"});
 }
 
+function newProject(){
+    if(!confirm("Створити новий порожній проєкт? Незбережені зміни не потраплять до нового проєкту.")){
+        return;
+    }
+
+    project = createBlankProject();
+    writeSettings();
+    renderEditor();
+    showStep(1);
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(project));
+}
+
 function renderEditor(){
     const root = document.getElementById("sectionsEditor");
     root.innerHTML = "";
+
+    if(project.sections.length===0){
+        const empty = document.createElement("div");
+        empty.className = "empty";
+
+        const strong = document.createElement("strong");
+        strong.textContent = "Ваш сайт поки порожній";
+
+        const text = document.createElement("div");
+        text.textContent = "Додайте перший розділ із картками або інформаційний текстовий блок.";
+
+        empty.append(strong,text);
+        root.append(empty);
+        return;
+    }
 
     project.sections.forEach((section,index)=>{
         const box = document.createElement("div");
@@ -375,7 +394,7 @@ function renderEditor(){
 
             const add = document.createElement("button");
             add.className = "btn";
-            add.textContent = "+ Додати картку";
+            add.textContent = "＋ Додати картку";
             add.onclick = ()=>addCard(index);
             box.append(add);
         }
@@ -405,6 +424,7 @@ function createCardEditor(section,card,index){
 
     const controls = document.createElement("div");
     controls.className = "element-actions";
+
     controls.append(
         actionButton("↑",()=>moveCard(section,index,-1)),
         actionButton("↓",()=>moveCard(section,index,1)),
@@ -419,14 +439,13 @@ function createCardEditor(section,card,index){
     addTextField(box,"Опис",card,"description");
     addField(box,"Посилання",card,"link");
 
-    // Вибір готового HTML-файлу
     const fileBox = document.createElement("div");
     fileBox.className = "file-box";
 
     const fileText = document.createElement("p");
     fileText.className = "muted";
     fileText.textContent = card.link
-        ? "Посилання картки: "+card.link
+        ? "Поточне посилання: "+card.link
         : "Можна вибрати готовий HTML-файл із комп'ютера.";
 
     const fileButton = document.createElement("button");
@@ -440,7 +459,7 @@ function createCardEditor(section,card,index){
     const hint = document.createElement("p");
     hint.className = "muted";
     hint.style.margin = "10px 0 0";
-    hint.textContent = "Файл не копіюється в конструктор. Його потрібно окремо завантажити до того самого репозиторію GitHub.";
+    hint.textContent = "Файл не завантажується автоматично на GitHub. Його потрібно окремо розмістити в репозиторії.";
     fileBox.append(hint);
 
     box.append(fileBox);
@@ -500,7 +519,7 @@ document.getElementById("htmlFile").addEventListener("change",event=>{
                 "HTML-файл вибрано!\n\n"+
                 "Файл: "+file.name+
                 (pageName ? "\nНазва сторінки: "+pageName : "")+
-                "\n\nТепер збережіть проєкт і не забудьте завантажити сам HTML-файл до репозиторію GitHub."
+                "\n\nНе забудьте окремо завантажити сам файл до репозиторію GitHub."
             );
         }catch(error){
             card.link = file.name;
@@ -554,7 +573,7 @@ function addInfo(){
     project.sections.push({
         type:"info",
         title:"Інформаційний блок",
-        text:"Введіть текст..."
+        text:""
     });
     renderEditor();
 }
@@ -563,7 +582,7 @@ function addCard(sectionIndex){
     project.sections[sectionIndex].cards.push({
         icon:"📘",
         title:"Нова картка",
-        description:"Короткий опис матеріалу.",
+        description:"",
         link:"",
         button:"Відкрити",
         newTab:true
@@ -588,16 +607,20 @@ function deleteCard(section,index){
 function moveSection(index,direction){
     const target = index+direction;
     if(target<0 || target>=project.sections.length)return;
+
     [project.sections[index],project.sections[target]] =
     [project.sections[target],project.sections[index]];
+
     renderEditor();
 }
 
 function moveCard(section,index,direction){
     const target = index+direction;
     if(target<0 || target>=section.cards.length)return;
+
     [section.cards[index],section.cards[target]] =
     [section.cards[target],section.cards[index]];
+
     renderEditor();
 }
 
@@ -629,6 +652,8 @@ ${escapeHTML(card.button || "Відкрити")} <span>→</span></a>` : ""}
 </section>`;
     }).join("\n");
 
+    const pageTitle = project.title || "Навчальна сторінка";
+
     return `<!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -636,7 +661,7 @@ ${escapeHTML(card.button || "Відкрити")} <span>→</span></a>` : ""}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="${escapeHTML(project.subtitle)}">
-<title>${escapeHTML(project.title)} — Кабінет інформатики</title>
+<title>${escapeHTML(pageTitle)}</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -696,9 +721,9 @@ color:#8297b2;text-align:center;font-size:13px}
 <body>
 <div class="container">
 <header>
-<a class="back" href="${escapeHTML(project.backLink)}">← На головну</a>
-<div class="logo">${escapeHTML(project.icon)}</div>
-<h1>${escapeHTML(project.title)}</h1>
+<a class="back" href="${escapeHTML(project.backLink || "index.html")}">← На головну</a>
+<div class="logo">${escapeHTML(project.icon || "📚")}</div>
+<h1>${escapeHTML(pageTitle)}</h1>
 <div class="subtitle">${escapeHTML(project.subtitle).replace(/\n/g,"<br>")}</div>
 </header>
 <main>
@@ -717,17 +742,19 @@ function updatePreview(){
 function downloadHTML(){
     const html = generateHTML();
     const blob = new Blob([html],{type:"text/html;charset=utf-8"});
-    downloadBlob(blob,project.fileName || "new-page.html");
+    downloadBlob(blob,project.fileName || "my-site.html");
 }
 
 function saveProject(){
     readSettings();
+
     const data = JSON.stringify(project,null,2);
     localStorage.setItem(STORAGE_KEY,data);
 
     const blob = new Blob([data],{type:"application/json;charset=utf-8"});
     downloadBlob(blob,"site-constructor-project.json");
-    alert("Проєкт збережено. JSON-файл завантажено.");
+
+    alert("Проєкт збережено. JSON-файл завантажено на комп'ютер.");
 }
 
 function downloadBlob(blob,name){
@@ -750,6 +777,7 @@ document.getElementById("jsonFile").addEventListener("change",event=>{
     if(!file)return;
 
     const reader = new FileReader();
+
     reader.onload = ()=>{
         try{
             const loaded = JSON.parse(reader.result);
@@ -758,28 +786,94 @@ document.getElementById("jsonFile").addEventListener("change",event=>{
                 throw new Error("Неправильна структура проєкту");
             }
 
-            project = loaded;
+            project = normalizeProject(loaded);
             writeSettings();
             renderEditor();
             showStep(2);
+
+            localStorage.setItem(STORAGE_KEY,JSON.stringify(project));
+
             alert("Проєкт успішно відкрито.");
         }catch(error){
             alert("Не вдалося відкрити файл. Перевірте, чи це JSON-файл конструктора.");
         }
+
         event.target.value = "";
     };
+
     reader.readAsText(file);
 });
 
-// Відновлення останнього проєкту з браузера
+function normalizeProject(data){
+    return {
+        title:data.title || "",
+        icon:data.icon || "📚",
+        subtitle:data.subtitle || "",
+        backLink:data.backLink || "index.html",
+        fileName:data.fileName || "my-site.html",
+        footer:data.footer || "© 2026 Кабінет інформатики",
+        sections:data.sections.map(section=>{
+            if(section.type==="info"){
+                return {
+                    type:"info",
+                    title:section.title || "",
+                    text:section.text || ""
+                };
+            }
+
+            return {
+                type:"cards",
+                title:section.title || "",
+                cards:(section.cards || []).map(card=>({
+                    icon:card.icon || "📘",
+                    title:card.title || "",
+                    description:card.description || "",
+                    link:card.link || "",
+                    button:card.button || "Відкрити",
+                    newTab:card.newTab !== false
+                }))
+            };
+        })
+    };
+}
+
+// Відкриття попереднього проєкту ШІ зі старого сховища браузера
+function openOldProject(){
+    const saved = localStorage.getItem(OLD_STORAGE_KEY);
+
+    if(!saved){
+        alert("У цьому браузері попередній проєкт не знайдено. Якщо у вас є його JSON-файл, скористайтеся кнопкою «Відкрити JSON».");
+        return;
+    }
+
+    try{
+        const loaded = JSON.parse(saved);
+
+        if(!loaded || !Array.isArray(loaded.sections)){
+            throw new Error("Неправильна структура");
+        }
+
+        project = normalizeProject(loaded);
+        writeSettings();
+        renderEditor();
+        showStep(2);
+
+        alert("Попередній проєкт успішно відкрито. Тепер можна редагувати його або зберегти окремим JSON-файлом.");
+    }catch(error){
+        alert("Не вдалося відкрити попередній проєкт.");
+    }
+}
+
+// Відновлення останнього універсального проєкту
 function restoreLocal(){
     const saved = localStorage.getItem(STORAGE_KEY);
     if(!saved)return;
 
     try{
         const loaded = JSON.parse(saved);
+
         if(loaded && Array.isArray(loaded.sections)){
-            project = loaded;
+            project = normalizeProject(loaded);
         }
     }catch(error){}
 }
