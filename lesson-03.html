@@ -1,1 +1,1755 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+
+<title>Урок 03 | Мистецтво промпту — ШІ та суспільство</title>
+
+<style>
+:root {
+    --bg: #071225;
+    --card: rgba(16, 37, 67, 0.9);
+    --card2: rgba(5, 18, 38, 0.65);
+    --border: rgba(100, 170, 255, 0.2);
+    --blue: #3b82f6;
+    --cyan: #38bdf8;
+    --text: #e7f0ff;
+    --muted: #a7b9d2;
+    --green: #4ade80;
+    --red: #fb7185;
+    --yellow: #fbbf24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(30,100,200,.18), transparent 30%),
+        radial-gradient(circle at 85% 35%, rgba(0,160,220,.12), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--cyan);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: min(1050px, 92%);
+    margin: auto;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(5,15,31,.92);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+}
+
+.header-inner {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+}
+
+.header-link {
+    font-size: 13px;
+}
+
+.hero {
+    padding: 55px 0 30px;
+    text-align: center;
+}
+
+.label {
+    display: inline-block;
+    padding: 5px 13px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--cyan);
+    font-size: 12px;
+    margin-bottom: 13px;
+    background: rgba(30,100,200,.1);
+    letter-spacing: .5px;
+}
+
+h1 {
+    font-size: clamp(29px, 5vw, 46px);
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 12px auto;
+    color: var(--muted);
+}
+
+.hero-info {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px;
+}
+
+.info-card strong {
+    display: block;
+    font-size: 20px;
+    color: var(--cyan);
+}
+
+.info-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.section {
+    margin: 28px 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    scroll-margin-top: 85px;
+}
+
+.section h2 {
+    font-size: 23px;
+    margin: 0 0 5px;
+}
+
+.section-intro {
+    color: var(--muted);
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+h3 {
+    color: #c6e6ff;
+    margin: 18px 0 8px;
+    font-size: 17px;
+}
+
+p {
+    margin-top: 7px;
+    margin-bottom: 10px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small {
+    font-size: 13px;
+}
+
+.theory-box {
+    background: rgba(30,100,200,.12);
+    border-left: 3px solid var(--cyan);
+    padding: 13px 16px;
+    border-radius: 7px;
+    margin: 14px 0;
+    font-size: 14px;
+}
+
+.warning-box {
+    background: rgba(245,158,11,.09);
+    border-left: 3px solid var(--yellow);
+    padding: 13px 16px;
+    border-radius: 7px;
+    margin: 14px 0;
+    color: #fce7b2;
+    font-size: 13px;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.example-card {
+    padding: 17px;
+    border-radius: 11px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+}
+
+.example-card.bad {
+    border-left: 3px solid var(--red);
+}
+
+.example-card.good {
+    border-left: 3px solid var(--green);
+}
+
+.example-card strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.example-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.rctf-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.rctf-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.rctf-letter {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1.2;
+}
+
+.rctf-card strong {
+    display: block;
+    margin: 7px 0;
+    color: white;
+}
+
+.rctf-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.flow-item {
+    background: rgba(35,137,255,.13);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.flow-arrow {
+    color: var(--cyan);
+    font-size: 20px;
+}
+
+.task {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.task-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 7px;
+}
+
+.task > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg,#2563eb,#0891b2);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+    font-family: inherit;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(56,189,248,.22);
+}
+
+.btn.secondary {
+    background: rgba(40,75,120,.55);
+    border: 1px solid var(--border);
+}
+
+.btn.green {
+    background: linear-gradient(135deg,#15803d,#16a34a);
+}
+
+.btn.small-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.constructor-layout {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.constructor-fields {
+    display: grid;
+    gap: 13px;
+}
+
+.field {
+    padding: 15px;
+    background: rgba(5,18,38,.55);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+}
+
+.field-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.field-letter {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#2563eb,#0891b2);
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.field-title {
+    font-weight: bold;
+    color: white;
+}
+
+.field-hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 9px;
+}
+
+input[type="text"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    background: #102542;
+    color: white;
+    border: 1px solid #355477;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+    outline: 2px solid var(--cyan);
+    border-color: var(--cyan);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8095b1;
+}
+
+.optional-fields {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px dashed rgba(100,170,255,.3);
+    border-radius: 11px;
+}
+
+.optional-fields h3 {
+    margin-top: 0;
+}
+
+.check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.check-row input {
+    margin-top: 4px;
+    accent-color: var(--blue);
+}
+
+.preview-panel {
+    position: sticky;
+    top: 82px;
+    background: rgba(5,18,38,.8);
+    border: 1px solid rgba(56,189,248,.3);
+    border-radius: 13px;
+    padding: 17px;
+}
+
+.preview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.preview-heading strong {
+    color: var(--cyan);
+}
+
+.preview-text {
+    min-height: 240px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 14px;
+    background: #07111f;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    color: #dcecff;
+}
+
+.quality {
+    margin-top: 15px;
+    padding: 13px;
+    background: rgba(30,100,200,.1);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.quality-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.quality-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.quality-list li {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.quality-list li.ok {
+    color: var(--green);
+}
+
+.quality-list li.missing {
+    color: var(--yellow);
+}
+
+.quality-score {
+    height: 7px;
+    background: #1c3454;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0 5px;
+}
+
+.quality-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#2563eb,#38bdf8);
+    transition: width .25s;
+}
+
+.preset-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0;
+}
+
+.preset {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 11px;
+    background: rgba(35,137,255,.1);
+    color: #cdeaff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.preset:hover {
+    border-color: var(--cyan);
+    color: white;
+}
+
+.feedback {
+    display: none;
+    padding: 11px 13px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.feedback.show {
+    display: block;
+}
+
+.feedback.success {
+    color: #bbf7d0;
+    background: rgba(34,197,94,.12);
+    border: 1px solid rgba(74,222,128,.3);
+}
+
+.feedback.error {
+    color: #fecdd3;
+    background: rgba(244,63,94,.1);
+    border: 1px solid rgba(251,113,133,.3);
+}
+
+.feedback.info {
+    color: #cdeaff;
+    background: rgba(30,100,200,.12);
+    border: 1px solid var(--border);
+}
+
+.practice-question {
+    padding: 16px;
+    background: rgba(5,18,38,.45);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 13px 0;
+}
+
+.practice-question > p {
+    font-weight: 600;
+    margin: 0 0 9px;
+}
+
+.practice-question textarea {
+    margin-top: 8px;
+}
+
+.answer-hint {
+    display: none;
+    margin-top: 10px;
+    padding: 11px;
+    border-radius: 8px;
+    background: rgba(30,100,200,.12);
+    color: #cdeaff;
+    font-size: 13px;
+}
+
+.answer-hint.show {
+    display: block;
+}
+
+.option-list {
+    display: grid;
+    gap: 7px;
+    margin: 10px 0;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 10px 12px;
+    background: rgba(30,60,100,.3);
+    border: 1px solid rgba(100,170,255,.12);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.option:hover {
+    border-color: var(--cyan);
+}
+
+.option input {
+    margin-top: 4px;
+    accent-color: var(--blue);
+}
+
+.test-question {
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(100,170,255,.14);
+}
+
+.test-question:last-child {
+    border-bottom: none;
+}
+
+.test-question p {
+    font-weight: 600;
+    margin: 0 0 9px;
+}
+
+.test-result {
+    display: none;
+    margin-top: 18px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(30,100,200,.12);
+}
+
+.test-result.show {
+    display: block;
+}
+
+.test-result h3 {
+    margin-top: 0;
+}
+
+.progress-wrap {
+    height: 7px;
+    background: #1c3454;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 14px 0 8px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#2563eb,#38bdf8);
+    transition: width .3s;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #8298b5;
+    font-size: 12px;
+}
+
+footer a {
+    color: var(--cyan);
+}
+
+@media(max-width:800px) {
+    .constructor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-panel {
+        position: static;
+    }
+
+    .rctf-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .hero-info {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .section {
+        padding: 17px;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+        padding: 11px 0;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .header-link {
+        font-size: 12px;
+    }
+
+    .example-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rctf-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .section h2 {
+        font-size: 20px;
+    }
+}
+
+@media(max-width:390px) {
+    .rctf-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a class="logo" href="index.html">ШІ та суспільство</a>
+        <a class="header-link"
+           href="https://ai-mnp.fractal.partners/"
+           target="_blank"
+           rel="noopener">
+            Електронний посібник ↗
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+<!-- HERO -->
+<section class="hero">
+    <div class="label">УРОК 03 · ПРАКТИЧНИЙ ІНТЕРАКТИВ</div>
+
+    <h1>💬 Мистецтво промпту</h1>
+
+    <p>
+        Як розмовляти зі штучним інтелектом на рівні профі?
+        Навчимося формулювати запити, керувати відповідями ШІ
+        та створювати власні ефективні промпти.
+    </p>
+
+    <div class="hero-info">
+        <div class="info-card">
+            <strong>R-C-T-F</strong>
+            <span>Формула якісного промпту</span>
+        </div>
+        <div class="info-card">
+            <strong>Практика</strong>
+            <span>Власний конструктор запитів</span>
+        </div>
+        <div class="info-card">
+            <strong>5 запитань</strong>
+            <span>Перевірка знань</span>
+        </div>
+    </div>
+</section>
+
+<!-- 1. INTRO -->
+<section class="section">
+    <h2>01. Чому один запит працює краще за інший?</h2>
+    <p class="section-intro">
+        Уяви, що ти звертаєшся до ШІ з проханням допомогти.
+        Від того, наскільки зрозуміло ти поясниш своє завдання,
+        залежатиме результат.
+    </p>
+
+    <div class="example-grid">
+        <div class="example-card bad">
+            <strong>❌ Слабкий запит</strong>
+            <p>«Напиши щось про екологію».</p>
+            <p class="muted small">
+                Незрозуміло, для кого текст, яка його мета,
+                де його використають і яким він має бути.
+            </p>
+        </div>
+
+        <div class="example-card good">
+            <strong>✅ Продуманий запит</strong>
+            <p>
+                «Ти — автор екологічного блогу. Створи короткий
+                допис для Instagram, який заохотить підлітків
+                сортувати сміття. Використай просту мову,
+                конкретні приклади та заклик до дії».
+            </p>
+        </div>
+    </div>
+
+    <div class="theory-box">
+        <strong>Промпт</strong> — це інструкція або запит,
+        який людина надає штучному інтелекту, щоб отримати
+        потрібний результат.
+    </div>
+
+    <h3>Принцип GIGO</h3>
+    <p>
+        GIGO — Garbage In, Garbage Out.
+        Дослівно: «сміття на вході — сміття на виході».
+    </p>
+    <p class="muted small">
+        Якщо запит нечіткий або містить мало інформації,
+        відповідь ШІ теж може бути нечіткою, неповною
+        або зовсім не відповідати очікуванням.
+    </p>
+
+    <div class="flow">
+        <div class="flow-item">Запит</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">ШІ</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">Відповідь</div>
+    </div>
+</section>
+
+<!-- 2. RCTF -->
+<section class="section">
+    <h2>02. Формула R-C-T-F</h2>
+    <p class="section-intro">
+        Щоб створити якісний промпт, скористайся чотирма
+        складовими. Вони допоможуть пояснити ШІ, що саме
+        ти від нього очікуєш.
+    </p>
+
+    <div class="rctf-grid">
+        <div class="rctf-card">
+            <div class="rctf-letter">R</div>
+            <strong>Role — роль</strong>
+            <p>
+                Ким має бути ШІ? Наприклад: учитель,
+                дизайнер, історик, програміст, редактор.
+            </p>
+        </div>
+
+        <div class="rctf-card">
+            <div class="rctf-letter">C</div>
+            <strong>Context — контекст</strong>
+            <p>
+                Для кого і для чого потрібна відповідь?
+                Які обставини треба врахувати?
+            </p>
+        </div>
+
+        <div class="rctf-card">
+            <div class="rctf-letter">T</div>
+            <strong>Task — завдання</strong>
+            <p>
+                Що конкретно потрібно зробити?
+                Сформулюй одну зрозумілу дію.
+            </p>
+        </div>
+
+        <div class="rctf-card">
+            <div class="rctf-letter">F</div>
+            <strong>Format — формат</strong>
+            <p>
+                Яким має бути результат: таблиця,
+                список, план, текст, презентація?
+            </p>
+        </div>
+    </div>
+
+    <h3>Приклад застосування формули</h3>
+
+    <div class="theory-box">
+        <strong>R — Роль:</strong> Ти — популяризатор науки.<br>
+        <strong>C — Контекст:</strong> Текст призначений для підлітків,
+        які цікавляться наукою.<br>
+        <strong>T — Завдання:</strong> Поясни, що таке квантова
+        заплутаність.<br>
+        <strong>F — Формат:</strong> Створи короткий сценарій
+        для Instagram Stories, використай аналогії,
+        приблизно 100 слів, без складних наукових термінів.
+    </div>
+
+    <div class="warning-box">
+        Не обов'язково щоразу писати промпт саме в такому порядку
+        або використовувати всі чотири частини. Але R-C-T-F —
+        зручна схема, яка допомагає нічого важливого не забути.
+    </div>
+</section>
+
+<!-- 3. EXTRA TECHNIQUES -->
+<section class="section">
+    <h2>03. Три прийоми для кращих результатів</h2>
+    <p class="section-intro">
+        R-C-T-F — це основа. Але є ще кілька способів
+        зробити взаємодію з ШІ точнішою.
+    </p>
+
+    <div class="task">
+        <div class="task-title">🎯 1. Few-Shot — навчання на прикладах</div>
+        <p>
+            Покажи ШІ один або два приклади того, який результат
+            тобі потрібен. Модель зможе краще зрозуміти стиль,
+            структуру або спосіб оформлення.
+        </p>
+        <div class="theory-box">
+            <strong>Приклад:</strong><br>
+            «Ось приклад короткого опису товару:
+            "Зручний рюкзак для щоденних пригод".
+            Створи в такому ж стилі описи ще для трьох товарів».
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="task-title">🧩 2. Пояснення основних кроків</div>
+        <p>
+            Якщо завдання складне, попроси ШІ пояснити,
+            як він дійшов до висновку, показати основні етапи
+            розв'язання або обґрунтувати рекомендацію.
+        </p>
+        <div class="theory-box">
+            <strong>Приклад:</strong><br>
+            «Поясни основні кроки розв'язання задачі.
+            Після кожного кроку коротко зазнач, чому він потрібний».
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="task-title">🔄 3. Iteration — вдосконалення запиту</div>
+        <p>
+            Не зупиняйся на першій відповіді. Якщо результат
+            не підходить, уточни запит: додай деталі, зміни формат,
+            попроси скоротити або доповнити відповідь.
+        </p>
+        <div class="theory-box">
+            <strong>Приклад:</strong><br>
+            Перший запит: «Створи план презентації про ШІ».<br>
+            Уточнення: «Додай приклади використання ШІ
+            в українських школах і скороти план до 7 слайдів».
+        </div>
+    </div>
+</section>
+
+<!-- 4. CONSTRUCTOR -->
+<section class="section" id="constructor">
+    <h2>04. Інтерактивний конструктор промптів</h2>
+    <p class="section-intro">
+        Тепер спробуй самостійно створити якісний запит.
+        Заповни складові R-C-T-F — готовий промпт
+        формуватиметься автоматично.
+    </p>
+
+    <div class="theory-box">
+        <strong>Твоє завдання:</strong>
+        обери тему, продумай роль ШІ, поясни контекст,
+        сформулюй конкретне завдання та визнач формат відповіді.
+        Не копіюй готовий приклад — створи власний запит.
+    </div>
+
+    <h3>Можеш обрати напрям роботи</h3>
+    <div class="preset-list">
+        <button class="preset" type="button" onclick="usePreset('study')">📚 Навчання</button>
+        <button class="preset" type="button" onclick="usePreset('creative')">🎨 Творчість</button>
+        <button class="preset" type="button" onclick="usePreset('planning')">📅 Планування</button>
+        <button class="preset" type="button" onclick="usePreset('analysis')">🔎 Аналіз</button>
+        <button class="preset" type="button" onclick="usePreset('content')">📱 Контент</button>
+    </div>
+
+    <div class="constructor-layout">
+
+        <div class="constructor-fields">
+
+            <div class="field">
+                <div class="field-head">
+                    <div class="field-letter">R</div>
+                    <div class="field-title">Role — роль</div>
+                </div>
+                <p class="field-hint">
+                    Ким має виступити ШІ? Яку роль або професію
+                    йому потрібно взяти на себе?
+                </p>
+                <textarea id="role"
+                    placeholder="Наприклад: Ти — досвідчений учитель історії..."
+                    oninput="updatePrompt()"></textarea>
+            </div>
+
+            <div class="field">
+                <div class="field-head">
+                    <div class="field-letter">C</div>
+                    <div class="field-title">Context — контекст</div>
+                </div>
+                <p class="field-hint">
+                    Для кого створюється відповідь? Яку ситуацію
+                    або додаткову інформацію потрібно врахувати?
+                </p>
+                <textarea id="context"
+                    placeholder="Наприклад: Матеріал потрібен учням 10 класу для підготовки до контрольної..."
+                    oninput="updatePrompt()"></textarea>
+            </div>
+
+            <div class="field">
+                <div class="field-head">
+                    <div class="field-letter">T</div>
+                    <div class="field-title">Task — завдання</div>
+                </div>
+                <p class="field-hint">
+                    Що саме потрібно зробити? Сформулюй конкретну дію.
+                </p>
+                <textarea id="task"
+                    placeholder="Наприклад: Створи короткий конспект про Українську революцію 1917–1921 років..."
+                    oninput="updatePrompt()"></textarea>
+            </div>
+
+            <div class="field">
+                <div class="field-head">
+                    <div class="field-letter">F</div>
+                    <div class="field-title">Format — формат</div>
+                </div>
+                <p class="field-hint">
+                    У якому вигляді має бути результат?
+                    Зазнач обсяг, стиль і структуру.
+                </p>
+                <textarea id="format"
+                    placeholder="Наприклад: Оформи у вигляді таблиці з 10 ключовими датами та короткими поясненнями..."
+                    oninput="updatePrompt()"></textarea>
+            </div>
+
+            <div class="optional-fields">
+                <h3>Додаткові можливості</h3>
+                <p class="muted small">
+                    Ці поля не обов'язкові, але допомагають
+                    точніше налаштувати відповідь.
+                </p>
+
+                <label class="check-row">
+                    <input type="checkbox" id="examplesToggle"
+                           onchange="toggleOptional('examples')">
+                    Додати приклад бажаного результату (Few-Shot)
+                </label>
+
+                <div id="examplesBox" hidden>
+                    <textarea id="examples"
+                        placeholder="Встав або напиши приклад, на який має орієнтуватися ШІ..."
+                        oninput="updatePrompt()"></textarea>
+                </div>
+
+                <label class="check-row">
+                    <input type="checkbox" id="limitsToggle"
+                           onchange="toggleOptional('limits')">
+                    Додати обмеження та вимоги
+                </label>
+
+                <div id="limitsBox" hidden>
+                    <textarea id="limits"
+                        placeholder="Наприклад: Не використовуй складних термінів. Не вигадуй факти. Відповідай українською..."
+                        oninput="updatePrompt()"></textarea>
+                </div>
+
+                <label class="check-row">
+                    <input type="checkbox" id="stepsToggle"
+                           onchange="updatePrompt()">
+                    Попросити пояснити основні кроки виконання
+                </label>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <div class="preview-heading">
+                <strong>📝 Твій готовий промпт</strong>
+                <span class="small muted">Попередній перегляд</span>
+            </div>
+
+            <div class="preview-text" id="promptPreview">Тут з'явиться твій промпт. Заповни поля R-C-T-F.</div>
+
+            <div class="quality">
+                <div class="quality-title">🔍 Перевірка якості запиту</div>
+                <ul class="quality-list" id="qualityList">
+                    <li class="missing">○ Додай роль для ШІ</li>
+                    <li class="missing">○ Уточни контекст</li>
+                    <li class="missing">○ Сформулюй завдання</li>
+                    <li class="missing">○ Визнач формат відповіді</li>
+                </ul>
+
+                <div class="quality-score">
+                    <div class="quality-fill" id="qualityFill"></div>
+                </div>
+                <div class="small muted" id="qualityText">
+                    Заповнено 0 із 4 основних складових
+                </div>
+            </div>
+
+            <div class="preset-list">
+                <button class="btn" type="button" onclick="copyPrompt()">
+                    📋 Скопіювати промпт
+                </button>
+                <button class="btn secondary" type="button" onclick="clearPrompt()">
+                    Очистити
+                </button>
+            </div>
+
+            <div class="feedback" id="copyFeedback"></div>
+
+            <p class="small muted">
+                Після копіювання встав промпт у ChatGPT,
+                Gemini, Claude або інший доступний ШІ-сервіс.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 5. PROMPT DOCTOR -->
+<section class="section">
+    <h2>05. Практикум «Стань промпт-лікарем»</h2>
+    <p class="section-intro">
+        Три запити потребують покращення. Твоє завдання —
+        знайти, чого їм бракує, та переписати їх за формулою R-C-T-F.
+    </p>
+
+    <div class="task">
+        <div class="task-title">🩺 Випадок 1. Екологія</div>
+        <p><strong>Слабкий промпт:</strong> «Напиши щось про екологію».</p>
+        <p class="muted small">
+            Потрібно створити допис для підлітків, який заохотить
+            їх сортувати сміття.
+        </p>
+        <div class="practice-question">
+            <p>Запиши власний покращений промпт:</p>
+            <textarea id="doctor1"
+                placeholder="Сформулюй запит, використовуючи R-C-T-F..."></textarea>
+            <button class="btn secondary small-btn"
+                    type="button" onclick="showHint(1)">
+                Підказка
+            </button>
+            <div class="answer-hint" id="hint1">
+                Подумай: хто має створити допис? Для кого він?
+                Яка його мета? Де буде опублікований і яким має бути?
+            </div>
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="task-title">🩺 Випадок 2. Історія</div>
+        <p><strong>Слабкий промпт:</strong> «Допоможи з історією, скоро буде тест».</p>
+        <p class="muted small">
+            Потрібно підготуватися до перевірки знань з теми
+            «Українська революція 1917–1921 років».
+        </p>
+        <div class="practice-question">
+            <p>Запиши власний покращений промпт:</p>
+            <textarea id="doctor2"
+                placeholder="Сформулюй запит, використовуючи R-C-T-F..."></textarea>
+            <button class="btn secondary small-btn"
+                    type="button" onclick="showHint(2)">
+                Підказка
+            </button>
+            <div class="answer-hint" id="hint2">
+                Можна попросити ШІ виступити в ролі вчителя історії,
+                підготувати таблицю з 10 ключовими датами
+                та короткими поясненнями.
+            </div>
+        </div>
+    </div>
+
+    <div class="task">
+        <div class="task-title">🩺 Випадок 3. Математика</div>
+        <p><strong>Слабкий промпт:</strong> «Розв'яжи задачу: поїзд...»</p>
+        <p class="muted small">
+            Учень хоче не просто отримати відповідь,
+            а зрозуміти спосіб розв'язання задачі.
+        </p>
+        <div class="practice-question">
+            <p>Запиши власний покращений промпт:</p>
+            <textarea id="doctor3"
+                placeholder="Сформулюй запит, використовуючи R-C-T-F..."></textarea>
+            <button class="btn secondary small-btn"
+                    type="button" onclick="showHint(3)">
+                Підказка
+            </button>
+            <div class="answer-hint" id="hint3">
+                Подумай про роль терплячого репетитора,
+                пояснення кожного кроку простою мовою
+                та прохання не давати готову відповідь одразу.
+            </div>
+        </div>
+    </div>
+
+    <div class="theory-box">
+        <strong>Порада:</strong> не існує лише одного правильного
+        варіанта промпту. Головне — щоб запит був зрозумілим,
+        конкретним і відповідав поставленій меті.
+    </div>
+</section>
+
+<!-- 6. OWN PROMPTS -->
+<section class="section">
+    <h2>06. Твій особистий виклик</h2>
+    <p class="section-intro">
+        Створи три власні промпти для різних життєвих ситуацій.
+        Використай конструктор вище або працюй самостійно.
+    </p>
+
+    <div class="task">
+        <div class="task-title">📚 1. Для навчання</div>
+        <p>
+            Наприклад, попроси ШІ допомогти розібратися
+            зі складною темою, підготуватися до контрольної
+            або пояснити незрозуміле правило.
+        </p>
+    </div>
+
+    <div class="task">
+        <div class="task-title">🎨 2. Для творчості</div>
+        <p>
+            Створи промпт для розроблення ідеї відео,
+            сценарію TikTok, рекламного допису
+            або оригінального цифрового продукту.
+        </p>
+    </div>
+
+    <div class="task">
+        <div class="task-title">📅 3. Для особистого планування</div>
+        <p>
+            Попроси ШІ допомогти спланувати тиждень,
+            розподілити завдання, підготувати список справ
+            або організувати підготовку до важливої події.
+        </p>
+    </div>
+
+    <div class="warning-box">
+        Спробуй порівняти слабкий і покращений варіанти
+        одного запиту. Зверни увагу, як змінюється відповідь ШІ.
+        Не забувай перевіряти отриману інформацію.
+    </div>
+</section>
+
+<!-- 7. TEST -->
+<section class="section" id="test">
+    <h2>07. Перевір себе</h2>
+    <p class="section-intro">
+        Дай відповіді на п'ять запитань, щоб перевірити,
+        наскільки добре ти засвоїв матеріал.
+    </p>
+
+    <div id="testQuestions">
+
+        <div class="test-question" data-answer="b">
+            <p>1. Що означає принцип GIGO?</p>
+            <div class="option-list">
+                <label class="option">
+                    <input type="radio" name="q1" value="a">
+                    ШІ завжди дає правильні відповіді.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="b">
+                    Якість результату залежить від якості вхідних даних.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="c">
+                    Промпт має бути якомога довшим.
+                </label>
+            </div>
+        </div>
+
+        <div class="test-question" data-answer="c">
+            <p>2. Що означає літера T у формулі R-C-T-F?</p>
+            <div class="option-list">
+                <label class="option">
+                    <input type="radio" name="q2" value="a">
+                    Technology — технологія.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="b">
+                    Text — текст.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="c">
+                    Task — завдання.
+                </label>
+            </div>
+        </div>
+
+        <div class="test-question" data-answer="a">
+            <p>3. Для чого використовують Few-Shot?</p>
+            <div class="option-list">
+                <label class="option">
+                    <input type="radio" name="q3" value="a">
+                    Щоб показати ШІ приклади бажаного результату.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="b">
+                    Щоб заборонити ШІ відповідати.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="c">
+                    Щоб автоматично перевірити всі факти.
+                </label>
+            </div>
+        </div>
+
+        <div class="test-question" data-answer="b">
+            <p>4. Що означає Iteration у роботі з промптами?</p>
+            <div class="option-list">
+                <label class="option">
+                    <input type="radio" name="q4" value="a">
+                    Створення одного запиту без змін.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="b">
+                    Послідовне уточнення та вдосконалення запиту.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="c">
+                    Видалення всіх попередніх відповідей.
+                </label>
+            </div>
+        </div>
+
+        <div class="test-question" data-answer="c">
+            <p>5. Чому запит «Напиши щось про екологію» є слабким?</p>
+            <div class="option-list">
+                <label class="option">
+                    <input type="radio" name="q5" value="a">
+                    Тому що ШІ не вміє писати про екологію.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="b">
+                    Тому що тема екології надто складна.
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="c">
+                    Тому що не визначено мету, аудиторію та формат відповіді.
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="btn" type="button" onclick="checkTest()">
+        Перевірити відповіді
+    </button>
+
+    <button class="btn secondary" type="button" onclick="resetTest()">
+        Спробувати ще раз
+    </button>
+
+    <div class="test-result" id="testResult">
+        <h3 id="resultTitle">Результат</h3>
+        <p id="resultText"></p>
+        <div class="progress-wrap">
+            <div class="progress" id="testProgress"></div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. CONCLUSION -->
+<section class="section">
+    <h2>08. Підсумок уроку</h2>
+
+    <div class="theory-box">
+        <strong>Запам'ятай головне:</strong>
+        якісний промпт — це не просто довгий текст.
+        Це зрозуміла інструкція, у якій визначено роль,
+        контекст, завдання та формат результату.
+    </div>
+
+    <div class="flow">
+        <div class="flow-item">R — Роль</div>
+        <div class="flow-item">C — Контекст</div>
+        <div class="flow-item">T — Завдання</div>
+        <div class="flow-item">F — Формат</div>
+    </div>
+
+    <h3>Що варто зробити після уроку?</h3>
+    <ul class="muted small" style="padding-left:20px;">
+        <li>Створити щонайменше один власний промпт у конструкторі.</li>
+        <li>Виправити три слабкі запити у практикумі.</li>
+        <li>Перевірити свій промпт у будь-якому доступному ШІ.</li>
+        <li>Оцінити, чи відповідає результат твоїм очікуванням.</li>
+        <li>За потреби уточнити запит і спробувати ще раз.</li>
+    </ul>
+
+    <div class="warning-box">
+        Пам'ятай: ШІ може помилятися, вигадувати факти
+        або неправильно розуміти завдання. Навіть добре
+        сформульований промпт не замінює критичного мислення.
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>Інтерактивний курс «ШІ та суспільство»</p>
+    <p>
+        <a href="index.html">← Повернутися до головної сторінки</a>
+    </p>
+    <p>© 2026 Кабінет інформатики</p>
+</footer>
+
+<script>
+/* =====================================
+   PROMPT CONSTRUCTOR
+===================================== */
+
+const fields = ["role", "context", "task", "format"];
+
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+function updatePrompt() {
+    const role = getValue("role");
+    const context = getValue("context");
+    const task = getValue("task");
+    const format = getValue("format");
+
+    let parts = [];
+
+    if (role) {
+        parts.push("РОЛЬ:\n" + role);
+    }
+
+    if (context) {
+        parts.push("КОНТЕКСТ:\n" + context);
+    }
+
+    if (task) {
+        parts.push("ЗАВДАННЯ:\n" + task);
+    }
+
+    if (format) {
+        parts.push("ФОРМАТ РЕЗУЛЬТАТУ:\n" + format);
+    }
+
+    if (document.getElementById("examplesToggle").checked) {
+        const examples = getValue("examples");
+        if (examples) {
+            parts.push("ПРИКЛАД ДЛЯ ОРІЄНТИРУ:\n" + examples);
+        }
+    }
+
+    if (document.getElementById("limitsToggle").checked) {
+        const limits = getValue("limits");
+        if (limits) {
+            parts.push("ДОДАТКОВІ ВИМОГИ:\n" + limits);
+        }
+    }
+
+    if (document.getElementById("stepsToggle").checked) {
+        parts.push(
+            "ПОЯСНЕННЯ:\n" +
+            "Поясни основні кроки виконання завдання " +
+            "та коротко обґрунтуй отриманий результат."
+        );
+    }
+
+    const preview = document.getElementById("promptPreview");
+
+    preview.textContent = parts.length
+        ? parts.join("\n\n")
+        : "Тут з'явиться твій промпт. Заповни поля R-C-T-F.";
+
+    updateQuality();
+}
+
+function toggleOptional(type) {
+    const checkbox = document.getElementById(
+        type === "examples" ? "examplesToggle" : "limitsToggle"
+    );
+
+    const box = document.getElementById(
+        type === "examples" ? "examplesBox" : "limitsBox"
+    );
+
+    box.hidden = !checkbox.checked;
+    updatePrompt();
+}
+
+function updateQuality() {
+    const checks = [
+        { id: "role", label: "Роль для ШІ" },
+        { id: "context", label: "Контекст і аудиторія" },
+        { id: "task", label: "Конкретне завдання" },
+        { id: "format", label: "Формат відповіді" }
+    ];
+
+    let completed = 0;
+    let html = "";
+
+    checks.forEach(item => {
+        const filled = getValue(item.id).length >= 5;
+
+        if (filled) {
+            completed++;
+            html += `<li class="ok">✓ ${item.label}</li>`;
+        } else {
+            html += `<li class="missing">○ Додай: ${item.label.toLowerCase()}</li>`;
+        }
+    });
+
+    document.getElementById("qualityList").innerHTML = html;
+
+    document.getElementById("qualityFill").style.width =
+        (completed / 4 * 100) + "%";
+
+    document.getElementById("qualityText").textContent =
+        `Заповнено ${completed} із 4 основних складових`;
+}
+
+function copyPrompt() {
+    const text = document.getElementById("promptPreview").textContent;
+    const feedback = document.getElementById("copyFeedback");
+
+    if (!fields.some(id => getValue(id).length > 0)) {
+        feedback.className = "feedback show error";
+        feedback.textContent = "Спочатку заповни хоча б одне поле конструктора.";
+        return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+            .then(() => showCopySuccess(feedback))
+            .catch(() => fallbackCopy(text, feedback));
+    } else {
+        fallbackCopy(text, feedback);
+    }
+}
+
+function fallbackCopy(text, feedback) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+
+    try {
+        const success = document.execCommand("copy");
+
+        if (success) {
+            showCopySuccess(feedback);
+        } else {
+            feedback.className = "feedback show error";
+            feedback.textContent =
+                "Не вдалося скопіювати автоматично. Виділи текст у вікні та скопіюй його вручну.";
+        }
+    } catch (error) {
+        feedback.className = "feedback show error";
+        feedback.textContent =
+            "Скопіюй текст із поля попереднього перегляду вручну.";
+    }
+
+    document.body.removeChild(temp);
+}
+
+function showCopySuccess(feedback) {
+    feedback.className = "feedback show success";
+    feedback.textContent =
+        "✓ Промпт скопійовано! Тепер встав його у вибраний ШІ-сервіс.";
+}
+
+function clearPrompt() {
+    fields.forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    ["examples", "limits"].forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    ["examplesToggle", "limitsToggle", "stepsToggle"].forEach(id => {
+        document.getElementById(id).checked = false;
+    });
+
+    document.getElementById("examplesBox").hidden = true;
+    document.getElementById("limitsBox").hidden = true;
+
+    document.getElementById("copyFeedback").className = "feedback";
+    updatePrompt();
+}
+
+function usePreset(type) {
+    clearPrompt();
+
+    const presets = {
+        study: {
+            role: "Ти — досвідчений учитель-предметник і терплячий наставник.",
+            context: "Я — учень 10 класу. Мені потрібно зрозуміти навчальну тему та підготуватися до перевірки знань.",
+            task: "Поясни мені тему, наведи зрозумілі приклади та запропонуй кілька запитань для самоперевірки.",
+            format: "Спочатку коротке пояснення, потім приклади, наприкінці 5 запитань для самоперевірки."
+        },
+        creative: {
+            role: "Ти — креативний сценарист і автор цифрового контенту.",
+            context: "Я створюю коротке відео для підліткової аудиторії.",
+            task: "Запропонуй оригінальну ідею відео на тему, яку я оберу, та розроби його сценарій.",
+            format: "Оформи у вигляді таблиці: сцена, що відбувається, текст або репліка, візуальна ідея."
+        },
+        planning: {
+            role: "Ти — організатор часу та помічник із планування.",
+            context: "Мені потрібно поєднати навчання, відпочинок та особисті справи.",
+            task: "Допоможи скласти реалістичний план виконання моїх завдань.",
+            format: "Оформи у вигляді таблиці з днями, завданнями та орієнтовним часом."
+        },
+        analysis: {
+            role: "Ти — аналітик, який уміє пояснювати складну інформацію простою мовою.",
+            context: "Я досліджую певну тему та хочу зрозуміти її переваги, недоліки й можливі наслідки.",
+            task: "Проаналізуй надану інформацію, виділи головні думки та порівняй різні погляди.",
+            format: "Оформи відповідь у вигляді структурованого списку або таблиці з коротким висновком."
+        },
+        content: {
+            role: "Ти — автор соціальних мереж і фахівець із цифрових комунікацій.",
+            context: "Матеріал призначений для підлітків і має бути цікавим для аудиторії соціальних мереж.",
+            task: "Створи ідею та текст допису на тему, яку я вкажу.",
+            format: "Короткий заголовок, основний текст, 2–3 доречні емодзі та заклик до дії."
+        }
+    };
+
+    const data = presets[type];
+
+    if (!data) return;
+
+    Object.keys(data).forEach(id => {
+        document.getElementById(id).value = data[id];
+    });
+
+    updatePrompt();
+
+    document.getElementById("constructor").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+/* =====================================
+   PROMPT DOCTOR
+===================================== */
+
+function showHint(number) {
+    const hint = document.getElementById("hint" + number);
+    hint.classList.toggle("show");
+}
+
+/* =====================================
+   SELF-CHECK TEST
+===================================== */
+
+function checkTest() {
+    const questions = document.querySelectorAll(".test-question");
+    let score = 0;
+    let unanswered = 0;
+
+    questions.forEach((question, index) => {
+        const name = "q" + (index + 1);
+        const selected = document.querySelector(
+            `input[name="${name}"]:checked`
+        );
+
+        if (!selected) {
+            unanswered++;
+            return;
+        }
+
+        if (selected.value === question.dataset.answer) {
+            score++;
+        }
+    });
+
+    const result = document.getElementById("testResult");
+    const title = document.getElementById("resultTitle");
+    const text = document.getElementById("resultText");
+    const progress = document.getElementById("testProgress");
+
+    result.classList.add("show");
+
+    if (unanswered > 0) {
+        title.textContent = "Ще не всі відповіді!";
+        text.textContent =
+            `Ти відповів на ${5 - unanswered} із 5 запитань. ` +
+            "Заповни решту та перевір результат.";
+        progress.style.width = ((5 - unanswered) / 5 * 100) + "%";
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
+    }
+
+    progress.style.width = (score / 5 * 100) + "%";
+
+    if (score === 5) {
+        title.textContent = "🏆 Чудовий результат!";
+        text.textContent =
+            "5 із 5 правильних відповідей. Ти добре засвоїв матеріал!";
+    } else if (score >= 3) {
+        title.textContent = "👍 Гарна робота!";
+        text.textContent =
+            `${score} із 5 правильних відповідей. Повтори матеріал і спробуй ще раз.`;
+    } else {
+        title.textContent = "📚 Варто повторити матеріал";
+        text.textContent =
+            `${score} із 5 правильних відповідей. Повернися до теорії та спробуй ще раз.`;
+    }
+
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function resetTest() {
+    document.querySelectorAll('#testQuestions input[type="radio"]')
+        .forEach(input => input.checked = false);
+
+    document.getElementById("testResult").classList.remove("show");
+    document.getElementById("testProgress").style.width = "0%";
+}
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+updatePrompt();
+</script>
+
+</body>
+</html>
