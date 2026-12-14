@@ -1,1 +1,852 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECRET SANTA AI | Професія 2030</title>
+<style>
+:root {
+    --bg:#071225;
+    --bg2:#0b1930;
+    --card:#102543;
+    --card2:#142e50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --gold:#f5c451;
+    --gold2:#ffe29a;
+    --text:#f1f5f9;
+    --muted:#a9bdd5;
+    --green:#34d399;
+    --red:#fb7185;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:18px;
+    line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1160px,92%);margin:auto}
+header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(7,18,37,.94);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+}
+.nav{
+    min-height:66px;display:flex;align-items:center;
+    justify-content:space-between;gap:15px;
+}
+.logo{font-weight:900;letter-spacing:1px;color:var(--gold)}
+.logo span{color:var(--cyan)}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap}
+.navlinks a{font-size:15px;color:var(--muted)}
+.navlinks a:hover{color:var(--gold)}
+.hero{
+    min-height:560px;
+    display:flex;align-items:center;
+    text-align:center;
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 10%,rgba(56,189,248,.16),transparent 45%),
+      radial-gradient(ellipse at 80% 80%,rgba(245,196,81,.10),transparent 35%);
+}
+.hero-content{max-width:850px;margin:auto;padding:80px 0}
+.hero-icon{font-size:65px;margin-bottom:10px;filter:drop-shadow(0 0 20px #f5c45155)}
+.eyebrow{
+    color:var(--gold);font-size:14px;font-weight:800;
+    letter-spacing:3px;text-transform:uppercase
+}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.08;margin:12px 0}
+h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:21px;max-width:690px;margin:20px auto}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
+.stat{
+    border:1px solid var(--border);background:#102543aa;
+    border-radius:14px;padding:12px 20px;color:var(--muted);font-size:15px
+}
+.stat strong{display:block;color:var(--gold);font-size:22px}
+.btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    gap:9px;border:0;border-radius:11px;padding:13px 22px;
+    background:linear-gradient(135deg,var(--blue),#2563eb);
+    color:white;font-weight:800;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.gold{background:linear-gradient(135deg,#f5c451,#d99b22);color:#172033}
+.btn.secondary{background:#1b3657;border:1px solid var(--border);color:var(--text)}
+.btn.danger{background:#7f263c;color:white}
+.btn.small{padding:8px 13px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+section{padding:68px 0;scroll-margin-top:75px}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head h2{font-size:clamp(27px,4vw,38px);margin:5px 0 10px}
+.section-head p{color:var(--muted);max-width:720px;margin:auto}
+.kicker{color:var(--cyan);font-size:14px;font-weight:800;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{
+    background:linear-gradient(145deg,var(--card),#0d203a);
+    border:1px solid var(--border);border-radius:18px;padding:24px;
+    box-shadow:0 10px 30px #0002;
+}
+.card h3{margin:0 0 10px;font-size:21px}
+.card p{color:var(--muted);margin:7px 0}
+.card-icon{font-size:32px;margin-bottom:10px}
+.gold-text{color:var(--gold)}
+.cyan-text{color:var(--cyan)}
+.muted{color:var(--muted)}
+.note{
+    border-left:4px solid var(--gold);
+    background:#f5c45112;padding:15px 18px;
+    border-radius:0 12px 12px 0;color:var(--muted);margin:20px 0
+}
+.note strong{color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.step{
+    display:flex;gap:16px;padding:20px;
+    background:var(--card);border:1px solid var(--border);border-radius:15px
+}
+.step-num{
+    flex:0 0 42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;background:#1d4773;color:var(--gold);
+    font-weight:900;font-size:20px
+}
+.step h3{margin:0 0 5px}
+.step p{margin:0;color:var(--muted)}
+.panel{
+    background:#0c1d35;border:1px solid var(--border);
+    border-radius:20px;padding:25px;margin:20px 0
+}
+label{display:block;font-weight:700;margin:12px 0 7px}
+input,textarea,select{
+    width:100%;padding:12px 14px;border-radius:10px;
+    border:1px solid var(--border);background:#07172c;
+    color:var(--text);outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.counter{color:var(--gold);font-weight:800;margin:10px 0}
+.result-list{display:grid;gap:10px;margin-top:18px}
+.result-item{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:15px;padding:13px 15px;background:#142c49;
+    border:1px solid var(--border);border-radius:12px
+}
+.result-item span{color:var(--muted);font-size:14px}
+.result-item strong{color:var(--gold)}
+.hidden{display:none!important}
+.envelope-area{text-align:center;padding:20px}
+.envelope{
+    width:min(300px,80vw);height:190px;margin:25px auto;
+    position:relative;display:grid;place-items:center;
+    background:linear-gradient(145deg,#e7b94e,#a96c18);
+    border-radius:12px;box-shadow:0 15px 45px #0005;
+    color:#19253a;font-size:70px;
+    transition:transform .5s;
+}
+.envelope.open{transform:rotateX(180deg);background:linear-gradient(145deg,#f8df9c,#e7b94e)}
+.mission{
+    max-width:650px;margin:20px auto;padding:25px;
+    border:1px solid #d9ad4d;background:#172b46;
+    border-radius:18px;text-align:left;
+    animation:appear .6s ease;
+}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.checklist{display:grid;gap:12px}
+.check{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px;background:#142c49;border-radius:12px;
+}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--gold)}
+.check span{flex:1}
+.progress{height:10px;background:#07172c;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:.3s}
+.tool-link{
+    display:inline-block;margin:5px 5px 5px 0;
+    border:1px solid var(--border);border-radius:8px;
+    padding:7px 11px;background:#102543;font-size:14px
+}
+.gallery-form{display:grid;gap:10px}
+.gallery-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.gallery-item{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:14px}
+.gallery-item h3{color:var(--gold);margin:0 0 7px}
+.rubric{width:100%;border-collapse:collapse;margin-top:15px}
+.rubric th,.rubric td{padding:13px;border-bottom:1px solid var(--border);text-align:left}
+.rubric th{color:var(--gold)}
+.rubric td:last-child,.rubric th:last-child{text-align:center}
+.final{
+    text-align:center;padding:75px 20px;
+    background:radial-gradient(ellipse at center,#153b61 0%,var(--bg) 70%);
+}
+.final h2{font-size:clamp(30px,5vw,48px);color:var(--gold)}
+footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted);font-size:14px}
+.toast{
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:#173b5d;border:1px solid var(--cyan);
+    color:white;padding:12px 20px;border-radius:12px;
+    z-index:100;box-shadow:0 8px 30px #0008;
+    animation:appear .25s ease;
+}
+@media(max-width:800px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .navlinks{display:none}
+}
+@media(max-width:600px){
+    body{font-size:16px}
+    section{padding:48px 0}
+    .grid,.grid.two,.steps,.gallery-list{grid-template-columns:1fr}
+    .card{padding:19px}
+    .hero-content{padding:65px 0}
+    .result-item{align-items:flex-start;flex-direction:column}
+    .rubric th,.rubric td{padding:9px 6px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+    <div class="logo">🎅 SECRET <span>SANTA AI</span></div>
+    <nav class="navlinks">
+        <a href="#rules">Правила</a>
+        <a href="#teacher">Жеребкування</a>
+        <a href="#mission">Місія</a>
+        <a href="#research">Дослідження</a>
+        <a href="#gift">Подарунок</a>
+        <a href="#gallery">Галерея</a>
+    </nav>
+</div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+<div class="container hero-content">
+    <div class="hero-icon">🎁</div>
+    <div class="eyebrow">SPECIAL EDUCATIONAL PROJECT</div>
+    <h1>SECRET SANTA <span>AI</span></h1>
+    <h2 style="font-size:clamp(22px,4vw,34px);margin:0;color:var(--cyan)">Професія 2030</h2>
+    <p>Твоя місія — відкрити чиєсь майбутнє. Стань Таємним Сантою та підготуй цифровий подарунок, який допоможе однокласнику зазирнути у світ професій майбутнього.</p>
+    <div class="hero-stats">
+        <div class="stat"><strong>2</strong>навчальні уроки</div>
+        <div class="stat"><strong>1</strong>таємна місія</div>
+        <div class="stat"><strong>2030</strong>рік майбутнього</div>
+    </div>
+    <a class="btn gold" href="#rules">🎄 Розпочати місію</a>
+</div>
+</section>
+
+<!-- CONCEPT -->
+<section id="rules">
+<div class="container">
+    <div class="section-head">
+        <div class="kicker">01 / ТВОЯ РОЛЬ</div>
+        <h2>Штаб Таємного Санти</h2>
+        <p>Ти отримуєш таємне призначення, досліджуєш професію, створюєш цифровий подарунок і вручаєш його адресату.</p>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <div class="card-icon">🤫</div>
+            <h3>Збережи таємницю</h3>
+            <p>Не розповідай, для кого готуєш подарунок. Автор відкриється лише під час фіналу.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔎</div>
+            <h3>Досліди майбутнє</h3>
+            <p>Знайди професію, яка може зацікавити одержувача. Дізнайся, як на неї вплине ШІ.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Створи подарунок</h3>
+            <p>Підготуй оригінальну листівку або мініпостер «Моя професія 2030».</p>
+        </div>
+    </div>
+    <div class="note">
+        <strong>Головне правило:</strong> ШІ допомагає тобі досліджувати й творити, але рішення, перевірка інформації та ідея подарунка — твоя робота.
+    </div>
+</div>
+</section>
+
+<!-- TEACHER DRAW -->
+<section id="teacher" style="background:#09182c">
+<div class="container">
+    <div class="section-head">
+        <div class="kicker">02 / TEACHER CONTROL</div>
+        <h2>Панель учителя</h2>
+        <p>Тут проводиться жеребкування. Результати обробляються лише в поточному браузері.</p>
+    </div>
+
+    <div class="panel">
+        <h3>👩‍🏫 Реєстрація учасників</h3>
+        <p class="muted">Введіть імена учнів — кожне з нового рядка. Перевірте список перед жеребкуванням.</p>
+        <label for="names">Список учасників</label>
+        <textarea id="names" placeholder="Марія&#10;Андрій&#10;Олена&#10;Максим"></textarea>
+        <div class="row">
+            <div class="counter" id="count">Учасників: 0</div>
+            <div class="muted" id="validation">Очікується список імен</div>
+        </div>
+        <div class="actions">
+            <button class="btn secondary" onclick="checkNames()">Перевірити список</button>
+            <button class="btn gold" onclick="drawNames()">🎲 Провести жеребкування</button>
+            <button class="btn secondary" onclick="clearDraw()">Очистити</button>
+        </div>
+        <div id="drawMessage" class="note hidden"></div>
+        <div id="drawResults" class="hidden">
+            <h3 style="margin-top:25px">🔐 Результати жеребкування</h3>
+            <p class="muted">Цей список бачить той, хто працює з цією панеллю. Не демонструйте його на загальному екрані.</p>
+            <div id="resultList" class="result-list"></div>
+            <div class="actions">
+                <button class="btn gold" onclick="downloadResults()">⬇ Завантажити приватний список</button>
+                <button class="btn secondary" onclick="window.print()">🖨 Друкувати</button>
+            </div>
+            <div class="note">
+                <strong>Після жеребкування:</strong> збережіть файл у приватному місці. Надішліть кожному учню тільки його власне призначення. Не завантажуйте загальний список у відкритий доступ.
+            </div>
+        </div>
+    </div>
+
+    <div class="note">
+        <strong>Технічна примітка:</strong> сторінка не має системи входу чи серверної бази. Це локальний інструмент для вчителя, а не захищений кабінет. Не залишайте панель із результатами відкритою для учнів.
+    </div>
+</div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+<div class="container">
+    <div class="section-head">
+        <div class="kicker">03 / YOUR SECRET MISSION</div>
+        <h2>Моя таємна місія</h2>
+        <p>Твій конверт уже чекає. Отримай ім'я адресата від учителя та відкрий свою місію.</p>
+    </div>
+    <div class="card envelope-area">
+        <div class="envelope" id="envelope">✉️</div>
+        <h3>Особисте повідомлення для Таємного Санти</h3>
+        <p class="muted">Учитель має передати тобі ім'я одержувача особисто або приватним повідомленням.</p>
+        <div style="max-width:430px;margin:20px auto">
+            <label for="recipient">Ім'я одержувача</label>
+            <input id="recipient" placeholder="Введи ім'я, яке отримав від учителя">
+            <button class="btn gold" style="width:100%;margin-top:12px" onclick="openMission()">🎁 Відкрити мою місію</button>
+        </div>
+        <div id="missionResult" class="mission hidden">
+            <div class="eyebrow">YOUR SECRET MISSION</div>
+            <h2 class="gold-text" id="missionTitle">Твоя місія відкрита!</h2>
+            <p id="missionText"></p>
+            <p><strong>Твоє завдання:</strong> допомогти цій людині зазирнути у 2030 рік та побачити можливості майбутньої професії.</p>
+            <p class="gold-text"><strong>Пам'ятай: не розкривай свою особу до фіналу!</strong></p>
+            <button class="btn secondary" onclick="copyMission()">📋 Скопіювати текст місії</button>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" style="background:#09182c">
+<div class="container">
+    <div class="section-head">
+        <div class="kicker">04 / LESSON 1</div>
+        <h2>Дослідницька майстерня</h2>
+        <p>Перший урок — зрозуміти людину, дослідити професію та спланувати подарунок.</p>
+    </div>
+    <div class="steps">
+        <div class="step">
+            <div class="step-num">1</div>
+            <div>
+                <h3>Дізнайся про одержувача</h3>
+                <p>З'ясуй, що його цікавить. Які предмети подобаються? Чим він захоплюється? Яка професія могла б його зацікавити?</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div>
+                <h3>Обери професію</h3>
+                <p>Підбери професію, яка відповідає інтересам людини. Якщо вона ще не визначилася — запропонуй цікавий напрям.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div>
+                <h3>Досліди вплив ШІ</h3>
+                <p>З'ясуй, які завдання може виконувати ШІ, а за що й надалі відповідатиме людина.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <div>
+                <h3>Придумай подарунок</h3>
+                <p>Визнач головну ідею листівки, образ майбутньої професії та персональне побажання.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>🔬 Картка дослідження професії</h3>
+        <p class="muted">Заповни відповіді. Можеш скопіювати їх і зберегти у власному документі Google.</p>
+        <label for="profession">Назва професії</label>
+        <input id="profession" placeholder="Наприклад: архітектор розумних міст">
+        <label for="duties">1. Чим займається людина цієї професії?</label>
+        <textarea id="duties" placeholder="Опиши основні завдання..."></textarea>
+        <label for="aiTasks">2. Як ШІ може змінити цю роботу? Які завдання виконуватиме?</label>
+        <textarea id="aiTasks" placeholder="Наведи конкретні приклади..."></textarea>
+        <label for="humanTasks">3. Що залишиться відповідальністю людини?</label>
+        <textarea id="humanTasks" placeholder="Які рішення потребують людського досвіду та відповідальності?"></textarea>
+        <label for="skills">4. Які три навички варто розвивати?</label>
+        <textarea id="skills" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+        <label for="sources">5. Джерела, за якими ти перевірив інформацію</label>
+        <textarea id="sources" placeholder="Посилання на джерела, сайти, дослідження..."></textarea>
+        <div class="actions">
+            <button class="btn gold" onclick="copyResearch()">📋 Скопіювати дослідження</button>
+            <button class="btn secondary" onclick="clearResearch()">Очистити поля</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>💡 Запитання для роботи з ШІ</h3>
+        <p>Не копіюй готові відповіді без перевірки. Попроси ШІ пояснити, порівняти, навести приклади та допомогти побачити перспективи професії.</p>
+        <div class="note">
+            <strong>Перевір інформацію:</strong> знайди підтвердження важливих тверджень у надійних джерелах. Прогноз на 2030 рік — це можливий сценарій, а не гарантоване майбутнє.
+        </div>
+        <p><a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
+        <a class="tool-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>
+        <a class="tool-link" href="https://www.canva.com/" target="_blank" rel="noopener">Canva ↗</a></p>
+    </div>
+</div>
+</section>
+
+<!-- GIFT -->
+<section id="gift">
+<div class="container">
+    <div class="section-head">
+        <div class="kicker">05 / LESSON 2</div>
+        <h2>Майстерня цифрового подарунка</h2>
+        <p>Другий урок — перетвори дослідження на оригінальну цифрову листівку.</p>
+    </div>
+    <div class="grid two">
+        <div class="card">
+            <div class="card-icon">🖼️</div>
+            <h3>Етап 4. Створи AI-зображення</h3>
+            <p>Створи образ людини в майбутній професії. Це може бути реалістична сцена, ілюстрація або футуристична композиція.</p>
+            <p class="gold-text">Не обов'язково створювати портрет одержувача.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Етап 5. Оформи подарунок</h3>
+            <p>Використай Canva або Google Презентації. Створи одну листівку або мініпостер.</p>
+            <p class="cyan-text">Дизайн і кольори обираєш самостійно.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>🎁 Обов'язковий зміст подарунка</h3>
+        <div class="checklist" id="giftChecklist">
+            <label class="check"><input type="checkbox"><span>Заголовок «Моя професія 2030»</span></label>
+            <label class="check"><input type="checkbox"><span>Ім'я одержувача</span></label>
+            <label class="check"><input type="checkbox"><span>Назва майбутньої професії</span></label>
+            <label class="check"><input type="checkbox"><span>Власне AI-зображення</span></label>
+            <label class="check"><input type="checkbox"><span>Короткий прогноз про вплив ШІ</span></label>
+            <label class="check"><input type="checkbox"><span>Три важливі навички</span></label>
+            <label class="check"><input type="checkbox"><span>Персональне побажання від Таємного Санти</span></label>
+        </div>
+        <div class="progress"><div class="progress-bar" id="giftProgress"></div></div>
+        <p class="muted" id="giftProgressText">Виконано: 0 із 7</p>
+    </div>
+
+    <div class="note">
+        <strong>Пам'ятай:</strong> твоя листівка — це не просто красиве зображення. Вона має показати, чому ця професія може бути цікавою саме одержувачу.
+    </div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:#09182c">
+<div class="container">
+    <div class="section-head">
+        <div class="kicker">06 / GIFT GALLERY</div>
+        <h2>Галерея подарунків</h2>
+        <p>Тут збиратимуться готові роботи. Автори залишаються невідомими до фінального розкриття.</p>
+    </div>
+    <div class="panel">
+        <h3>📬 Як передати роботу</h3>
+        <p>Збережи готову листівку в Canva або Google Диску. Передай учителю посилання через Google Classroom або інший визначений канал.</p>
+        <div class="note">
+            <strong>Важливо:</strong> не публікуй ім'я автора разом із подарунком. Переконайся, що вчитель має доступ до перегляду роботи.
+        </div>
+    </div>
+    <div class="panel">
+        <h3>🖼️ Додати подарунок до перегляду</h3>
+        <p class="muted">Цей блок допомагає сформувати список посилань у поточному браузері. Він не публікує роботи на GitHub автоматично.</p>
+        <div class="gallery-form">
+            <label for="galleryProfession">Назва професії</label>
+            <input id="galleryProfession" placeholder="Наприклад: інженер робототехніки">
+            <label for="galleryDescription">Короткий опис</label>
+            <input id="galleryDescription" placeholder="Одне речення про майбутню професію">
+            <label for="galleryUrl">Посилання на готову роботу</label>
+            <input id="galleryUrl" type="url" placeholder="https://...">
+            <button class="btn gold" onclick="addGalleryItem()">＋ Додати до списку</button>
+            <button class="btn secondary" onclick="downloadGallery()">⬇ Завантажити список посилань</button>
+        </div>
+        <div id="galleryList" class="gallery-list"></div>
+    </div>
+</div>
+</section>
+
+<!-- EVALUATION -->
+<section id="evaluation">
+<div class="container">
+    <div class="section-head">
+        <div class="kicker">07 / ASSESSMENT</div>
+        <h2>Як оцінюється проєкт</h2>
+        <p>Максимум — 12 балів.</p>
+    </div>
+    <div class="card">
+        <table class="rubric">
+            <thead><tr><th>Критерій</th><th>Бали</th></tr></thead>
+            <tbody>
+                <tr><td>Дослідження професії та впливу ШІ</td><td>3</td></tr>
+                <tr><td>Обґрунтований вибір навичок</td><td>2</td></tr>
+                <tr><td>Використання інструментів ШІ</td><td>2</td></tr>
+                <tr><td>Дизайн та оригінальність</td><td>3</td></tr>
+                <tr><td>Персональне побажання і завершеність</td><td>2</td></tr>
+                <tr><th>Разом</th><th>12</th></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="final">
+<div class="container">
+    <div class="hero-icon">🎄</div>
+    <div class="eyebrow">SECRET SANTA AI / MISSION COMPLETE</div>
+    <h2>Місія виконана!</h2>
+    <p style="max-width:700px;margin:20px auto;color:var(--muted);font-size:20px">
+        Ти подарував не просто листівку, а можливість зазирнути в майбутнє. Можливо, саме цей подарунок допоможе комусь знайти свою професію!
+    </p>
+    <button class="btn gold" onclick="window.scrollTo({top:0,behavior:'smooth'})">↟ На початок</button>
+</div>
+</section>
+</main>
+
+<footer>
+    Ліцей імені Олександра Цинкаловського<br>
+    <span>Навчальний проєкт «Штучний інтелект і суспільство» · 2026</span>
+</footer>
+
+<script>
+let assignments = [];
+let galleryItems = [];
+let missionText = "";
+
+const namesArea = document.getElementById("names");
+
+function showToast(message){
+    const old = document.querySelector(".toast");
+    if(old) old.remove();
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = message;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2800);
+}
+
+function getNames(){
+    return namesArea.value
+        .split(/\n/)
+        .map(x=>x.trim())
+        .filter(x=>x.length>0);
+}
+
+function checkNames(){
+    const names = getNames();
+    const normalized = names.map(x=>x.toLocaleLowerCase("uk"));
+    const duplicates = normalized.filter((x,i)=>normalized.indexOf(x)!==i);
+    const count = document.getElementById("count");
+    const validation = document.getElementById("validation");
+    count.textContent = "Учасників: " + names.length;
+
+    if(names.length < 2){
+        validation.textContent = "Потрібно щонайменше 2 учасники";
+        validation.style.color = "var(--red)";
+        return false;
+    }
+    if(duplicates.length){
+        validation.textContent = "Знайдено повторювані імена";
+        validation.style.color = "var(--red)";
+        return false;
+    }
+    validation.textContent = "Список перевірено. Можна проводити жеребкування.";
+    validation.style.color = "var(--green)";
+    return true;
+}
+
+namesArea.addEventListener("input",()=>{
+    document.getElementById("count").textContent = "Учасників: " + getNames().length;
+    document.getElementById("validation").textContent = "Список змінено — перевірте його";
+    document.getElementById("validation").style.color = "var(--muted)";
+});
+
+function shuffle(array){
+    const a = [...array];
+    for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+}
+
+function drawNames(){
+    if(!checkNames()){
+        showToast("Перевірте список учасників");
+        return;
+    }
+    const names = getNames();
+    let shuffled = [];
+    let attempts = 0;
+
+    // Випадково перемішуємо, доки ніхто не отримає самого себе.
+    do{
+        shuffled = shuffle(names);
+        attempts++;
+        if(attempts > 100000){
+            showToast("Не вдалося провести жеребкування. Спробуйте ще раз.");
+            return;
+        }
+    }while(shuffled.some((name,i)=>name.toLocaleLowerCase("uk") === names[i].toLocaleLowerCase("uk")));
+
+    assignments = names.map((giver,i)=>({
+        giver,
+        receiver:shuffled[i]
+    }));
+
+    const resultList = document.getElementById("resultList");
+    resultList.innerHTML = "";
+    assignments.forEach(item=>{
+        const div = document.createElement("div");
+        div.className = "result-item";
+        const left = document.createElement("strong");
+        left.textContent = item.giver;
+        const right = document.createElement("span");
+        right.textContent = "🎁 готує подарунок для → ";
+        const target = document.createElement("strong");
+        target.textContent = item.receiver;
+        div.append(left,right,target);
+        resultList.appendChild(div);
+    });
+
+    document.getElementById("drawResults").classList.remove("hidden");
+    const msg = document.getElementById("drawMessage");
+    msg.classList.remove("hidden");
+    msg.innerHTML = "<strong>Жеребкування завершено!</strong> Кожен учасник має одного одержувача, ніхто не отримав самого себе.";
+    showToast("Жеребкування успішно проведено!");
+}
+
+function clearDraw(){
+    assignments = [];
+    document.getElementById("drawResults").classList.add("hidden");
+    document.getElementById("drawMessage").classList.add("hidden");
+    document.getElementById("resultList").innerHTML = "";
+    showToast("Результати очищено з поточної сторінки");
+}
+
+function downloadResults(){
+    if(!assignments.length){
+        showToast("Спочатку проведіть жеребкування");
+        return;
+    }
+    const lines = [
+        "SECRET SANTA AI — ПРИВАТНИЙ СПИСОК ПРИЗНАЧЕНЬ",
+        "Зберігати конфіденційно. Не публікувати.",
+        "",
+        ...assignments.map(x=>x.giver + " → " + x.receiver)
+    ];
+    downloadFile("secret-santa-private.txt",lines.join("\n"),"text/plain;charset=utf-8");
+}
+
+function downloadFile(filename,content,type){
+    const blob = new Blob(["\ufeff",content],{type});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+}
+
+function openMission(){
+    const recipient = document.getElementById("recipient").value.trim();
+    if(!recipient){
+        showToast("Введи ім'я одержувача");
+        return;
+    }
+    document.getElementById("envelope").classList.add("open");
+    document.getElementById("missionTitle").textContent = "Ти — Таємний Санта для " + recipient + "!";
+    missionText = "Ти — Таємний Санта для " + recipient + "!\n\nТвоє завдання — допомогти цій людині зазирнути у 2030 рік та побачити можливості майбутньої професії.\n\nПам'ятай: не розкривай свою особу до фіналу!";
+    document.getElementById("missionText").textContent = "Ти отримав таємне призначення. Тепер підготуй для " + recipient + " цифровий подарунок «Професія 2030».";
+    document.getElementById("missionResult").classList.remove("hidden");
+    document.getElementById("missionResult").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function copyMission(){
+    if(!missionText) return;
+    copyText(missionText);
+}
+
+function researchText(){
+    return [
+        "ДОСЛІДЖЕННЯ ПРОФЕСІЇ 2030",
+        "Професія: "+document.getElementById("profession").value,
+        "",
+        "Чим займається людина:",
+        document.getElementById("duties").value,
+        "",
+        "Як ШІ змінить роботу:",
+        document.getElementById("aiTasks").value,
+        "",
+        "Відповідальність людини:",
+        document.getElementById("humanTasks").value,
+        "",
+        "Три навички:",
+        document.getElementById("skills").value,
+        "",
+        "Джерела:",
+        document.getElementById("sources").value
+    ].join("\n");
+}
+
+function copyResearch(){
+    const profession = document.getElementById("profession").value.trim();
+    if(!profession){
+        showToast("Спочатку вкажи назву професії");
+        return;
+    }
+    copyText(researchText());
+}
+
+function clearResearch(){
+    ["profession","duties","aiTasks","humanTasks","skills","sources"].forEach(id=>{
+        document.getElementById(id).value = "";
+    });
+    showToast("Поля очищено");
+}
+
+function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text)
+            .then(()=>showToast("Скопійовано!"))
+            .catch(()=>fallbackCopy(text));
+    }else{
+        fallbackCopy(text);
+    }
+}
+function fallbackCopy(text){
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    try{
+        document.execCommand("copy");
+        showToast("Скопійовано!");
+    }catch(e){
+        showToast("Не вдалося скопіювати. Виділіть текст вручну.");
+    }
+    area.remove();
+}
+
+// Gift checklist
+const giftChecks = [...document.querySelectorAll("#giftChecklist input")];
+function updateGiftProgress(){
+    const done = giftChecks.filter(x=>x.checked).length;
+    const total = giftChecks.length;
+    document.getElementById("giftProgress").style.width = (done/total*100)+"%";
+    document.getElementById("giftProgressText").textContent = "Виконано: "+done+" із "+total;
+}
+giftChecks.forEach(x=>x.addEventListener("change",updateGiftProgress));
+
+// Gallery
+function addGalleryItem(){
+    const profession = document.getElementById("galleryProfession").value.trim();
+    const description = document.getElementById("galleryDescription").value.trim();
+    const url = document.getElementById("galleryUrl").value.trim();
+
+    if(!profession || !url){
+        showToast("Вкажи професію та посилання");
+        return;
+    }
+    try{
+        const parsed = new URL(url);
+        if(!["http:","https:"].includes(parsed.protocol)) throw new Error();
+    }catch(e){
+        showToast("Перевір правильність посилання");
+        return;
+    }
+
+    galleryItems.push({profession,description,url});
+    renderGallery();
+    ["galleryProfession","galleryDescription","galleryUrl"].forEach(id=>{
+        document.getElementById(id).value="";
+    });
+    showToast("Посилання додано до списку");
+}
+
+function renderGallery(){
+    const list = document.getElementById("galleryList");
+    list.innerHTML="";
+    galleryItems.forEach((item,index)=>{
+        const card = document.createElement("div");
+        card.className="gallery-item";
+        const h = document.createElement("h3");
+        h.textContent=item.profession;
+        const p = document.createElement("p");
+        p.textContent=item.description;
+        const a = document.createElement("a");
+        a.href=item.url;
+        a.target="_blank";
+        a.rel="noopener";
+        a.textContent="Відкрити роботу ↗";
+        const del = document.createElement("button");
+        del.className="btn danger small";
+        del.textContent="Видалити";
+        del.style.marginTop="12px";
+        del.onclick=()=>{
+            galleryItems.splice(index,1);
+            renderGallery();
+        };
+        card.append(h,p,a,document.createElement("br"),del);
+        list.appendChild(card);
+    });
+}
+
+function downloadGallery(){
+    if(!galleryItems.length){
+        showToast("У списку ще немає робіт");
+        return;
+    }
+    const lines = ["ГАЛЕРЕЯ SECRET SANTA AI",""];
+    galleryItems.forEach((x,i)=>{
+        lines.push((i+1)+". "+x.profession);
+        lines.push(x.description);
+        lines.push(x.url);
+        lines.push("");
+    });
+    downloadFile("secret-santa-gallery.txt",lines.join("\n"),"text/plain;charset=utf-8");
+}
+</script>
+</body>
+</html>
+
