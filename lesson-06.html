@@ -1,1 +1,1027 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 06 | Пошук інформації та аналіз даних за допомогою ШІ</title>
+<style>
+:root {
+    --bg:#071225;
+    --card:#102543;
+    --card2:#142e50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --yellow:#facc15;
+    --green:#34d399;
+    --red:#fb7185;
+    --text:#eaf2ff;
+    --muted:#a9bdd8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:var(--cyan)}
+.container{width:min(1120px,92%);margin:auto}
+header{
+    padding:30px 0 20px;
+    background:linear-gradient(135deg,#0b1c37,#102d51);
+    border-bottom:1px solid var(--border);
+}
+.topline{
+    display:flex;justify-content:space-between;
+    align-items:center;gap:12px;flex-wrap:wrap;
+}
+.lesson-tag{
+    color:var(--yellow);font-weight:bold;
+    letter-spacing:1px;font-size:13px;
+}
+.home-link{
+    display:inline-block;text-decoration:none;
+    color:#dbeafe;background:#18375d;
+    border:1px solid #35577d;
+    padding:9px 15px;border-radius:10px;
+    font-size:14px;
+}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:25px 0 12px}
+.subtitle{color:var(--muted);font-size:18px;max-width:780px}
+.hero{
+    margin:25px 0 5px;padding:22px;
+    border:1px solid #31557c;border-radius:18px;
+    background:linear-gradient(120deg,#142e50,#102543);
+}
+.hero strong{color:var(--yellow)}
+.hero p{margin:7px 0}
+nav{
+    display:flex;gap:9px;flex-wrap:wrap;
+    padding:18px 0;
+}
+nav a{
+    text-decoration:none;color:#dbeafe;
+    background:#102543;border:1px solid var(--border);
+    padding:8px 12px;border-radius:9px;font-size:13px;
+}
+nav a:hover{background:#1d416d}
+section{padding:34px 0}
+.section-title{font-size:clamp(24px,4vw,32px);margin:0 0 8px}
+.section-desc{color:var(--muted);margin:0 0 22px}
+.card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:17px;padding:22px;margin:15px 0;
+}
+.card h3{margin-top:0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid .card{margin:0}
+.callout{
+    padding:15px 18px;border-left:4px solid var(--cyan);
+    background:#102b49;border-radius:8px;margin:16px 0;
+}
+.warning{border-left-color:var(--yellow)}
+.success{border-left-color:var(--green)}
+.danger{border-left-color:var(--red)}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.badge{
+    display:inline-block;background:#183b63;color:#93dfff;
+    padding:4px 9px;border-radius:20px;font-size:12px;
+    font-weight:bold;margin-bottom:10px;
+}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}
+.step{
+    background:#102543;border:1px solid var(--border);
+    padding:13px;border-radius:12px;text-align:center;
+}
+.step b{display:block;color:var(--yellow);font-size:20px}
+.step span{font-size:13px;color:var(--muted)}
+ul,ol{padding-left:22px}
+li{margin:7px 0}
+input,textarea,select{
+    width:100%;padding:12px 13px;
+    border-radius:10px;border:1px solid #3a5b80;
+    background:#081a31;color:var(--text);
+    margin:6px 0 14px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+textarea{min-height:110px;resize:vertical}
+label{font-size:14px;color:#d5e5f8;font-weight:bold}
+.btn{
+    border:0;border-radius:10px;padding:11px 17px;
+    background:var(--blue);color:white;font-weight:bold;
+    margin:5px 5px 5px 0;
+}
+.btn:hover{filter:brightness(1.13)}
+.btn.secondary{background:#24476d}
+.btn.yellow{background:#b68a09;color:#fff}
+.btn.green{background:#087d62}
+.output{
+    background:#071a30;border:1px dashed #47709b;
+    border-radius:12px;padding:15px;margin-top:13px;
+    white-space:pre-wrap;overflow-wrap:anywhere;
+    min-height:45px;
+}
+.output:empty{display:none}
+.pill{
+    display:inline-block;padding:4px 9px;border-radius:8px;
+    background:#1b3c60;color:#c6e7ff;font-size:12px;
+}
+.quiz-question{
+    background:#0b1d35;padding:16px;
+    border-radius:12px;margin:13px 0;
+    border:1px solid #29476b;
+}
+.quiz-question p{font-weight:bold;margin-top:0}
+.option{
+    display:block;padding:9px 11px;margin:7px 0;
+    background:#142e50;border-radius:8px;
+    cursor:pointer;font-weight:normal;
+}
+.option:hover{background:#1d416d}
+.option input{width:auto;margin:0 8px 0 0}
+.feedback{font-weight:bold;margin-top:8px}
+.progress{
+    height:9px;background:#203a5b;border-radius:20px;overflow:hidden;
+}
+.progress div{height:100%;background:var(--cyan);width:0%;transition:.3s}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{padding:10px;border:1px solid var(--border);text-align:left}
+th{background:#1a3a60}
+td{background:#0d2039}
+footer{
+    border-top:1px solid var(--border);
+    margin-top:30px;padding:25px 0;
+    color:var(--muted);text-align:center;
+}
+.checkline{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#0c2039;padding:11px;border-radius:9px;margin:8px 0;
+}
+.checkline input{width:auto;margin:4px 0 0}
+.result-big{font-size:27px;font-weight:bold;color:var(--yellow)}
+@media(max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .card{padding:17px}
+    nav{gap:6px}
+    nav a{font-size:12px}
+    table{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+    <div class="topline">
+        <span class="lesson-tag">ШТУЧНИЙ ІНТЕЛЕКТ І СУСПІЛЬСТВО · УРОК 06</span>
+        <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+    </div>
+
+    <h1>Пошук інформації та аналіз даних за допомогою ШІ</h1>
+    <p class="subtitle">Навчися перевіряти факти, знаходити маніпуляції, аналізувати документи та перетворювати хаотичні дані на зрозумілі висновки.</p>
+
+    <div class="hero">
+        <strong>⚡ Виклик уроку</strong>
+        <p>ШІ — не Google. І це важливо.</p>
+        <p>Google знаходить уже наявну інформацію. Мовна модель генерує відповідь на основі закономірностей у даних, на яких навчалася. Тому ШІ може впевнено вигадати дату, цитату або факт.</p>
+        <p><b>Твоє завдання:</b> навчитися використовувати ШІ як аналітичний інструмент, але не віддавати йому власне критичне мислення.</p>
+    </div>
+</div>
+</header>
+
+<main class="container">
+
+<nav>
+    <a href="#theory">Основи</a>
+    <a href="#search">Пошук</a>
+    <a href="#hallucination">Галюцинації</a>
+    <a href="#tables">Таблиці</a>
+    <a href="#summary">Документи</a>
+    <a href="#detective">Детектив</a>
+    <a href="#finance">Фінанси</a>
+    <a href="#check">Перевірка</a>
+    <a href="#quiz">Квіз</a>
+</nav>
+
+<!-- ОСНОВИ -->
+<section id="theory">
+    <span class="badge">01 · РОЗІБРАТИСЯ</span>
+    <h2 class="section-title">ШІ — не Google</h2>
+    <p class="section-desc">Два інструменти можуть допомогти знайти відповідь, але працюють по-різному.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🔎 Google</h3>
+            <p>Пошукова система знаходить сторінки, документи та інші матеріали, які вже існують у мережі.</p>
+            <ul>
+                <li>Показує посилання на джерела.</li>
+                <li>Допомагає знайти першоджерело.</li>
+                <li>Не гарантує правдивість знайденої сторінки.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>🤖 ШІ</h3>
+            <p>Мовна модель генерує відповідь, передбачаючи послідовність слів на основі вивчених закономірностей.</p>
+            <ul>
+                <li>Пояснює та узагальнює інформацію.</li>
+                <li>Порівнює тексти й структурує дані.</li>
+                <li>Може вигадати переконливу, але неправдиву відповідь.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="callout warning">
+        <b>Головне правило:</b> відповідь ШІ — це не доказ. Навіть якщо вона звучить професійно, перевіряй факти та джерела.
+    </div>
+
+    <h3>П'ять правил пошуку інформації з ШІ</h3>
+    <div class="steps">
+        <div class="step"><b>1</b><span>Обирай модель із доступом до мережі</span></div>
+        <div class="step"><b>2</b><span>Проси посилання на джерела</span></div>
+        <div class="step"><b>3</b><span>Порівнюй кілька джерел</span></div>
+        <div class="step"><b>4</b><span>Перевіряй актуальність</span></div>
+        <div class="step"><b>5</b><span>Застосовуй крос-перевірку</span></div>
+    </div>
+
+    <div class="callout">
+        <b>Крос-перевірка</b> — це перевірка важливої інформації за кількома незалежними джерелами. Для серйозних питань не покладайся лише на одну модель або одну вебсторінку.
+    </div>
+</section>
+
+<!-- ПОШУК -->
+<section id="search">
+    <span class="badge">02 · МАЙСТЕРНЯ ПОШУКУ</span>
+    <h2 class="section-title">Пошуковий детектив</h2>
+    <p class="section-desc">Сформуй запит, який змусить ШІ не просто відповідати, а показувати, звідки взялася інформація.</p>
+
+    <div class="card">
+        <h3>🔍 Конструктор пошукового запиту</h3>
+        <label>Тема, яку хочеш дослідити</label>
+        <input id="searchTopic" placeholder="Наприклад: розвиток сонячної енергетики в Україні">
+
+        <label>Що потрібно зробити?</label>
+        <select id="searchTask">
+            <option value="Знайди найважливіші факти та поясни їх простими словами.">Знайти та пояснити факти</option>
+            <option value="Порівняй інформацію з трьох незалежних джерел. Виділи спільне та суперечності.">Порівняти три джерела</option>
+            <option value="Проаналізуй тенденції та зміни за останні роки.">Знайти тенденції</option>
+            <option value="Перевір достовірність тверджень і знайди можливі помилки.">Перевірити твердження</option>
+            <option value="Знайди аргументи за і проти та покажи різні погляди.">Знайти різні погляди</option>
+        </select>
+
+        <label>Наскільки актуальна інформація потрібна?</label>
+        <select id="searchFresh">
+            <option value="Використовуй найсвіжіші доступні дані та вкажи дату їх публікації.">Найсвіжіші дані</option>
+            <option value="Розглянь інформацію за останні 5 років.">За останні 5 років</option>
+            <option value="Використовуй офіційні та історичні джерела, вказуючи дати.">Історична інформація</option>
+        </select>
+
+        <button class="btn" onclick="makeSearchPrompt()">Сформувати запит</button>
+        <button class="btn secondary" onclick="copyOutput('searchOutput')">Копіювати</button>
+        <div class="output" id="searchOutput"></div>
+        <p class="small">Запит скопіюй у ШІ-сервіс із доступом до інтернету. Перевір, чи справді посилання ведуть на зазначені джерела.</p>
+    </div>
+
+    <div class="card">
+        <h3>🧠 Перевір себе: яке джерело надійніше?</h3>
+        <p>Ти досліджуєш результати наукового експерименту. Яке джерело варто перевірити насамперед?</p>
+        <div class="quiz-question">
+            <label class="option"><input type="radio" name="sourceChoice" value="a"> Анонімний допис у соціальній мережі.</label>
+            <label class="option"><input type="radio" name="sourceChoice" value="b"> Офіційна публікація наукової установи з посиланням на дослідження.</label>
+            <label class="option"><input type="radio" name="sourceChoice" value="c"> Коментар невідомого користувача.</label>
+            <button class="btn" onclick="checkSource()">Перевірити</button>
+            <div id="sourceFeedback" class="feedback"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ГАЛЮЦИНАЦІЇ -->
+<section id="hallucination">
+    <span class="badge">03 · ДЕТЕКТОР ПОМИЛОК</span>
+    <h2 class="section-title">Коли ШІ нахабно бреше</h2>
+    <p class="section-desc">Галюцинація — це ситуація, коли ШІ генерує неправдиву або вигадану інформацію, подаючи її як достовірну.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>⚠️ Надмірна впевненість</h3>
+            <p>Відповідь звучить переконливо, але не містить доказів або посилань.</p>
+        </div>
+        <div class="card">
+            <h3>📅 Імена, дати, цитати</h3>
+            <p>Модель може переплутати історичні дати, приписати людині чужі слова або вигадати джерело.</p>
+        </div>
+        <div class="card">
+            <h3>🎭 Маніпуляції</h3>
+            <p>У тексті можуть бути перебільшення, емоційний тиск, пропаганда або прихована реклама.</p>
+        </div>
+        <div class="card">
+            <h3>🛡️ Академічна доброчесність</h3>
+            <p>ШІ може допомагати з ідеями, планом і редагуванням, але власні висновки має робити учень.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🕵️ Практика: знайди підозріле твердження</h3>
+        <p>Перед тобою умовні відповіді ШІ. Визнач, які з них потребують обов'язкової перевірки.</p>
+
+        <div class="quiz-question">
+            <p>1. «За даними дослідження, опублікованого вчора, 97,8% усіх підлітків використовують ШІ щодня».</p>
+            <label class="option"><input type="radio" name="hall1" value="yes"> Потребує перевірки</label>
+            <label class="option"><input type="radio" name="hall1" value="no"> Можна відразу вірити</label>
+        </div>
+        <div class="quiz-question">
+            <p>2. «Вода за нормального атмосферного тиску кипить приблизно за температури 100 °C».</p>
+            <label class="option"><input type="radio" name="hall2" value="yes"> Потребує перевірки</label>
+            <label class="option"><input type="radio" name="hall2" value="no"> Це загальновідомий науковий факт</label>
+        </div>
+        <div class="quiz-question">
+            <p>3. «Тарас Шевченко написав невідомий вірш у 1847 році, який знайшли минулого тижня».</p>
+            <label class="option"><input type="radio" name="hall3" value="yes"> Потребує перевірки</label>
+            <label class="option"><input type="radio" name="hall3" value="no"> Можна відразу вірити</label>
+        </div>
+        <button class="btn" onclick="checkHallucinations()">Перевірити відповіді</button>
+        <div id="hallFeedback" class="output"></div>
+    </div>
+
+    <div class="callout danger">
+        <b>Червона лінія:</b> не видавай згенерований ШІ текст за власну роботу. Використовуй його як помічника, а не як заміну власного мислення.
+    </div>
+</section>
+
+<!-- ТАБЛИЦІ -->
+<section id="tables">
+    <span class="badge">04 · АНАЛІЗ ДАНИХ</span>
+    <h2 class="section-title">ШІ — геній структурування</h2>
+    <p class="section-desc">Перетворюй хаотичні записи на таблиці, знаходь закономірності та став запитання до даних.</p>
+
+    <div class="card">
+        <h3>📊 Майстерня структурування</h3>
+        <label>Введи неструктуровані дані</label>
+        <textarea id="rawData" placeholder="Наприклад: У понеділок витратив 80 грн на обід, 30 грн на проїзд. У вівторок — 50 грн на обід, 30 грн на проїзд..."></textarea>
+
+        <label>Що зробити з даними?</label>
+        <select id="tableTask">
+            <option value="Перетвори ці дані на зрозумілу таблицю з назвами стовпців.">Створити таблицю</option>
+            <option value="Знайди найбільші та найменші значення, середні показники й можливі аномалії.">Знайти аномалії</option>
+            <option value="Згрупуй дані за категоріями та підрахуй підсумки.">Згрупувати дані</option>
+            <option value="Порівняй показники та визнач, які категорії мають найбільші зміни.">Порівняти показники</option>
+            <option value="Опиши тенденції та запропонуй, які додаткові дані варто зібрати.">Знайти тенденції</option>
+        </select>
+
+        <button class="btn" onclick="makeTablePrompt()">Створити запит для аналізу</button>
+        <button class="btn secondary" onclick="copyOutput('tableOutput')">Копіювати</button>
+        <div id="tableOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>📁 Робота з готовими файлами</h3>
+        <p>Якщо твій ШІ-сервіс підтримує завантаження файлів, можна додати таблицю XLSX або CSV і попросити:</p>
+        <ul>
+            <li>Знайти помилки та аномальні значення.</li>
+            <li>Порахувати підсумки за категоріями.</li>
+            <li>Порівняти витрати за різні періоди.</li>
+            <li>Пояснити, які тенденції видно в даних.</li>
+            <li>Запропонувати спосіб візуалізації результатів.</li>
+        </ul>
+        <div class="callout warning">
+            Не завантажуй особисті, конфіденційні або чужі фінансові дані до сторонніх сервісів без дозволу.
+        </div>
+    </div>
+</section>
+
+<!-- SUMMARIZATION -->
+<section id="summary">
+    <span class="badge">05 · РОБОТА З ДОКУМЕНТАМИ</span>
+    <h2 class="section-title">30 сторінок → 1 абзац</h2>
+    <p class="section-desc">Summarization — це стислий виклад великого документа зі збереженням найважливішого змісту.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>TL;DR</h3>
+            <p>Too Long; Didn't Read</p>
+            <p class="muted">Головна думка документа одним коротким абзацом або реченням.</p>
+        </div>
+        <div class="card">
+            <h3>Bullet Points</h3>
+            <p>Ключові тези</p>
+            <p class="muted">5–7 найважливіших фактів або висновків у вигляді списку.</p>
+        </div>
+        <div class="card">
+            <h3>Action Items</h3>
+            <p>Конкретні дії</p>
+            <p class="muted">Що потрібно зробити на основі прочитаного документа.</p>
+        </div>
+        <div class="card">
+            <h3>Інсайти</h3>
+            <p>Неочевидні висновки</p>
+            <p class="muted">Що важливого можна зрозуміти з документа, але не помітити під час швидкого читання.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>📝 Конструктор запиту для документа</h3>
+        <label>Про що документ?</label>
+        <input id="docTopic" placeholder="Наприклад: екологічні проблеми Волині">
+
+        <label>Який результат потрібен?</label>
+        <select id="docFormat">
+            <option value="Склади TL;DR: передай головну думку документа одним абзацом.">TL;DR — короткий виклад</option>
+            <option value="Виділи 5–7 ключових тез у вигляді маркованого списку.">Bullet Points — ключові тези</option>
+            <option value="Склади список конкретних дій, які випливають із документа.">Action Items — план дій</option>
+            <option value="Знайди неочевидні висновки, суперечності та важливі деталі, які легко пропустити.">Неочевидні інсайти</option>
+        </select>
+
+        <label>Мова відповіді</label>
+        <select id="docLanguage">
+            <option>Українська</option>
+            <option>Англійська</option>
+            <option>Польська</option>
+        </select>
+
+        <button class="btn" onclick="makeDocPrompt()">Сформувати запит</button>
+        <button class="btn secondary" onclick="copyOutput('docOutput')">Копіювати</button>
+        <div id="docOutput" class="output"></div>
+        <p class="small">Завантаж документ у ШІ-сервіс, який підтримує роботу з файлами. Потім встав сформований запит.</p>
+    </div>
+
+    <div class="callout">
+        <b>Лайфхак:</b> після отримання короткого викладу запитай, що в документі є неочевидним із вступу. Так можна знайти цікаві деталі, а не лише переказ.
+    </div>
+</section>
+
+<!-- ДЕТЕКТИВ -->
+<section id="detective">
+    <span class="badge">06 · ПРАКТИЧНЕ РОЗСЛІДУВАННЯ</span>
+    <h2 class="section-title">Детективне розслідування новини</h2>
+    <p class="section-desc">Ти — медіадетектив. Твоє завдання — з'ясувати, чи заслуговує гучна новина на довіру.</p>
+
+    <div class="card">
+        <h3>🔎 Крок 1. Обери новину</h3>
+        <p>Знайди в мережі будь-яку гучну новину:</p>
+        <ul>
+            <li>Наукове відкриття.</li>
+            <li>Новий технологічний прорив.</li>
+            <li>Важлива суспільна або політична подія.</li>
+            <li>Сенсаційне повідомлення з соціальних мереж.</li>
+        </ul>
+
+        <label>Встав текст новини або короткий переказ</label>
+        <textarea id="newsText" placeholder="Встав сюди текст новини або її основний зміст..."></textarea>
+
+        <label>Посилання на новину (за наявності)</label>
+        <input id="newsUrl" placeholder="https://...">
+
+        <h3>Крок 2. Попроси ШІ провести аналіз</h3>
+        <p>Нижче — завдання, які потрібно виконати під час розслідування.</p>
+        <div class="checkline"><input type="checkbox" id="news1"><label for="news1">Виділити три факти, які можна перевірити.</label></div>
+        <div class="checkline"><input type="checkbox" id="news2"><label for="news2">Знайти посилання на першоджерела.</label></div>
+        <div class="checkline"><input type="checkbox" id="news3"><label for="news3">Оцінити об'єктивність новини за шкалою 1–10 та пояснити оцінку.</label></div>
+        <div class="checkline"><input type="checkbox" id="news4"><label for="news4">Виявити емоційні вислови, маніпуляції або перебільшення.</label></div>
+        <div class="checkline"><input type="checkbox" id="news5"><label for="news5">Порівняти повідомлення з іншими незалежними джерелами.</label></div>
+
+        <button class="btn" onclick="makeNewsPrompt()">Сформувати запит для ШІ</button>
+        <button class="btn secondary" onclick="copyOutput('newsOutput')">Копіювати</button>
+        <div id="newsOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>Крок 3. Власний висновок</h3>
+        <label>Чи варто довіряти цій новині? Чому?</label>
+        <textarea id="newsConclusion" placeholder="Напиши власний висновок. Не копіюй відповідь ШІ..."></textarea>
+        <label>Які питання залишилися без відповіді?</label>
+        <textarea id="newsQuestions" placeholder="Що ще потрібно перевірити? Яких доказів бракує?"></textarea>
+        <button class="btn green" onclick="saveDetective()">Перевірити готовність розслідування</button>
+        <div id="detectiveFeedback" class="output"></div>
+    </div>
+
+    <div class="callout warning">
+        Оцінка об'єктивності, яку виставляє ШІ, — це лише його аналіз, а не остаточний доказ правдивості новини. Перевіряй першоджерела самостійно.
+    </div>
+</section>
+
+<!-- ФІНАНСИ -->
+<section id="finance">
+    <span class="badge">07 · ФІНАНСОВИЙ ЧЕЛЕНДЖ</span>
+    <h2 class="section-title">Кишенькові гроші</h2>
+    <p class="section-desc">Чи зможеш ти заощаджувати розумніше? Використай ШІ як аналітика власного бюджету.</p>
+
+    <div class="card">
+        <h3>💰 Крок 1. Запиши витрати за тиждень</h3>
+        <p class="muted">Використовуй умовні або власні дані. Не додавай особисту фінансову інформацію, яку не хочеш передавати сервісу.</p>
+
+        <div class="grid">
+            <div>
+                <label>Обіди та їжа (грн)</label>
+                <input type="number" id="food" min="0" value="350">
+            </div>
+            <div>
+                <label>Проїзд (грн)</label>
+                <input type="number" id="transport" min="0" value="150">
+            </div>
+            <div>
+                <label>Розваги та ігри (грн)</label>
+                <input type="number" id="games" min="0" value="200">
+            </div>
+            <div>
+                <label>Інші витрати (грн)</label>
+                <input type="number" id="other" min="0" value="100">
+            </div>
+        </div>
+
+        <label>Мета заощадження</label>
+        <input id="goal" placeholder="Наприклад: навушники">
+
+        <label>Скільки коштує твоя мета? (грн)</label>
+        <input type="number" id="goalPrice" min="1" value="4000">
+
+        <button class="btn" onclick="calculateFinance()">Порахувати бюджет</button>
+        <div id="financeResult" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>🧮 Крок 2. Сформуй запит за R-C-T-F</h3>
+        <p>Використай розраховані дані, щоб попросити ШІ знайти реалістичні способи заощадження.</p>
+        <button class="btn" onclick="makeFinancePrompt()">Створити R-C-T-F-запит</button>
+        <button class="btn secondary" onclick="copyOutput('financeOutput')">Копіювати</button>
+        <div id="financeOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>Крок 3. Оціни рекомендації ШІ</h3>
+        <div class="checkline"><input type="checkbox" id="fin1"><label for="fin1">Поради враховують мої реальні витрати.</label></div>
+        <div class="checkline"><input type="checkbox" id="fin2"><label for="fin2">Економія 15% не шкодить необхідним потребам.</label></div>
+        <div class="checkline"><input type="checkbox" id="fin3"><label for="fin3">Я розумію, скільки потрібно відкладати щотижня.</label></div>
+        <div class="checkline"><input type="checkbox" id="fin4"><label for="fin4">Запропоновані кроки реально виконати.</label></div>
+        <div class="checkline"><input type="checkbox" id="fin5"><label for="fin5">Я самостійно оцінив рекомендації, а не просто погодився з ШІ.</label></div>
+        <div class="callout success">
+            <b>Подумай:</b> чи справді можна заощадити 15%? Які витрати є необхідними, а від яких можна відмовитися?
+        </div>
+    </div>
+</section>
+
+<!-- ЧЕК-ЛИСТ -->
+<section id="check">
+    <span class="badge">08 · КРИТИЧНЕ МИСЛЕННЯ</span>
+    <h2 class="section-title">Перед тим як вірити ШІ — перевір</h2>
+    <p class="section-desc">Чотири запитання, які варто поставити собі після отримання відповіді.</p>
+
+    <div class="card">
+        <div class="checkline">
+            <input type="checkbox" id="critical1">
+            <label for="critical1">Чи дав ШІ посилання на джерела?</label>
+        </div>
+        <div class="checkline">
+            <input type="checkbox" id="critical2">
+            <label for="critical2">Чи збігаються числа та дати з іншим незалежним джерелом?</label>
+        </div>
+        <div class="checkline">
+            <input type="checkbox" id="critical3">
+            <label for="critical3">Чи не звучить відповідь занадто впевнено для дискусійної теми?</label>
+        </div>
+        <div class="checkline">
+            <input type="checkbox" id="critical4">
+            <label for="critical4">Чи не намагається ШІ вгадати те, чого він не знає?</label>
+        </div>
+        <button class="btn" onclick="checkCritical()">Оцінити перевірку</button>
+        <div id="criticalResult" class="output"></div>
+    </div>
+
+    <div class="callout warning">
+        Якщо хоча б на два запитання ти не можеш відповісти «так», перевір інформацію ще раз. Для важливих рішень потрібні надійні першоджерела.
+    </div>
+</section>
+
+<!-- КВІЗ -->
+<section id="quiz">
+    <span class="badge">09 · САМОПЕРЕВІРКА</span>
+    <h2 class="section-title">Квіз: перевір свої знання</h2>
+    <p class="section-desc">П'ять запитань за матеріалами уроку. Обери одну правильну відповідь.</p>
+
+    <div class="card">
+        <div class="progress"><div id="quizProgress"></div></div>
+        <p class="small" id="quizCount">Відповіді: 0 із 5</p>
+
+        <div class="quiz-question" data-question="1">
+            <p>1. У чому ключова відмінність ШІ від Google як інструменту пошуку?</p>
+            <label class="option"><input type="radio" name="q1" value="a"> А. ШІ завжди швидший за Google.</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Б. Google шукає наявні факти, а ШІ генерує відповідь і може вигадати.</label>
+            <label class="option"><input type="radio" name="q1" value="c"> В. ШІ безкоштовний, Google платний.</label>
+            <label class="option"><input type="radio" name="q1" value="d"> Г. Різниці немає.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="2">
+            <p>2. Що таке галюцинація ШІ?</p>
+            <label class="option"><input type="radio" name="q2" value="a"> А. Перегрів сервера.</label>
+            <label class="option"><input type="radio" name="q2" value="b"> Б. Коли ШІ впевнено видає неіснуючий факт або цитату.</label>
+            <label class="option"><input type="radio" name="q2" value="c"> В. Помилка інтерфейсу.</label>
+            <label class="option"><input type="radio" name="q2" value="d"> Г. Випадковість у виборі шрифту.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="3">
+            <p>3. Які типи інформації є слабким місцем мовних моделей?</p>
+            <label class="option"><input type="radio" name="q3" value="a"> А. Філософські концепції.</label>
+            <label class="option"><input type="radio" name="q3" value="b"> Б. Імена, конкретні дати, точні цитати.</label>
+            <label class="option"><input type="radio" name="q3" value="c"> В. Загальні визначення.</label>
+            <label class="option"><input type="radio" name="q3" value="d"> Г. Граматика.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="4">
+            <p>4. Що означає TL;DR у контексті Summarization?</p>
+            <label class="option"><input type="radio" name="q4" value="a"> А. Translate; Don't Read.</label>
+            <label class="option"><input type="radio" name="q4" value="b"> Б. Too Long; Didn't Read.</label>
+            <label class="option"><input type="radio" name="q4" value="c"> В. Total Limit; Daily Review.</label>
+            <label class="option"><input type="radio" name="q4" value="d"> Г. Type Less; Do Repeat.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="5">
+            <p>5. Що НЕ є етичним використанням ШІ у навчанні?</p>
+            <label class="option"><input type="radio" name="q5" value="a"> А. Брейнштормінг ідей для проєкту.</label>
+            <label class="option"><input type="radio" name="q5" value="b"> Б. Редагування власного тексту.</label>
+            <label class="option"><input type="radio" name="q5" value="c"> В. Здати чужий ШІ-текст під виглядом власного.</label>
+            <label class="option"><input type="radio" name="q5" value="d"> Г. Складання плану конспекту.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <button class="btn" onclick="checkQuiz()">Перевірити відповіді</button>
+        <button class="btn secondary" onclick="resetQuiz()">Спробувати ще раз</button>
+        <div id="quizResult" class="output"></div>
+    </div>
+</section>
+
+<!-- ЗАВЕРШЕННЯ -->
+<section id="finish">
+    <span class="badge">10 · ПІДСУМОК</span>
+    <h2 class="section-title">Тепер ти — аналітик, а не просто користувач ШІ</h2>
+
+    <div class="card">
+        <h3>Що ти сьогодні опанував?</h3>
+        <ul>
+            <li>Розуміти різницю між пошуковою системою та мовною моделлю.</li>
+            <li>Формулювати запити для пошуку й порівняння інформації.</li>
+            <li>Розпізнавати можливі галюцинації та маніпуляції.</li>
+            <li>Використовувати ШІ для структурування таблиць і аналізу даних.</li>
+            <li>Стисло опрацьовувати великі документи.</li>
+            <li>Перевіряти новини та робити власні висновки.</li>
+        </ul>
+    </div>
+
+    <div class="callout success">
+        <b>Головна думка уроку:</b> ШІ може швидко опрацювати багато інформації, але відповідальність за перевірку фактів і власні висновки залишається за людиною.
+    </div>
+
+    <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← Повернутися до курсу</a>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <p>Ліцей імені Олександра Цинкаловського</p>
+    <p>Курс «Штучний інтелект і суспільство» · Урок 06</p>
+    <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+</div>
+</footer>
+
+<script>
+function getValue(id){
+    return document.getElementById(id).value.trim();
+}
+
+function showOutput(id,text){
+    document.getElementById(id).textContent=text;
+}
+
+function copyOutput(id){
+    const el=document.getElementById(id);
+    const text=el.innerText.trim();
+    if(!text){
+        alert("Спочатку сформуй запит.");
+        return;
+    }
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text)
+        .then(()=>alert("Скопійовано!"))
+        .catch(()=>fallbackCopy(text));
+    }else{
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text){
+    const area=document.createElement("textarea");
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    try{
+        document.execCommand("copy");
+        alert("Скопійовано!");
+    }catch(e){
+        alert("Не вдалося скопіювати. Виділи текст вручну.");
+    }
+    area.remove();
+}
+
+function makeSearchPrompt(){
+    const topic=getValue("searchTopic");
+    if(!topic){
+        alert("Вкажи тему дослідження.");
+        return;
+    }
+    const task=getValue("searchTask");
+    const fresh=getValue("searchFresh");
+    const prompt=`Тема дослідження: ${topic}.
+
+Завдання: ${task}
+
+Актуальність: ${fresh}
+
+Вимоги:
+1. Використовуй доступні джерела з мережі.
+2. Надай прямі посилання на офіційні джерела, наукові статті або першоджерела.
+3. Для кожного важливого факту вкажи джерело та дату публікації.
+4. Не вигадуй посилань, дат або цитат.
+5. Якщо інформацію не вдалося перевірити, прямо про це повідом.
+6. Відокрем факти від припущень.
+7. Наприкінці вкажи, що ще потрібно перевірити самостійно.`;
+    showOutput("searchOutput",prompt);
+}
+
+function checkSource(){
+    const selected=document.querySelector('input[name="sourceChoice"]:checked');
+    const feedback=document.getElementById("sourceFeedback");
+    if(!selected){
+        feedback.textContent="Спочатку обери відповідь.";
+        return;
+    }
+    feedback.textContent=selected.value==="b"
+        ?"✓ Правильно! Наукова установа та посилання на дослідження дають змогу перевірити першоджерело. Але все одно оціни якість самої публікації."
+        :"✗ Спробуй ще раз. Шукай джерело, яке дозволяє перейти до оригінального дослідження.";
+}
+
+function checkHallucinations(){
+    const answers=["yes","no","yes"];
+    let score=0;
+    let missing=false;
+    for(let i=1;i<=3;i++){
+        const selected=document.querySelector(`input[name="hall${i}"]:checked`);
+        if(!selected)missing=true;
+        else if(selected.value===answers[i-1])score++;
+    }
+    if(missing){
+        showOutput("hallFeedback","Дай відповідь на всі три твердження.");
+        return;
+    }
+    showOutput("hallFeedback",`Результат: ${score} із 3.\n${score===3?"Чудово! Ти розумієш, які твердження потребують перевірки.":"Пам'ятай: конкретні статистичні дані та сенсаційні історичні повідомлення потребують доказів. Загальновідомий факт теж можна перевірити, якщо він важливий для роботи."}`);
+}
+
+function makeTablePrompt(){
+    const data=getValue("rawData");
+    if(!data){
+        alert("Спочатку введи дані.");
+        return;
+    }
+    const task=getValue("tableTask");
+    const prompt=`Проаналізуй наведені дані.
+
+ДАНІ:
+${data}
+
+ЗАВДАННЯ:
+${task}
+
+Додаткові вимоги:
+- Не вигадуй відсутні значення.
+- Якщо даних недостатньо, постав уточнювальні запитання.
+- Покажи проміжні підрахунки, якщо вони потрібні.
+- Поясни висновки простою мовою.
+- Відокрем факти з даних від власних припущень.
+- Наприкінці запропонуй, як можна покращити збір цих даних.`;
+    showOutput("tableOutput",prompt);
+}
+
+function makeDocPrompt(){
+    const topic=getValue("docTopic");
+    if(!topic){
+        alert("Вкажи тему документа.");
+        return;
+    }
+    const format=getValue("docFormat");
+    const language=getValue("docLanguage");
+    const prompt=`Я завантажив документ на тему: ${topic}.
+
+${format}
+
+Мова відповіді: ${language}.
+
+Важливо:
+- Спирайся на зміст завантаженого документа.
+- Не додавай фактів, яких у документі немає.
+- Якщо інформація незрозуміла або відсутня, зазнач це.
+- Збережи важливі цифри, імена та дати.
+- Не змінюй зміст авторських висновків.
+- Наприкінці зазнач, які частини документа варто прочитати уважніше.`;
+    showOutput("docOutput",prompt);
+}
+
+function makeNewsPrompt(){
+    const news=getValue("newsText");
+    const url=getValue("newsUrl");
+    if(!news){
+        alert("Спочатку встав текст новини.");
+        return;
+    }
+    const tasks=[];
+    if(document.getElementById("news1").checked)tasks.push("Виділи три факти, які можна перевірити.");
+    if(document.getElementById("news2").checked)tasks.push("Знайди першоджерела та прямі посилання на них.");
+    if(document.getElementById("news3").checked)tasks.push("Оціни об'єктивність новини за шкалою 1–10 і поясни оцінку.");
+    if(document.getElementById("news4").checked)tasks.push("Вияви емоційні вислови, маніпуляції, перебільшення або приховану рекламу.");
+    if(document.getElementById("news5").checked)tasks.push("Порівняй інформацію з іншими незалежними джерелами.");
+    if(tasks.length===0){
+        alert("Обери хоча б одне завдання для розслідування.");
+        return;
+    }
+    const prompt=`Проведи критичний аналіз новини. Не приймай її твердження за істину без перевірки.
+
+ТЕКСТ НОВИНИ:
+${news}
+
+ПОСИЛАННЯ:
+${url||"Не надано"}
+
+ЗАВДАННЯ:
+${tasks.map((t,i)=>(i+1)+". "+t).join("\n")}
+
+ДОДАТКОВІ ПРАВИЛА:
+- Не вигадуй джерела або факти.
+- Відокрем перевірені відомості від непідтверджених.
+- Якщо не маєш доступу до інтернету, чесно повідом про це.
+- Поясни, яких доказів бракує.
+- Не роби остаточний висновок лише на основі стилю тексту.
+- Запропонуй, що читачеві варто перевірити самостійно.`;
+    showOutput("newsOutput",prompt);
+}
+
+function saveDetective(){
+    const checks=[1,2,3,4,5].filter(i=>document.getElementById("news"+i).checked).length;
+    const conclusion=getValue("newsConclusion");
+    const questions=getValue("newsQuestions");
+    let result="Перевірка розслідування:\n";
+    result+=`Виконано пунктів аналізу: ${checks} із 5.\n`;
+    result+=`Власний висновок: ${conclusion.length>20?"додано":"потрібно доповнити"}.\n`;
+    result+=`Запитання для подальшої перевірки: ${questions.length>10?"додано":"потрібно доповнити"}.\n`;
+    if(checks===5 && conclusion.length>20 && questions.length>10){
+        result+="\n✓ Розслідування має всі основні складові. Переконайся, що висновок спирається на перевірені джерела.";
+    }else{
+        result+="\nПродовжуй роботу: важливо не лише отримати відповідь ШІ, а й сформулювати власну позицію.";
+    }
+    showOutput("detectiveFeedback",result);
+}
+
+function calculateFinance(){
+    const ids=["food","transport","games","other"];
+    const values=ids.map(id=>Number(document.getElementById(id).value));
+    if(values.some(v=>!Number.isFinite(v)||v<0)){
+        alert("Перевір введені суми. Вони не можуть бути від'ємними.");
+        return;
+    }
+    const total=values.reduce((a,b)=>a+b,0);
+    const saving=total*0.15;
+    const monthly=saving*4.33;
+    const halfYear=monthly*6;
+    const goal=Number(getValue("goalPrice"));
+    const weekly=goal>0?goal/26:0;
+    const result=`Твої витрати за тиждень: ${total.toFixed(2)} грн
+Можлива економія 15%: ${saving.toFixed(2)} грн на тиждень
+Орієнтовна економія за місяць: ${monthly.toFixed(2)} грн
+Орієнтовна економія за 6 місяців: ${halfYear.toFixed(2)} грн
+
+Твоя мета: ${getValue("goal")||"Не вказана"}
+Вартість мети: ${goal.toFixed(2)} грн
+Щоб накопичити цю суму за 6 місяців, потрібно відкладати приблизно ${weekly.toFixed(2)} грн щотижня.
+
+${halfYear>=goal?"За такого рівня економії мета може бути досяжною.":"15% економії може бути недостатньо для цієї мети за 6 місяців."}
+
+Це приблизна модель: місяць умовно дорівнює 4,33 тижня.`;
+    showOutput("financeResult",result);
+}
+
+function makeFinancePrompt(){
+    const ids=["food","transport","games","other"];
+    const values=ids.map(id=>Number(document.getElementById(id).value));
+    if(values.some(v=>!Number.isFinite(v)||v<0)){
+        alert("Перевір суми витрат.");
+        return;
+    }
+    const total=values.reduce((a,b)=>a+b,0);
+    const goal=getValue("goal")||"моя мета";
+    const price=Number(getValue("goalPrice"));
+    if(!price||price<=0){
+        alert("Вкажи вартість мети.");
+        return;
+    }
+    const prompt=`РОЛЬ:
+Ти — фінансовий аналітик, який допомагає підлітку планувати кишенькові гроші.
+
+КОНТЕКСТ:
+Мої витрати за тиждень:
+- Їжа та обіди: ${values[0]} грн
+- Проїзд: ${values[1]} грн
+- Розваги та ігри: ${values[2]} грн
+- Інші витрати: ${values[3]} грн
+- Разом: ${total} грн
+
+Моя мета — ${goal}, вартість: ${price} грн.
+Термін накопичення — 6 місяців.
+
+ЗАВДАННЯ:
+Проаналізуй мої витрати та запропонуй, як можна заощаджувати 15% щотижня.
+
+ФОРМАТ:
+1. Короткий аналіз витрат.
+2. Три конкретні поради.
+3. Розрахунок можливої економії за 6 місяців.
+4. Оцінка: чи реально досягти моєї мети?
+
+ОБМЕЖЕННЯ:
+- Не пропонуй відмовлятися від необхідного харчування чи проїзду.
+- Не вигадуй мої доходи.
+- Пояснюй розрахунки.
+- Якщо мета нереалістична, чесно скажи про це.
+- Відокрем математичні розрахунки від порад.`;
+    showOutput("financeOutput",prompt);
+}
+
+function checkCritical(){
+    const ids=["critical1","critical2","critical3","critical4"];
+    const checked=ids.filter(id=>document.getElementById(id).checked).length;
+    let message=`Ти перевірив ${checked} із 4 пунктів.`;
+    if(checked===4)message+="\n✓ Чудово! Ти пройшов усі пункти чек-листа.";
+    else if(checked>=2)message+="\nНе зупиняйся: перевір решту пунктів перед тим, як довіряти відповіді.";
+    else message+="\n⚠️ Перевірки поки недостатньо. Повернися до джерел, дат і доказів.";
+    showOutput("criticalResult",message);
+}
+
+const correctAnswers={q1:"b",q2:"b",q3:"b",q4:"b",q5:"c"};
+
+function updateQuizProgress(){
+    let answered=0;
+    for(let i=1;i<=5;i++){
+        if(document.querySelector(`input[name="q${i}"]:checked`))answered++;
+    }
+    document.getElementById("quizCount").textContent=`Відповіді: ${answered} із 5`;
+    document.getElementById("quizProgress").style.width=(answered/5*100)+"%";
+}
+
+document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>{
+    input.addEventListener("change",updateQuizProgress);
+});
+
+function checkQuiz(){
+    let score=0;
+    let unanswered=0;
+    for(let i=1;i<=5;i++){
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+        const question=document.querySelector(`[data-question="${i}"]`);
+        const feedback=question.querySelector(".feedback");
+        if(!selected){
+            unanswered++;
+            feedback.textContent="Оберіть відповідь.";
+            feedback.style.color="var(--yellow)";
+        }else if(selected.value===correctAnswers["q"+i]){
+            score++;
+            feedback.textContent="✓ Правильно!";
+            feedback.style.color="var(--green)";
+        }else{
+            feedback.textContent="✗ Неправильно. Переглянь матеріал уроку.";
+            feedback.style.color="var(--red)";
+        }
+    }
+    if(unanswered>0){
+        showOutput("quizResult",`Ти ще не відповів на всі запитання. Залишилося: ${unanswered}.`);
+        return;
+    }
+    const percent=score*20;
+    let level=score>=5?"Відмінно!":score>=4?"Дуже добре!":score>=3?"Непогано!":"Варто повторити матеріал.";
+    showOutput("quizResult",`Твій результат: ${score} із 5 (${percent}%).\n${level}`);
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>input.checked=false);
+    document.querySelectorAll('#quiz .feedback').forEach(el=>el.textContent="");
+    showOutput("quizResult","");
+    updateQuizProgress();
+}
+</script>
+</body>
+</html>
