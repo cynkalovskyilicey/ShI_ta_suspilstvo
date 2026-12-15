@@ -1,1 +1,1354 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 5 | ШІ для навчання та творчого письма</title>
+
+<style>
+:root{
+    --bg:#071225;
+    --card:#102543;
+    --card2:#142f50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --yellow:#facc15;
+    --text:#e5eefb;
+    --muted:#a9bdd5;
+    --green:#34d399;
+    --red:#fb7185;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+}
+.container{width:min(1100px,92%);margin:auto}
+header{
+    padding:48px 0 35px;
+    background:linear-gradient(135deg,#102c50,#071225 75%);
+    border-bottom:1px solid var(--border);
+}
+.eyebrow{
+    color:var(--cyan);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:13px;
+    font-weight:bold;
+}
+h1{
+    font-size:clamp(30px,5vw,48px);
+    line-height:1.15;
+    margin:12px 0;
+}
+.subtitle{color:var(--muted);font-size:18px;max-width:800px}
+.home-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:22px;
+    padding:10px 18px;
+    border:1px solid var(--cyan);
+    border-radius:10px;
+    color:#7dd3fc;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.2s;
+}
+.home-link:hover{background:#1e3a5f;color:white}
+nav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#091a30ed;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+nav a{
+    flex-shrink:0;
+    color:var(--muted);
+    text-decoration:none;
+    padding:8px 13px;
+    border-radius:8px;
+    font-size:14px;
+}
+nav a:hover{background:var(--card2);color:white}
+main{padding:30px 0 60px}
+section{margin:35px 0;scroll-margin-top:75px}
+.section-title{font-size:27px;margin:0 0 8px}
+.section-desc{color:var(--muted);margin:0 0 20px}
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin:16px 0;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+.mini-card{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+}
+.mini-card h3{margin:0 0 8px;color:#7dd3fc}
+.tag{
+    display:inline-block;
+    background:#1d4269;
+    color:#bae6fd;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.highlight{color:var(--yellow);font-weight:bold}
+.muted{color:var(--muted)}
+button{
+    border:0;
+    border-radius:9px;
+    background:var(--blue);
+    color:white;
+    padding:11px 17px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+    transition:.2s;
+    margin:4px 3px 4px 0;
+}
+button:hover{filter:brightness(1.15)}
+button.secondary{background:#29476b}
+button.success{background:#047857}
+button.warning{background:#a16207}
+input,select,textarea{
+    width:100%;
+    background:#081a30;
+    border:1px solid var(--border);
+    border-radius:9px;
+    color:white;
+    padding:12px;
+    margin:6px 0 13px;
+    font:inherit;
+}
+textarea{min-height:100px;resize:vertical}
+label{
+    display:block;
+    font-weight:bold;
+    color:#c7dcf4;
+    margin-top:10px;
+}
+.output{
+    background:#061426;
+    border:1px dashed #39719d;
+    border-radius:10px;
+    padding:15px;
+    min-height:65px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    color:#d8edff;
+    margin:12px 0;
+}
+.feedback{
+    padding:12px;
+    border-radius:9px;
+    margin-top:12px;
+    display:none;
+}
+.feedback.good{display:block;background:#064e3b;color:#a7f3d0}
+.feedback.bad{display:block;background:#881337;color:#fecdd3}
+.step{
+    border-left:3px solid var(--cyan);
+    padding:5px 0 5px 16px;
+    margin:15px 0;
+}
+.choice{
+    display:block;
+    background:#0a1c33;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:12px;
+    margin:8px 0;
+    cursor:pointer;
+}
+.choice:hover{border-color:var(--cyan)}
+.choice input{width:auto;margin:0 8px 0 0}
+.small{font-size:13px;color:var(--muted)}
+.progress-wrap{
+    height:9px;
+    background:#243c59;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+.progress-bar{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));
+    transition:.3s;
+}
+.quiz-question{
+    background:#142f50;
+    padding:16px;
+    border-radius:12px;
+    margin:15px 0;
+}
+.quiz-question p{font-weight:bold;margin-top:0}
+hr{border:0;border-top:1px solid var(--border);margin:25px 0}
+footer{
+    border-top:1px solid var(--border);
+    padding:25px 0;
+    color:var(--muted);
+    text-align:center;
+}
+.result-list{padding-left:20px}
+.result-list li{margin:7px 0}
+footer .home-link{margin-top:10px}
+@media(max-width:600px){
+    header{padding:32px 0}
+    .card{padding:16px}
+    .section-title{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+    <div class="eyebrow">Курс «Штучний інтелект і суспільство» · Урок 05</div>
+    <h1>ШІ для навчання та творчого письма</h1>
+    <p class="subtitle">
+        Від страху чистого аркуша до власних ідей.
+        Навчися пояснювати складне простими словами, розвивати сюжети,
+        знаходити нестандартні рішення та використовувати ШІ як партнера.
+    </p>
+    <a class="home-link"
+       href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+       ← На головну сторінку курсу
+    </a>
+</div>
+</header>
+
+<nav>
+<div class="container nav-inner">
+    <a href="#start">Провокація</a>
+    <a href="#feynman">Фейнман / ELI5</a>
+    <a href="#foursteps">4 етапи</a>
+    <a href="#pingpong">Пінг-понг</a>
+    <a href="#writing">Творче письмо</a>
+    <a href="#math">Математика</a>
+    <a href="#lab">Лабораторна</a>
+    <a href="#startup">Стартап</a>
+    <a href="#quiz">Квіз</a>
+</div>
+</nav>
+
+<main class="container">
+
+<!-- ПРОВОКАЦІЯ -->
+<section id="start">
+    <h2 class="section-title">01. Курсор блимає. Чистий аркуш. Тиша.</h2>
+    <p class="section-desc">
+        Знайоме відчуття? Відкриваєш чистий документ для твору,
+        проєкту чи есе — і не знаєш, із чого почати.
+    </p>
+
+    <div class="card">
+        <div class="grid">
+            <div class="mini-card">
+                <span class="tag">ЗНАЙОМО?</span>
+                <h3>Порожній документ</h3>
+                <p>Ідей немає, а дедлайн наближається.</p>
+            </div>
+            <div class="mini-card">
+                <span class="tag">ПРОБЛЕМА</span>
+                <h3>Страх чистого аркуша</h3>
+                <p>Не знаєш, як почати, що написати і як побудувати текст.</p>
+            </div>
+            <div class="mini-card">
+                <span class="tag">РІШЕННЯ</span>
+                <h3>ШІ як партнер</h3>
+                <p>Допомагає знайти напрям, розвинути задум і перевірити ідеї.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="highlight">
+            ШІ — не генератор готових відповідей, а партнер для брейнштормінгу.
+        </p>
+        <p>
+            Ти приносиш ідею, навіть якщо вона ще недосконала.
+            ШІ допомагає її розвинути, а ти обираєш, змінюєш і створюєш власний результат.
+        </p>
+    </div>
+</section>
+
+<!-- ФЕЙНМАН -->
+<section id="feynman">
+    <h2 class="section-title">02. Метод Фейнмана: поясни складне просто</h2>
+    <p class="section-desc">
+        Якщо не можеш пояснити поняття простою мовою,
+        можливо, ти ще не до кінця його зрозумів.
+    </p>
+
+    <div class="card">
+        <span class="tag">ТЕХНІКА ELI5</span>
+        <h3>Explain Like I'm 5</h3>
+        <p>
+            ELI5 — «поясни, ніби мені 5 років».
+            Це спосіб попросити ШІ пояснити складну тему простими словами,
+            використовуючи знайомі приклади та аналогії.
+        </p>
+        <div class="mini-card">
+            <p class="muted">Приклад запиту</p>
+            <p>
+                «Ти — терплячий учитель. Поясни мені принцип роботи
+                блокчейну, використовуючи аналогію з обміном наклейками
+                у школі. Напиши простою мовою для десятикласника».
+            </p>
+        </div>
+        <p>
+            Замість абстрактних термінів отримуєш зрозумілу аналогію.
+            Спробуй цей підхід для фотосинтезу, квантової механіки,
+            економіки чи програмування.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Інтерактивний ELI5-конструктор</h3>
+        <p class="muted">
+            Обери тему, аналогію та рівень пояснення.
+            Конструктор сформує основу твого запиту.
+        </p>
+
+        <label for="eliTopic">Що потрібно пояснити?</label>
+        <input id="eliTopic" placeholder="Наприклад: нейронна мережа">
+
+        <label for="eliAnalogy">З якою знайомою річчю порівняти?</label>
+        <select id="eliAnalogy">
+            <option>Обмін наклейками у школі</option>
+            <option>Робота шкільної бібліотеки</option>
+            <option>Кухня та приготування страви</option>
+            <option>Командна гра у футбол</option>
+            <option>Місто та його транспорт</option>
+            <option>Власна аналогія (запишу нижче)</option>
+        </select>
+
+        <label for="eliCustom">Власна аналогія або додаткове уточнення</label>
+        <input id="eliCustom" placeholder="Необов'язково">
+
+        <label for="eliLevel">Для кого пояснення?</label>
+        <select id="eliLevel">
+            <option>Для учня 10 класу</option>
+            <option>Для молодшого школяра</option>
+            <option>Для людини без попередніх знань</option>
+            <option>Для учня, який готується до іспиту</option>
+        </select>
+
+        <button onclick="makeEliPrompt()">Створити запит ELI5</button>
+        <div class="output" id="eliOutput">Тут з'явиться твій запит.</div>
+        <button class="secondary" onclick="copyElement('eliOutput')">Копіювати</button>
+    </div>
+</section>
+
+<!-- 4 ЕТАПИ -->
+<section id="foursteps">
+    <h2 class="section-title">03. Розблокування креативу: 4 етапи роботи з ШІ</h2>
+    <p class="section-desc">
+        Не потрібно одразу просити готовий твір.
+        Розвивай задум послідовно.
+    </p>
+
+    <div class="card">
+        <div class="step">
+            <span class="tag">ЕТАП 1</span>
+            <h3>Брейнштормінг</h3>
+            <p>
+                Попроси запропонувати багато різних ідей.
+                Частина може бути реалістичною, а частина — несподіваною.
+            </p>
+            <p class="small">Мета: знайти напрям, який тебе зацікавить.</p>
+        </div>
+        <div class="step">
+            <span class="tag">ЕТАП 2</span>
+            <h3>Структурування</h3>
+            <p>
+                Обери ідею та попроси скласти логічний план:
+                вступ, основні розділи, висновок.
+            </p>
+            <p class="small">Мета: перетворити задум на зрозумілу структуру.</p>
+        </div>
+        <div class="step">
+            <span class="tag">ЕТАП 3</span>
+            <h3>Стилістика</h3>
+            <p>
+                Експериментуй із подачею: зроби речення образнішим,
+                додай драматизму або скороти текст.
+            </p>
+            <p class="small">Мета: знайти потрібний голос і настрій.</p>
+        </div>
+        <div class="step">
+            <span class="tag">ЕТАП 4</span>
+            <h3>Peer Review — взаємне рецензування</h3>
+            <p>
+                Попроси ШІ знайти слабкі аргументи, місця без прикладів
+                і фрагменти, які звучать неприродно.
+            </p>
+            <p class="small">Мета: побачити недоліки та вдосконалити роботу.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Конструктор творчого процесу</h3>
+        <p class="muted">
+            Сформуй запит для одного з чотирьох етапів.
+        </p>
+
+        <label for="stage">Оберіть етап</label>
+        <select id="stage">
+            <option value="brainstorm">1. Брейнштормінг</option>
+            <option value="structure">2. Структурування</option>
+            <option value="style">3. Стилістика</option>
+            <option value="review">4. Peer Review</option>
+        </select>
+
+        <label for="stageTopic">Тема або текст для роботи</label>
+        <textarea id="stageTopic" placeholder="Наприклад: твір про майбутнє моєї школи або власний текст."></textarea>
+
+        <label for="stageExtra">Додаткові вимоги</label>
+        <input id="stageExtra" placeholder="Наприклад: 10 ідей, короткі пояснення, без банальних варіантів">
+
+        <button onclick="makeStagePrompt()">Сформувати запит</button>
+        <div class="output" id="stageOutput">Тут з'явиться запит.</div>
+        <button class="secondary" onclick="copyElement('stageOutput')">Копіювати</button>
+    </div>
+</section>
+
+<!-- ПІНГ-ПОНГ -->
+<section id="pingpong">
+    <h2 class="section-title">04. Гра в пінг-понг: як народжуються нестандартні ідеї</h2>
+    <p class="section-desc">
+        Ти пропонуєш сиру ідею — ШІ розвиває її.
+        Ти додаєш обмеження — ШІ шукає новий поворот.
+    </p>
+
+    <div class="card">
+        <div class="grid">
+            <div class="mini-card">
+                <h3>Ти</h3>
+                <p>Кидаєш початкову ідею.</p>
+            </div>
+            <div class="mini-card">
+                <h3>ШІ</h3>
+                <p>Додає незвичайні деталі та пропозиції.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Ти знову</h3>
+                <p>Обираєш, змінюєш і додаєш власні обмеження.</p>
+            </div>
+        </div>
+        <hr>
+        <p class="highlight">Найкращий результат виникає у взаємодії, а не з одного запиту.</p>
+        <p>
+            Наприклад, гра про виживання може перетворитися на історію,
+            де головним ресурсом є сонячне світло, а події відбуваються
+            в занедбаному космічному парку атракціонів.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Чотири техніки прокачки ідеї</h3>
+        <div class="grid">
+            <div class="mini-card">
+                <h3>Додай конфлікт</h3>
+                <p>Що заважає герою або команді досягти мети?</p>
+            </div>
+            <div class="mini-card">
+                <h3>Змішай непоєднуване</h3>
+                <p>Поєднай дві різні теми, жанри або епохи.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Метод 10-ти</h3>
+                <p>П'ять звичайних і п'ять максимально нестандартних ідей.</p>
+            </div>
+            <div class="mini-card">
+                <h3>SWOT-аналіз</h3>
+                <p>Сильні та слабкі сторони, можливості й загрози ідеї.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Інтерактивна гра «Пінг-понг ідей»</h3>
+
+        <label for="pingIdea">Твоя початкова ідея</label>
+        <textarea id="pingIdea" placeholder="Наприклад: хочу створити гру про виживання на іншій планеті."></textarea>
+
+        <label for="pingTechnique">Що має зробити ШІ?</label>
+        <select id="pingTechnique">
+            <option value="Запропонуй 5 реалістичних і 5 абсолютно нестандартних способів розвитку цієї ідеї.">Метод 10-ти</option>
+            <option value="Додай до ідеї несподіваний конфлікт, перешкоду та складний вибір героя.">Додай конфлікт</option>
+            <option value="Поєднай цю ідею з двома абсолютно різними жанрами або темами.">Змішай непоєднуване</option>
+            <option value="Проведи SWOT-аналіз: сильні сторони, слабкі сторони, можливості та загрози.">SWOT-аналіз</option>
+            <option value="Запропонуй несподіваний поворот сюжету, якого читач не очікує.">Несподіваний поворот</option>
+        </select>
+
+        <label for="pingLimit">Твоє додаткове обмеження</label>
+        <input id="pingLimit" placeholder="Наприклад: дія відбувається в Україні, герої — підлітки">
+
+        <button onclick="makePingPrompt()">Зробити хід у грі</button>
+        <div class="output" id="pingOutput">Тут з'явиться твій запит.</div>
+        <button class="secondary" onclick="copyElement('pingOutput')">Копіювати</button>
+    </div>
+
+    <div class="card">
+        <h3>Оціни свою ідею: SWOT</h3>
+        <p class="muted">Після відповіді ШІ заповни коротку таблицю оцінювання.</p>
+
+        <label for="swotS">S — Сильні сторони</label>
+        <textarea id="swotS" placeholder="Що в ідеї найкраще?"></textarea>
+
+        <label for="swotW">W — Слабкі сторони</label>
+        <textarea id="swotW" placeholder="Що потрібно покращити?"></textarea>
+
+        <label for="swotO">O — Можливості</label>
+        <textarea id="swotO" placeholder="Як можна розвинути ідею?"></textarea>
+
+        <label for="swotT">T — Загрози</label>
+        <textarea id="swotT" placeholder="Що може завадити реалізації?"></textarea>
+
+        <button onclick="makeSwotSummary()">Сформувати SWOT-підсумок</button>
+        <div class="output" id="swotOutput">Тут з'явиться твій аналіз.</div>
+        <button class="secondary" onclick="copyElement('swotOutput')">Копіювати</button>
+    </div>
+</section>
+
+<!-- ТВОРЧЕ ПИСЬМО -->
+<section id="writing">
+    <h2 class="section-title">05. Творче письмо: створюємо казку, історію або вірш</h2>
+    <p class="section-desc">
+        Замість прохання «напиши мені казку» спробуй спочатку
+        провести з ШІ інтерв'ю.
+    </p>
+
+    <div class="card">
+        <h3>Метод ШІ-інтерв'ю</h3>
+        <p>
+            ШІ спочатку ставить запитання, щоб зрозуміти твої побажання.
+            Лише після цього допомагає створити текст.
+        </p>
+        <ul class="result-list">
+            <li>Вік майбутньої аудиторії.</li>
+            <li>Мораль або головна думка.</li>
+            <li>Місце дії.</li>
+            <li>Головний герой.</li>
+            <li>Особливі елементи: магія, технології, час.</li>
+            <li>Довжина та стиль тексту.</li>
+            <li>Улюблені казкові елементи.</li>
+        </ul>
+        <p class="highlight">
+            Спочатку контекст — потім творчий результат.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Конструктор ШІ-інтерв'ю</h3>
+
+        <label for="creativeType">Що хочеш створити?</label>
+        <select id="creativeType">
+            <option>Казку</option>
+            <option>Фантастичну історію</option>
+            <option>Детектив</option>
+            <option>Вірш</option>
+            <option>Сценарій короткого відео</option>
+            <option>Оповідання</option>
+            <option>Інший творчий текст</option>
+        </select>
+
+        <label for="creativeAudience">Для кого створюємо?</label>
+        <select id="creativeAudience">
+            <option>Для дітей 6–9 років</option>
+            <option>Для підлітків 10–14 років</option>
+            <option>Для старшокласників</option>
+            <option>Для дорослих</option>
+            <option>Для широкої аудиторії</option>
+        </select>
+
+        <label for="creativeTheme">Про що має бути твір?</label>
+        <input id="creativeTheme" placeholder="Наприклад: дружба людини та робота">
+
+        <label for="creativeElements">Які елементи обов'язково додати?</label>
+        <textarea id="creativeElements" placeholder="Наприклад: Україна майбутнього, таємничий пристрій, несподіваний фінал."></textarea>
+
+        <label for="creativeLength">Бажана довжина</label>
+        <select id="creativeLength">
+            <option>Короткий текст — до 300 слів</option>
+            <option>Середній текст — 300–600 слів</option>
+            <option>Розгорнутий текст — 600–1000 слів</option>
+            <option>Короткий сценарій на 1–2 хвилини</option>
+        </select>
+
+        <button onclick="makeCreativePrompt()">Створити запит-інтерв'ю</button>
+        <div class="output" id="creativeOutput">Тут з'явиться запит.</div>
+        <button class="secondary" onclick="copyElement('creativeOutput')">Копіювати</button>
+    </div>
+
+    <div class="card">
+        <h3>Порівняй результати</h3>
+        <p>
+            Спробуй один і той самий задум у двох різних ШІ.
+            Наприклад, ChatGPT та Claude.
+        </p>
+        <p>
+            Порівняй:
+        </p>
+        <ul>
+            <li>Наскільки цікаво розвинена ідея?</li>
+            <li>Чи природно звучить текст?</li>
+            <li>Чи враховано всі твої побажання?</li>
+            <li>Який результат ти хотів би вдосконалити?</li>
+        </ul>
+        <p class="small">
+            Різні моделі можуть по-різному виконувати творчі завдання.
+            Не існує універсально найкращої моделі для кожного тексту.
+        </p>
+    </div>
+</section>
+
+<!-- МАТЕМАТИКА -->
+<section id="math">
+    <h2 class="section-title">06. Математика: не списуй — розбирайся</h2>
+    <p class="section-desc">
+        Найбільша помилка — просто надіслати умову задачі
+        та переписати готову відповідь.
+    </p>
+
+    <div class="card">
+        <div class="grid">
+            <div class="mini-card">
+                <h3>Не так</h3>
+                <p>«Розв'яжи задачу. Дай відповідь».</p>
+                <p class="small">Ти отримуєш результат, але можеш не зрозуміти розв'язання.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Правильно</h3>
+                <p>«Підказуй наступний крок, поки я сам не дійду до відповіді».</p>
+                <p class="small">Ти тренуєш мислення та вчишся розв'язувати самостійно.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Конструктор математичного репетитора</h3>
+
+        <label for="mathSubject">Розділ математики</label>
+        <select id="mathSubject">
+            <option>Алгебра</option>
+            <option>Геометрія</option>
+            <option>Тригонометрія</option>
+            <option>Функції та графіки</option>
+            <option>Ймовірність і статистика</option>
+            <option>Інша тема</option>
+        </select>
+
+        <label for="mathProblem">Умова задачі або тема</label>
+        <textarea id="mathProblem" placeholder="Введи умову задачі або назву теми."></textarea>
+
+        <label for="mathHelp">Як саме має допомагати ШІ?</label>
+        <select id="mathHelp">
+            <option>Ставити навідні запитання по одному</option>
+            <option>Давати невеликі підказки після моєї відповіді</option>
+            <option>Допомогти знайти помилку в моєму розв'язанні</option>
+            <option>Пояснювати кожен крок після мого самостійного розв'язання</option>
+        </select>
+
+        <button onclick="makeMathPrompt()">Створити запит для репетитора</button>
+        <div class="output" id="mathOutput">Тут з'явиться запит.</div>
+        <button class="secondary" onclick="copyElement('mathOutput')">Копіювати</button>
+    </div>
+
+    <div class="card">
+        <h3>Після розв'язання не зупиняйся</h3>
+        <div class="step">«Розпиши детально кожен крок: що ми робимо і навіщо?»</div>
+        <div class="step">«Перевір результат іншим методом».</div>
+        <div class="step">«Де цей розрахунок використовується в реальному житті?»</div>
+    </div>
+</section>
+
+<!-- ЛАБОРАТОРНА -->
+<section id="lab">
+    <h2 class="section-title">07. Лабораторна робота: «Створи свого репетитора»</h2>
+    <p class="section-desc">
+        Твоя мета — налаштувати ШІ так, щоб він навчав тебе,
+        а не просто видавав готові відповіді.
+    </p>
+
+    <div class="card">
+        <span class="tag">ПРАКТИЧНА РОБОТА</span>
+        <h3>Завдання</h3>
+        <ol class="result-list">
+            <li>Обери тему з будь-якого шкільного предмета, яка здається складною.</li>
+            <li>Використовуючи формулу R-C-T-F, створи промпт для ШІ-репетитора.</li>
+            <li>Налаштуй ШІ так, щоб він ставив навідні запитання і не давав готової відповіді.</li>
+            <li>Проведи діалог і спробуй самостійно дійти до правильного розв'язку.</li>
+            <li>Зроби скриншот діалогу, де видно, як ти дійшов до відповіді за допомогою підказок.</li>
+        </ol>
+        <p class="highlight">Умова: ШІ не повинен розв'язувати завдання замість тебе.</p>
+    </div>
+
+    <div class="card">
+        <h3>Конструктор R-C-T-F</h3>
+        <p class="muted">
+            Заповни чотири складові майбутнього промпту.
+        </p>
+
+        <label for="rRole">R — Role (Роль)</label>
+        <input id="rRole" value="Ти — терплячий персональний репетитор.">
+
+        <label for="rContext">C — Context (Контекст)</label>
+        <textarea id="rContext" placeholder="Опиши предмет, тему, свій рівень знань і що саме викликає труднощі."></textarea>
+
+        <label for="rTask">T — Task (Завдання)</label>
+        <textarea id="rTask" placeholder="Що має робити репетитор? Наприклад: допомагати розв'язувати задачі за допомогою підказок."></textarea>
+
+        <label for="rFormat">F — Format (Формат і обмеження)</label>
+        <textarea id="rFormat" placeholder="Наприклад: одне запитання за раз, не давати готову відповідь, пояснювати помилки."></textarea>
+
+        <button onclick="makeRCTF()">Зібрати мій промпт</button>
+        <div class="output" id="rctfOutput">Тут з'явиться готовий промпт.</div>
+        <button class="secondary" onclick="copyElement('rctfOutput')">Копіювати промпт</button>
+    </div>
+
+    <div class="card">
+        <h3>Контрольний список лабораторної</h3>
+        <p class="muted">Познач виконані етапи.</p>
+
+        <label class="choice"><input type="checkbox"> Я обрав(ла) складну тему.</label>
+        <label class="choice"><input type="checkbox"> Я самостійно створив(ла) промпт за R-C-T-F.</label>
+        <label class="choice"><input type="checkbox"> ШІ ставив мені навідні запитання.</label>
+        <label class="choice"><input type="checkbox"> Я самостійно дійшов(ла) до правильної відповіді.</label>
+        <label class="choice"><input type="checkbox"> Я зробив(ла) скриншот діалогу.</label>
+
+        <p class="small">
+            Результат лабораторної: промпт і скриншот діалогу.
+            Збережи матеріали у своїй папці Google Drive або прикріпи
+            до відповідного завдання в Google Classroom.
+        </p>
+    </div>
+</section>
+
+<!-- STARTUP -->
+<section id="startup">
+    <h2 class="section-title">08. Креативний стартап за 10 хвилин</h2>
+    <p class="section-desc">
+        Уяви, що ти на шкільному хакатоні.
+        Твоя команда має придумати проєкт, який розв'язує реальну проблему підлітків.
+    </p>
+
+    <div class="card">
+        <h3>З чого почати?</h3>
+        <div class="grid">
+            <div class="mini-card">
+                <h3>Проблема 1</h3>
+                <p>Важко прокидатися вранці.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Проблема 2</h3>
+                <p>Немає де збиратися з друзями.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Проблема 3</h3>
+                <p>Стрес перед НМТ.</p>
+            </div>
+            <div class="mini-card">
+                <h3>Проблема 4</h3>
+                <p>Складно організувати домашні завдання.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Майстерня стартап-ідей</h3>
+
+        <label for="startupProblem">Яку проблему хочеш розв'язати?</label>
+        <textarea id="startupProblem" placeholder="Опиши проблему, яка справді існує у підлітків."></textarea>
+
+        <label for="startupAudience">Для кого створюємо рішення?</label>
+        <select id="startupAudience">
+            <option>Учні 5–7 класів</option>
+            <option>Учні 8–9 класів</option>
+            <option>Учні 10–11 класів</option>
+            <option>Усі учні школи</option>
+            <option>Підлітки загалом</option>
+        </select>
+
+        <label for="startupFormat">Який тип проєкту цікавить?</label>
+        <select id="startupFormat">
+            <option>Мобільний застосунок</option>
+            <option>Вебсайт або онлайн-платформа</option>
+            <option>Шкільний сервіс</option>
+            <option>Соціальна ініціатива</option>
+            <option>Фізичний продукт або пристрій</option>
+            <option>Незвичайний цифровий сервіс</option>
+        </select>
+
+        <label for="startupLimit">Обмеження або побажання</label>
+        <textarea id="startupLimit" placeholder="Наприклад: ідея має бути недорогою, реальною для школярів і використовувати ШІ."></textarea>
+
+        <button onclick="makeStartupPrompt()">Запустити брейнштормінг</button>
+        <div class="output" id="startupOutput">Тут з'явиться запит.</div>
+        <button class="secondary" onclick="copyElement('startupOutput')">Копіювати</button>
+    </div>
+
+    <div class="card">
+        <h3>Перетвори ідею на стартап</h3>
+        <p>Коли обереш найкращий варіант, попроси ШІ допомогти описати:</p>
+        <ul>
+            <li><b>Назва</b> — як називатиметься проєкт?</li>
+            <li><b>Користувач</b> — для кого він створений?</li>
+            <li><b>Проблема</b> — що саме він вирішує?</li>
+            <li><b>Фішка (USP)</b> — чим він відрізняється від інших?</li>
+            <li><b>Перший крок</b> — як можна перевірити ідею?</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Мій стартап — коротка презентація</h3>
+
+        <label for="startupName">Назва проєкту</label>
+        <input id="startupName" placeholder="Назва">
+
+        <label for="startupUser">Хто користувач?</label>
+        <input id="startupUser" placeholder="Для кого створено проєкт?">
+
+        <label for="startupUSP">Унікальна фішка (USP)</label>
+        <textarea id="startupUSP" placeholder="Чим твоя ідея особлива?"></textarea>
+
+        <label for="startupSolution">Як проєкт розв'язує проблему?</label>
+        <textarea id="startupSolution" placeholder="Опиши принцип роботи."></textarea>
+
+        <button onclick="makeStartupPitch()">Сформувати презентацію ідеї</button>
+        <div class="output" id="startupPitchOutput">Тут з'явиться коротка презентація.</div>
+        <button class="secondary" onclick="copyElement('startupPitchOutput')">Копіювати</button>
+    </div>
+
+    <div class="card">
+        <h3>План на 10 хвилин</h3>
+        <div class="step"><b>0–2 хв.</b> Визнач проблему підлітків.</div>
+        <div class="step"><b>2–5 хв.</b> Проведи брейнштормінг із ШІ.</div>
+        <div class="step"><b>5–7 хв.</b> Обери ідею та опиши назву, користувача й USP.</div>
+        <div class="step"><b>7–10 хв.</b> Підготуй коротку презентацію.</div>
+        <p class="highlight">Фінал: презентуй ідею класу або поділися нею з другом.</p>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+    <h2 class="section-title">09. Квізи на самоперевірку</h2>
+    <p class="section-desc">
+        Перевір, чи засвоїв ти основні ідеї уроку.
+    </p>
+
+    <div class="card">
+        <div class="progress-wrap">
+            <div class="progress-bar" id="quizProgress"></div>
+        </div>
+        <p class="small" id="quizCounter">Відповіді: 0 із 5</p>
+
+        <form id="quizForm">
+
+            <div class="quiz-question">
+                <p>1. Хто сказав: «Якщо ви не можете пояснити щось просто, ви цього не розумієте»?</p>
+                <label class="choice"><input type="radio" name="q1" value="a"> A. Альберт Айнштайн</label>
+                <label class="choice"><input type="radio" name="q1" value="b"> B. Річард Фейнман</label>
+                <label class="choice"><input type="radio" name="q1" value="c"> C. Стівен Гокінг</label>
+                <label class="choice"><input type="radio" name="q1" value="d"> D. Нільс Бор</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>2. Що означає скорочення ELI5?</p>
+                <label class="choice"><input type="radio" name="q2" value="a"> A. Educational Learning Initiative 5</label>
+                <label class="choice"><input type="radio" name="q2" value="b"> B. Explain Like I'm 5</label>
+                <label class="choice"><input type="radio" name="q2" value="c"> C. Easy Login In 5 steps</label>
+                <label class="choice"><input type="radio" name="q2" value="d"> D. Encrypted Language In 5 layers</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>3. Яка найбільша помилка під час розв'язування задач з ШІ?</p>
+                <label class="choice"><input type="radio" name="q3" value="a"> A. Запитувати кілька разів</label>
+                <label class="choice"><input type="radio" name="q3" value="b"> B. Просто скинути умову й переписати відповідь</label>
+                <label class="choice"><input type="radio" name="q3" value="c"> C. Перевіряти результат іншим методом</label>
+                <label class="choice"><input type="radio" name="q3" value="d"> D. Просити пояснити кожен крок</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>4. Який метод найкраще працює для генерації нестандартних креативних ідей?</p>
+                <label class="choice"><input type="radio" name="q4" value="a"> A. Запитати «придумай мені ідею»</label>
+                <label class="choice"><input type="radio" name="q4" value="b"> B. Пінг-понг: ти кидаєш ідею, ШІ її розвиває, ти додаєш обмеження</label>
+                <label class="choice"><input type="radio" name="q4" value="c"> C. Скопіювати ідею з Pinterest</label>
+                <label class="choice"><input type="radio" name="q4" value="d"> D. Запитати англійською — буде креативніше</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>5. Який ШІ часто рекомендується для творчого письма в матеріалі уроку?</p>
+                <label class="choice"><input type="radio" name="q5" value="a"> A. Grok</label>
+                <label class="choice"><input type="radio" name="q5" value="b"> B. Claude</label>
+                <label class="choice"><input type="radio" name="q5" value="c"> C. Copilot</label>
+                <label class="choice"><input type="radio" name="q5" value="d"> D. Mistral</label>
+            </div>
+
+            <button type="button" onclick="checkQuiz()">Перевірити відповіді</button>
+            <button type="reset" class="secondary" onclick="resetQuiz()">Пройти ще раз</button>
+        </form>
+
+        <div id="quizResult" class="feedback"></div>
+    </div>
+</section>
+
+<!-- ПІДСУМОК -->
+<section>
+    <div class="card">
+        <h2 class="section-title">Головна думка уроку</h2>
+        <p>
+            <span class="highlight">Не проси ШІ думати замість тебе — використовуй його, щоб думати цікавіше.</span>
+        </p>
+        <p>
+            Твоя ідея, твої запитання, твої рішення.
+            ШІ допомагає побачити більше можливостей,
+            але автором і відповідальним за результат залишаєшся ти.
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <p>Курс «Штучний інтелект і суспільство» · Ліцей імені Олександра Цинкаловського</p>
+    <a class="home-link"
+       href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+       ← На головну сторінку курсу
+    </a>
+</div>
+</footer>
+
+<script>
+// КОПІЮВАННЯ
+function copyElement(id){
+    const element=document.getElementById(id);
+    const text=element.innerText;
+
+    if(!text.trim()) return;
+
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(()=>{
+            alert("Скопійовано!");
+        }).catch(()=>{
+            fallbackCopy(text);
+        });
+    }else{
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text){
+    const area=document.createElement("textarea");
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("Скопійовано!");
+}
+
+// ELI5
+function makeEliPrompt(){
+    const topic=document.getElementById("eliTopic").value.trim();
+    const analogy=document.getElementById("eliAnalogy").value;
+    const custom=document.getElementById("eliCustom").value.trim();
+    const level=document.getElementById("eliLevel").value;
+
+    if(!topic){
+        alert("Вкажи тему для пояснення.");
+        return;
+    }
+
+    document.getElementById("eliOutput").innerText=
+`Ти — терплячий учитель.
+
+Поясни тему: ${topic}.
+Використай техніку ELI5 (Explain Like I'm 5).
+Аудиторія: ${level}.
+Аналогія: ${analogy}.
+${custom ? "Додаткове уточнення: "+custom : ""}
+
+Вимоги:
+1. Поясни тему простою та зрозумілою мовою.
+2. Використовуй аналогію з повсякденного життя.
+3. Наведи один конкретний приклад.
+4. Поясни основні терміни.
+5. Наприкінці постав три запитання, щоб перевірити моє розуміння.
+
+Не спрощуй настільки, щоб спотворити науковий зміст.`;
+}
+
+// 4 ЕТАПИ
+function makeStagePrompt(){
+    const stage=document.getElementById("stage").value;
+    const topic=document.getElementById("stageTopic").value.trim();
+    const extra=document.getElementById("stageExtra").value.trim();
+
+    if(!topic){
+        alert("Введи тему або текст.");
+        return;
+    }
+
+    let instruction="";
+
+    if(stage==="brainstorm"){
+        instruction="Запропонуй 10 різних ідей. Перші 5 мають бути реалістичними, наступні 5 — максимально нестандартними. Коротко поясни кожну.";
+    }
+    if(stage==="structure"){
+        instruction="Допоможи побудувати логічний план: вступ, три основні розділи та висновок. Для кожної частини поясни її призначення.";
+    }
+    if(stage==="style"){
+        instruction="Запропонуй кілька способів покращити стилістику. Зроби текст виразнішим, але збережи його зміст і авторський задум.";
+    }
+    if(stage==="review"){
+        instruction="Проведи Peer Review. Знайди слабкі аргументи, місця без прикладів, логічні прогалини та фрагменти, які звучать штучно. Не переписуй текст повністю.";
+    }
+
+    document.getElementById("stageOutput").innerText=
+`Допоможи мені працювати над творчою ідеєю.
+
+Тема або текст:
+${topic}
+
+Етап роботи:
+${instruction}
+
+${extra ? "Додаткові вимоги:\n"+extra : ""}
+
+Спочатку покажи результат і поясни свої пропозиції.
+Не вигадуй факти та не змінюй основний задум без мого погодження.`;
+}
+
+// ПІНГ-ПОНГ
+function makePingPrompt(){
+    const idea=document.getElementById("pingIdea").value.trim();
+    const technique=document.getElementById("pingTechnique").value;
+    const limit=document.getElementById("pingLimit").value.trim();
+
+    if(!idea){
+        alert("Спочатку введи свою початкову ідею.");
+        return;
+    }
+
+    document.getElementById("pingOutput").innerText=
+`Ти — мій партнер у творчому брейнштормінгу.
+
+Моя початкова ідея:
+${idea}
+
+Твоя дія:
+${technique}
+
+Додаткове обмеження:
+${limit || "Поки без додаткових обмежень."}
+
+Правила гри:
+1. Не відкидай мою початкову ідею.
+2. Запропонуй кілька напрямів розвитку.
+3. Поясни, чим вони цікаві.
+4. Не обирай фінальний варіант замість мене.
+5. Наприкінці постав мені запитання, щоб я міг зробити наступний хід.
+
+Працюй у форматі творчого діалогу «пінг-понг».`;
+}
+
+// SWOT
+function makeSwotSummary(){
+    const s=document.getElementById("swotS").value.trim();
+    const w=document.getElementById("swotW").value.trim();
+    const o=document.getElementById("swotO").value.trim();
+    const t=document.getElementById("swotT").value.trim();
+
+    if(!s&&!w&&!o&&!t){
+        alert("Заповни хоча б один пункт SWOT.");
+        return;
+    }
+
+    document.getElementById("swotOutput").innerText=
+`SWOT-АНАЛІЗ МОЄЇ ІДЕЇ
+
+S — Сильні сторони:
+${s || "Не заповнено."}
+
+W — Слабкі сторони:
+${w || "Не заповнено."}
+
+O — Можливості:
+${o || "Не заповнено."}
+
+T — Загрози:
+${t || "Не заповнено."}
+
+Мій висновок:
+Після аналізу потрібно визначити, що варто покращити, які можливості використати та як зменшити ризики.`;
+}
+
+// ТВОРЧЕ ПИСЬМО
+function makeCreativePrompt(){
+    const type=document.getElementById("creativeType").value;
+    const audience=document.getElementById("creativeAudience").value;
+    const theme=document.getElementById("creativeTheme").value.trim();
+    const elements=document.getElementById("creativeElements").value.trim();
+    const length=document.getElementById("creativeLength").value;
+
+    if(!theme){
+        alert("Вкажи тему творчого тексту.");
+        return;
+    }
+
+    document.getElementById("creativeOutput").innerText=
+`Привіт! Я хочу створити ${type.toLowerCase()}.
+
+Тема: ${theme}.
+Аудиторія: ${audience}.
+Особливі елементи: ${elements || "Запропонуй кілька варіантів під час інтерв'ю."}
+Бажана довжина: ${length}.
+
+Перш ніж почати писати, проведи зі мною ШІ-інтерв'ю.
+
+Запитай мене про:
+1. Головну думку або мораль.
+2. Місце та час дії.
+3. Головного героя та його характер.
+4. Конфлікт або головну проблему.
+5. Особливі елементи та події.
+6. Настрій і стиль тексту.
+7. Бажаний фінал.
+
+Став запитання по одному.
+Не створюй готовий текст до завершення інтерв'ю.
+Після моїх відповідей запропонуй короткий план.
+Дочекайся мого погодження, а потім допоможи створити історію.`;
+}
+
+// МАТЕМАТИКА
+function makeMathPrompt(){
+    const subject=document.getElementById("mathSubject").value;
+    const problem=document.getElementById("mathProblem").value.trim();
+    const help=document.getElementById("mathHelp").value;
+
+    if(!problem){
+        alert("Введи умову задачі або тему.");
+        return;
+    }
+
+    document.getElementById("mathOutput").innerText=
+`Ти — терплячий математичний репетитор.
+
+Розділ: ${subject}.
+Задача або тема:
+${problem}
+
+Формат допомоги:
+${help}.
+
+Важливі правила:
+1. Не пиши готову відповідь одразу.
+2. Спочатку запитай, які дані мені відомі.
+3. Допомагай рухатися до розв'язку маленькими кроками.
+4. Став одне навідне запитання за раз.
+5. Якщо я помиляюся, поясни, де саме помилка.
+6. Дай мені можливість самостійно виконати обчислення.
+7. Лише після мого розв'язання допоможи перевірити результат.
+
+Почни з першого запитання.`;
+}
+
+// R-C-T-F
+function makeRCTF(){
+    const role=document.getElementById("rRole").value.trim();
+    const context=document.getElementById("rContext").value.trim();
+    const task=document.getElementById("rTask").value.trim();
+    const format=document.getElementById("rFormat").value.trim();
+
+    if(!role||!context||!task||!format){
+        alert("Заповни всі чотири складові R-C-T-F.");
+        return;
+    }
+
+    document.getElementById("rctfOutput").innerText=
+`R — ROLE (РОЛЬ)
+${role}
+
+C — CONTEXT (КОНТЕКСТ)
+${context}
+
+T — TASK (ЗАВДАННЯ)
+${task}
+
+F — FORMAT (ФОРМАТ І ОБМЕЖЕННЯ)
+${format}`;
+}
+
+// СТАРТАП
+function makeStartupPrompt(){
+    const problem=document.getElementById("startupProblem").value.trim();
+    const audience=document.getElementById("startupAudience").value;
+    const format=document.getElementById("startupFormat").value;
+    const limit=document.getElementById("startupLimit").value.trim();
+
+    if(!problem){
+        alert("Опиши проблему, яку хочеш розв'язати.");
+        return;
+    }
+
+    document.getElementById("startupOutput").innerText=
+`Ти — креативний директор сучасного стартапу.
+
+Допоможи мені розробити нестандартну ідею проєкту.
+
+Проблема:
+${problem}
+
+Цільова аудиторія:
+${audience}
+
+Бажаний формат:
+${format}
+
+Додаткові умови:
+${limit || "Особливих обмежень немає."}
+
+Завдання:
+1. Проведи короткий брейнштормінг.
+2. Запропонуй 5 різних ідей.
+3. Не обмежуйся очевидними рішеннями.
+4. Поясни, як кожна ідея розв'язує проблему.
+5. Допоможи обрати найперспективнішу.
+
+Для обраної ідеї запропонуй:
+- назву;
+- цільового користувача;
+- головну функцію;
+- унікальну фішку (USP);
+- перший крок для перевірки ідеї.
+
+Не вигадуй, що проєкт уже існує або має користувачів.`;
+}
+
+// ПРЕЗЕНТАЦІЯ СТАРТАПУ
+function makeStartupPitch(){
+    const name=document.getElementById("startupName").value.trim();
+    const user=document.getElementById("startupUser").value.trim();
+    const usp=document.getElementById("startupUSP").value.trim();
+    const solution=document.getElementById("startupSolution").value.trim();
+
+    if(!name||!user||!usp||!solution){
+        alert("Заповни всі поля презентації.");
+        return;
+    }
+
+    document.getElementById("startupPitchOutput").innerText=
+`ПРЕЗЕНТАЦІЯ СТАРТАП-ІДЕЇ
+
+Назва:
+${name}
+
+Для кого:
+${user}
+
+Унікальна фішка (USP):
+${usp}
+
+Як розв'язує проблему:
+${solution}
+
+Наш проєкт допомагає цільовій аудиторії отримати корисне рішення реальної проблеми.`;
+}
+
+// КВІЗ
+const correctAnswers={
+    q1:"b",
+    q2:"b",
+    q3:"b",
+    q4:"b",
+    q5:"b"
+};
+
+function updateQuizProgress(){
+    let count=0;
+
+    for(let i=1;i<=5;i++){
+        if(document.querySelector(`input[name="q${i}"]:checked`)){
+            count++;
+        }
+    }
+
+    document.getElementById("quizCounter").innerText=`Відповіді: ${count} із 5`;
+    document.getElementById("quizProgress").style.width=(count/5*100)+"%";
+}
+
+document.getElementById("quizForm").addEventListener("change",updateQuizProgress);
+
+function checkQuiz(){
+    let score=0;
+    let unanswered=0;
+
+    for(let i=1;i<=5;i++){
+        const answer=document.querySelector(`input[name="q${i}"]:checked`);
+
+        if(!answer){
+            unanswered++;
+        }else if(answer.value===correctAnswers["q"+i]){
+            score++;
+        }
+    }
+
+    const result=document.getElementById("quizResult");
+
+    if(unanswered>0){
+        result.className="feedback bad";
+        result.innerText=`Залишилося відповісти на ${unanswered} запитань.`;
+        return;
+    }
+
+    let message="";
+
+    if(score===5){
+        message="Чудово! Усі відповіді правильні!";
+    }else if(score>=4){
+        message="Дуже добре! Переглянь одне запитання.";
+    }else if(score>=3){
+        message="Непоганий результат. Варто повторити матеріал.";
+    }else{
+        message="Повернися до матеріалу уроку та спробуй ще раз.";
+    }
+
+    result.className="feedback good";
+    result.innerText=`Твій результат: ${score} із 5.\n${message}`;
+}
+
+function resetQuiz(){
+    setTimeout(()=>{
+        document.getElementById("quizResult").className="feedback";
+        document.getElementById("quizResult").innerText="";
+        updateQuizProgress();
+    },0);
+}
+</script>
+
+</body>
+</html>
