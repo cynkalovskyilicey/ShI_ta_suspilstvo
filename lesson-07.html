@@ -1,1 +1,1386 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 07 | Life Management</title>
+<style>
+:root{
+    --bg:#071225;
+    --card:#102543;
+    --card2:#142e50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --yellow:#facc15;
+    --green:#34d399;
+    --red:#fb7185;
+    --text:#eaf2ff;
+    --muted:#a9bdd8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,92%);margin:auto}
+header{
+    padding:30px 0 24px;
+    background:linear-gradient(135deg,#0b1c37,#102d51);
+    border-bottom:1px solid var(--border);
+}
+.topline{
+    display:flex;justify-content:space-between;
+    align-items:center;gap:12px;flex-wrap:wrap;
+}
+.lesson-tag{
+    color:var(--yellow);font-weight:bold;
+    letter-spacing:1px;font-size:13px;
+}
+.home-link{
+    display:inline-block;text-decoration:none;color:#dbeafe;
+    background:#18375d;border:1px solid #35577d;
+    padding:9px 15px;border-radius:10px;font-size:14px;
+}
+h1{font-size:clamp(32px,5vw,49px);line-height:1.12;margin:25px 0 12px}
+.subtitle{color:var(--muted);font-size:18px;max-width:800px}
+.hero{
+    margin-top:25px;padding:22px;
+    border:1px solid #31557c;border-radius:18px;
+    background:linear-gradient(120deg,#142e50,#102543);
+}
+.hero strong{color:var(--yellow)}
+.hero p{margin:7px 0}
+nav{display:flex;gap:9px;flex-wrap:wrap;padding:18px 0}
+nav a{
+    text-decoration:none;color:#dbeafe;background:#102543;
+    border:1px solid var(--border);padding:8px 12px;
+    border-radius:9px;font-size:13px;
+}
+nav a:hover{background:#1d416d}
+section{padding:34px 0}
+.section-title{font-size:clamp(24px,4vw,32px);margin:0 0 8px}
+.section-desc{color:var(--muted);margin:0 0 22px}
+.card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:17px;padding:22px;margin:15px 0;
+}
+.card h3{margin-top:0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid .card{margin:0}
+.callout{
+    padding:15px 18px;border-left:4px solid var(--cyan);
+    background:#102b49;border-radius:8px;margin:16px 0;
+}
+.warning{border-left-color:var(--yellow)}
+.success{border-left-color:var(--green)}
+.danger{border-left-color:var(--red)}
+.badge{
+    display:inline-block;background:#183b63;color:#93dfff;
+    padding:4px 9px;border-radius:20px;font-size:12px;
+    font-weight:bold;margin-bottom:10px;
+}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}
+.step{
+    background:#102543;border:1px solid var(--border);
+    padding:13px;border-radius:12px;text-align:center;
+}
+.step b{display:block;color:var(--yellow);font-size:20px}
+.step span{font-size:13px;color:var(--muted)}
+label{font-size:14px;color:#d5e5f8;font-weight:bold}
+input,textarea,select{
+    width:100%;padding:12px 13px;border-radius:10px;
+    border:1px solid #3a5b80;background:#081a31;
+    color:var(--text);margin:6px 0 14px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+textarea{min-height:100px;resize:vertical}
+.btn{
+    border:0;border-radius:10px;padding:11px 17px;
+    background:var(--blue);color:white;font-weight:bold;
+    margin:5px 5px 5px 0;
+}
+.btn:hover{filter:brightness(1.13)}
+.btn.secondary{background:#24476d}
+.btn.yellow{background:#b68a09}
+.btn.green{background:#087d62}
+.output{
+    background:#071a30;border:1px dashed #47709b;
+    border-radius:12px;padding:15px;margin-top:13px;
+    white-space:pre-wrap;overflow-wrap:anywhere;min-height:45px;
+}
+.output:empty{display:none}
+.pill{
+    display:inline-block;padding:4px 9px;border-radius:8px;
+    background:#1b3c60;color:#c6e7ff;font-size:12px;
+}
+.quiz-question{
+    background:#0b1d35;padding:16px;border-radius:12px;
+    margin:13px 0;border:1px solid #29476b;
+}
+.quiz-question p{font-weight:bold;margin-top:0}
+.option{
+    display:block;padding:9px 11px;margin:7px 0;
+    background:#142e50;border-radius:8px;cursor:pointer;
+    font-weight:normal;
+}
+.option:hover{background:#1d416d}
+.option input{width:auto;margin:0 8px 0 0}
+.feedback{font-weight:bold;margin-top:8px}
+.progress{height:9px;background:#203a5b;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--cyan);width:0%;transition:.3s}
+.checkline{
+    display:flex;gap:10px;align-items:flex-start;
+    background:#0c2039;padding:11px;border-radius:9px;margin:8px 0;
+}
+.checkline input{width:auto;margin:4px 0 0}
+.schedule-item{
+    display:grid;grid-template-columns:115px 1fr auto;
+    gap:10px;align-items:center;padding:12px;
+    border:1px solid var(--border);border-radius:10px;
+    margin:8px 0;background:#0c2039;
+}
+.schedule-time{color:var(--cyan);font-weight:bold}
+.schedule-item small{color:var(--muted)}
+.remove-btn{
+    border:0;background:#542b40;color:#ffd4df;
+    padding:7px 10px;border-radius:8px;
+}
+.timer{
+    font-size:clamp(42px,8vw,66px);font-weight:bold;
+    text-align:center;color:var(--yellow);
+    font-variant-numeric:tabular-nums;
+}
+.timer-panel{
+    background:#081a31;border:1px solid var(--border);
+    padding:20px;border-radius:15px;text-align:center;
+}
+footer{
+    border-top:1px solid var(--border);
+    margin-top:30px;padding:25px 0;
+    color:var(--muted);text-align:center;
+}
+@media(max-width:720px){
+    .grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .card{padding:17px}
+    nav{gap:6px}
+    nav a{font-size:12px}
+    .schedule-item{grid-template-columns:85px 1fr}
+    .schedule-item button{grid-column:2;justify-self:start}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+    <div class="topline">
+        <span class="lesson-tag">ШТУЧНИЙ ІНТЕЛЕКТ І СУСПІЛЬСТВО · УРОК 07</span>
+        <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+    </div>
+
+    <h1>Life Management.<br>ШІ для планування та комунікації</h1>
+    <p class="subtitle">Навчися керувати власним часом, планувати день, спілкуватися дипломатично та впевнено виступати перед аудиторією.</p>
+
+    <div class="hero">
+        <strong>⚡ Виклик уроку</strong>
+        <p>Твій «центр керування польотами» — у кишені.</p>
+        <p>ШІ може допомогти навести лад у графіку, підготувати повідомлення, структурувати презентацію та передбачити складні запитання аудиторії.</p>
+        <p><b>Мета:</b> не дозволити ШІ керувати твоїм життям, а навчитися використовувати його як помічника.</p>
+    </div>
+</div>
+</header>
+
+<main class="container">
+
+<nav>
+    <a href="#time">Планування</a>
+    <a href="#pomodoro">Pomodoro</a>
+    <a href="#health">Здоров'я</a>
+    <a href="#diplomat">Комунікація</a>
+    <a href="#slides">Презентації</a>
+    <a href="#speech">Виступ</a>
+    <a href="#tasks">Практика</a>
+    <a href="#quiz">Квіз</a>
+</nav>
+
+<!-- ТЕОРІЯ -->
+<section id="intro">
+    <span class="badge">01 · ОСНОВИ</span>
+    <h2 class="section-title">ШІ як персональний помічник</h2>
+    <p class="section-desc">Life Management — це вміння організовувати власний час, справи, спілкування та повсякденні завдання.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🕒 Time-blocking</h3>
+            <p>Планування дня через конкретні часові блоки. Кожна важлива справа має своє місце в розкладі.</p>
+        </div>
+        <div class="card">
+            <h3>🍅 Pomodoro</h3>
+            <p>Чергування коротких періодів зосередженої роботи та відпочинку.</p>
+        </div>
+        <div class="card">
+            <h3>💬 Tone of Voice</h3>
+            <p>Налаштування тону повідомлення залежно від ситуації та співрозмовника.</p>
+        </div>
+        <div class="card">
+            <h3>🎤 Підготовка до виступу</h3>
+            <p>Структурування доповіді, прогнозування запитань і тренування відповідей.</p>
+        </div>
+    </div>
+
+    <div class="callout">
+        <b>Енергоменеджмент:</b> складні завдання краще планувати на час, коли ти зазвичай найбільш зосереджений. Рутинні справи можна залишити на періоди меншої концентрації.
+    </div>
+</section>
+
+<!-- TIME BLOCKING -->
+<section id="time">
+    <span class="badge">02 · МАЙСТЕРНЯ ПЛАНУВАННЯ</span>
+    <h2 class="section-title">Від «нічого не встигаю» до контролю</h2>
+    <p class="section-desc">Створи власний день за принципом Time-blocking. Спочатку додай обов'язкові справи, потім — навчання та відпочинок.</p>
+
+    <div class="card">
+        <h3>🗓 Конструктор розкладу</h3>
+        <div class="grid">
+            <div>
+                <label>Початок планування</label>
+                <input type="time" id="dayStart" value="15:00">
+            </div>
+            <div>
+                <label>Кінець дня</label>
+                <input type="time" id="dayEnd" value="22:00">
+            </div>
+        </div>
+
+        <div class="callout warning">
+            Вкажи час сну як межу планування. Не заповнюй розклад так, щоб він позбавляв тебе достатнього відпочинку.
+        </div>
+
+        <label>Назва справи</label>
+        <input id="taskName" placeholder="Наприклад: Алгебра">
+
+        <div class="grid">
+            <div>
+                <label>Початок</label>
+                <input type="time" id="taskStart" value="15:00">
+            </div>
+            <div>
+                <label>Завершення</label>
+                <input type="time" id="taskEnd" value="16:00">
+            </div>
+        </div>
+
+        <label>Тип справи</label>
+        <select id="taskType">
+            <option value="Навчання">📚 Навчання</option>
+            <option value="Обов'язкова подія">🔒 Обов'язкова подія</option>
+            <option value="Відпочинок">🎮 Відпочинок</option>
+            <option value="Спорт">⚽ Спорт</option>
+            <option value="Особисті справи">🏠 Особисті справи</option>
+            <option value="Сон">🌙 Сон</option>
+        </select>
+
+        <button class="btn" onclick="addScheduleTask()">+ Додати блок</button>
+        <button class="btn secondary" onclick="addExampleSchedule()">Завантажити приклад дня</button>
+        <button class="btn secondary" onclick="clearSchedule()">Очистити розклад</button>
+
+        <div id="scheduleList"></div>
+        <div id="scheduleStatus" class="output"></div>
+
+        <button class="btn green" onclick="makeSchedulePrompt()">Створити запит для ШІ</button>
+        <button class="btn secondary" onclick="copyOutput('scheduleOutput')">Копіювати запит</button>
+        <div id="scheduleOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>🧠 Помічник із планування</h3>
+        <div class="grid">
+            <div>
+                <h3>Eat the Frog</h3>
+                <p class="muted">Почни день із найскладнішої або найнеприємнішої справи. Після неї решта завдань може здаватися простішою.</p>
+            </div>
+            <div>
+                <h3>Енергоменеджмент</h3>
+                <p class="muted">Плануй складні завдання на час пікової концентрації, а рутину — на періоди спаду енергії.</p>
+            </div>
+        </div>
+        <label>Яка справа найбільше не хоче виконуватися?</label>
+        <input id="frogTask" placeholder="Наприклад: підготуватися до контрольної з алгебри">
+        <label>Коли ти зазвичай найбільш зосереджений?</label>
+        <select id="frogTime">
+            <option>Вранці</option>
+            <option>Після обіду</option>
+            <option>Увечері</option>
+            <option>Пізно ввечері</option>
+        </select>
+        <button class="btn" onclick="makeFrogPrompt()">Попросити ШІ скласти план</button>
+        <button class="btn secondary" onclick="copyOutput('frogOutput')">Копіювати</button>
+        <div id="frogOutput" class="output"></div>
+    </div>
+</section>
+
+<!-- POMODORO -->
+<section id="pomodoro">
+    <span class="badge">03 · КЕРУВАННЯ УВАГОЮ</span>
+    <h2 class="section-title">Pomodoro: 25 хвилин концентрації</h2>
+    <p class="section-desc">Працюй зосереджено, а потім зроби коротку перерву.</p>
+
+    <div class="card">
+        <div class="timer-panel">
+            <span class="pill" id="timerMode">Час роботи</span>
+            <div class="timer" id="timerDisplay">25:00</div>
+            <p class="muted" id="timerMessage">Підготуй робоче місце та обери одну задачу.</p>
+            <button class="btn green" id="timerStart" onclick="startTimer()">Старт</button>
+            <button class="btn secondary" onclick="pauseTimer()">Пауза</button>
+            <button class="btn secondary" onclick="resetTimer()">Скинути</button>
+            <button class="btn yellow" onclick="switchTimer()">Наступний етап</button>
+        </div>
+
+        <div class="callout">
+            <b>Класичний цикл:</b> 25 хвилин роботи → 5 хвилин відпочинку. Після кількох циклів можна зробити довшу перерву.
+        </div>
+        <label>Над чим працюватимеш?</label>
+        <input id="pomodoroTask" placeholder="Наприклад: виконати завдання з інформатики">
+    </div>
+
+    <div class="card">
+        <h3>Попроси ШІ розділити завдання на цикли</h3>
+        <label>Опиши велике завдання</label>
+        <textarea id="pomodoroDescription" placeholder="Наприклад: підготувати презентацію з історії на 10 слайдів"></textarea>
+        <button class="btn" onclick="makePomodoroPrompt()">Створити запит</button>
+        <button class="btn secondary" onclick="copyOutput('pomodoroOutput')">Копіювати</button>
+        <div id="pomodoroOutput" class="output"></div>
+    </div>
+</section>
+
+<!-- HEALTH -->
+<section id="health">
+    <span class="badge">04 · ЗДОРОВ'Я ТА ФІТНЕС</span>
+    <h2 class="section-title">Персональний консультант — з обмеженнями</h2>
+    <p class="section-desc">ШІ може допомогти зібрати ідеї для меню, рухової активності та здорових звичок. Але він не замінює лікаря.</p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>🥗 Конструктор меню</h3>
+            <p>Попроси ШІ запропонувати різноманітне меню з урахуванням навчання, активності та доступних продуктів.</p>
+        </div>
+        <div class="card">
+            <h3>🍎 Аналіз продуктів</h3>
+            <p>Якщо сервіс підтримує зображення, можна показати продукти та попросити запропонувати ідеї страв.</p>
+        </div>
+        <div class="card">
+            <h3>🏃 Фізична активність</h3>
+            <p>ШІ може допомогти підібрати загальні ідеї активності з урахуванням доступного простору.</p>
+        </div>
+        <div class="card">
+            <h3>📹 Computer Vision</h3>
+            <p>Окремі застосунки аналізують рухи через камеру, але автоматична оцінка техніки може помилятися.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🥗 Конструктор запиту про здорові звички</h3>
+        <label>Що хочеш спланувати?</label>
+        <select id="healthTask">
+            <option value="Запропонуй загальні ідеї збалансованого меню на тиждень із доступних продуктів.">Ідеї меню</option>
+            <option value="Запропонуй безпечні загальні ідеї фізичної активності для мого простору.">Фізична активність</option>
+            <option value="Запропонуй прості корисні звички, які допоможуть організувати навчальний день.">Корисні звички</option>
+            <option value="Запропонуй ідеї страв із перелічених продуктів. Не роби медичних висновків.">Страви з продуктів</option>
+        </select>
+
+        <label>Доступний простір або умови</label>
+        <select id="healthPlace">
+            <option>Кімната або домашні умови</option>
+            <option>Вуличний спортивний майданчик</option>
+            <option>Спортивний зал</option>
+            <option>Звичайний навчальний день</option>
+        </select>
+
+        <label>Які продукти або умови варто врахувати?</label>
+        <textarea id="healthContext" placeholder="Наприклад: маю небагато часу після школи, доступні звичайні домашні продукти..."></textarea>
+
+        <button class="btn" onclick="makeHealthPrompt()">Сформувати запит</button>
+        <button class="btn secondary" onclick="copyOutput('healthOutput')">Копіювати</button>
+        <div id="healthOutput" class="output"></div>
+    </div>
+
+    <div class="callout danger">
+        <b>Червона лінія!</b> ШІ — не лікар. Не виконуй небезпечні поради щодо дієт, навантажень, ліків або лікування. Якщо є біль, травма чи погіршення самопочуття — припини навантаження та звернися до дорослого або медичного фахівця. Не передавай ШІ медичні документи та особисті дані без належної потреби й дозволу.
+    </div>
+</section>
+
+<!-- DIPLOMAT -->
+<section id="diplomat">
+    <span class="badge">05 · МАЙСТЕРНЯ КОМУНІКАЦІЇ</span>
+    <h2 class="section-title">Дипломатичний фільтр</h2>
+    <p class="section-desc">Тон повідомлення має значення. Навчися зберігати зміст, але змінювати спосіб спілкування.</p>
+
+    <div class="card">
+        <h3>💬 Перетвори повідомлення</h3>
+        <label>Твоя ситуація</label>
+        <select id="diplomatSituation">
+            <option>Потрібно попросити вчителя перенести дедлайн.</option>
+            <option>Потрібно ввічливо відмовити другові.</option>
+            <option>Потрібно перепросити за емоційне повідомлення в чаті.</option>
+            <option>Потрібно конструктивно висловити незгоду.</option>
+            <option>Інша ситуація.</option>
+        </select>
+
+        <label>Напиши свій початковий текст</label>
+        <textarea id="diplomatText" placeholder="Напиши так, як сказав би зазвичай. Не потрібно намагатися одразу зробити текст ідеальним."></textarea>
+
+        <label>Які варіанти потрібні?</label>
+        <select id="diplomatTone">
+            <option value="Створи два варіанти: офіційно-ввічливий і дружній/емпатичний.">Два варіанти</option>
+            <option value="Перепиши текст офіційно-ввічливо.">Офіційно-ввічливий</option>
+            <option value="Перепиши текст дружньо та емпатично.">Дружній/емпатичний</option>
+            <option value="Зроби текст твердим за змістом, але максимально ввічливим і конструктивним.">Твердий, але ввічливий</option>
+        </select>
+
+        <button class="btn" onclick="makeDiplomatPrompt()">Створити запит</button>
+        <button class="btn secondary" onclick="copyOutput('diplomatOutput')">Копіювати</button>
+        <div id="diplomatOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>🧠 Перевір повідомлення перед відправленням</h3>
+        <div class="checkline"><input type="checkbox" id="dcheck1"><label for="dcheck1">Я пояснив, чого саме хочу.</label></div>
+        <div class="checkline"><input type="checkbox" id="dcheck2"><label for="dcheck2">Я не використовую образи та звинувачення.</label></div>
+        <div class="checkline"><input type="checkbox" id="dcheck3"><label for="dcheck3">Я поважаю співрозмовника.</label></div>
+        <div class="checkline"><input type="checkbox" id="dcheck4"><label for="dcheck4">Повідомлення не обіцяє того, чого я не зможу виконати.</label></div>
+        <div class="checkline"><input type="checkbox" id="dcheck5"><label for="dcheck5">Я перечитав текст і готовий відповідати за його зміст.</label></div>
+    </div>
+
+    <div class="callout">
+        <b>Важливо:</b> ШІ може запропонувати формулювання, але саме ти відповідаєш за те, що надсилаєш іншій людині.
+    </div>
+</section>
+
+<!-- PRESENTATION -->
+<section id="slides">
+    <span class="badge">06 · МАЙСТЕРНЯ ПРЕЗЕНТАЦІЙ</span>
+    <h2 class="section-title">70% структура + 30% візуал</h2>
+    <p class="section-desc">Хороша презентація починається не з кольорів і картинок, а з логіки розповіді.</p>
+
+    <div class="steps">
+        <div class="step"><b>01</b><span>Вступ</span></div>
+        <div class="step"><b>02</b><span>Проблема</span></div>
+        <div class="step"><b>03</b><span>Рішення</span></div>
+        <div class="step"><b>04</b><span>Аргумент 1</span></div>
+        <div class="step"><b>05</b><span>Аргумент 2</span></div>
+        <div class="step"><b>06</b><span>Результат</span></div>
+        <div class="step"><b>07</b><span>Висновок</span></div>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h3>ChatGPT</h3>
+            <p>Може допомогти зі структурою, текстами слайдів і, залежно від доступних можливостей, створенням файлу презентації.</p>
+        </div>
+        <div class="card">
+            <h3>Gamma</h3>
+            <p>Сервіс для створення презентацій із текстового опису або готового матеріалу.</p>
+        </div>
+        <div class="card">
+            <h3>Canva</h3>
+            <p>Інструменти дизайну та генерації макетів на основі тексту.</p>
+        </div>
+        <div class="card">
+            <h3>Google Slides</h3>
+            <p>Можливості Gemini залежать від доступу та налаштувань облікового запису.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>📊 Конструктор структури презентації</h3>
+        <label>Тема презентації</label>
+        <input id="presentationTopic" placeholder="Наприклад: Чому підліткам потрібно більше спати">
+
+        <label>Для кого презентація?</label>
+        <select id="presentationAudience">
+            <option>Однокласники та вчитель</option>
+            <option>Учні молодших класів</option>
+            <option>Батьки</option>
+            <option>Широка аудиторія</option>
+        </select>
+
+        <label>Стиль виступу</label>
+        <select id="presentationStyle">
+            <option>Сучасний, зрозумілий і переконливий</option>
+            <option>Науково-популярний</option>
+            <option>Дружній та емоційний</option>
+            <option>Офіційний та аргументований</option>
+        </select>
+
+        <button class="btn" onclick="makePresentationPrompt()">Створити план 7 слайдів</button>
+        <button class="btn secondary" onclick="copyOutput('presentationOutput')">Копіювати</button>
+        <div id="presentationOutput" class="output"></div>
+    </div>
+</section>
+
+<!-- SPEECH -->
+<section id="speech">
+    <span class="badge">07 · СИМУЛЯТОР ВИСТУПУ</span>
+    <h2 class="section-title">Підготуйся до запитань із залу</h2>
+    <p class="section-desc">Спробуй передбачити складні запитання, адаптувати текст для усного мовлення та розрахувати час.</p>
+
+    <div class="card">
+        <h3>🎤 Симулятор скептичного слухача</h3>
+        <label>Тема твого виступу</label>
+        <input id="speechTopic" placeholder="Наприклад: Чому підліткам потрібно більше спати">
+
+        <label>Твоя головна теза</label>
+        <textarea id="speechThesis" placeholder="Наприклад: уроки мають починатися пізніше, щоб учні могли краще відпочивати."></textarea>
+
+        <label>Які запитання згенерувати?</label>
+        <select id="speechQuestions">
+            <option value="Постав 3 найбільш підступні запитання від скептичного вчителя.">3 підступні запитання</option>
+            <option value="Постав 5 складних запитань, 5 очевидних і 2 незручні.">5 складних + 5 очевидних + 2 незручні</option>
+            <option value="Постав запитання, які виявлять слабкі місця моєї аргументації.">Пошук слабких місць</option>
+            <option value="Постав запитання від різних типів аудиторії: прихильника, скептика та нейтрального слухача.">Різні типи аудиторії</option>
+        </select>
+
+        <button class="btn" onclick="makeSkepticPrompt()">Запустити симулятор</button>
+        <button class="btn secondary" onclick="copyOutput('skepticOutput')">Копіювати</button>
+        <div id="skepticOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>🗣 Адаптація тексту для усного виступу</h3>
+        <label>Встав текст своєї доповіді</label>
+        <textarea id="speechText" placeholder="Встав текст, який плануєш виголосити..."></textarea>
+        <button class="btn" onclick="makeSpeechPrompt()">Підготувати для мовлення</button>
+        <button class="btn secondary" onclick="copyOutput('speechOutput')">Копіювати</button>
+        <div id="speechOutput" class="output"></div>
+    </div>
+
+    <div class="card">
+        <h3>⏱ Калькулятор тривалості промови</h3>
+        <label>Кількість слів у промові</label>
+        <input type="number" id="wordCount" min="1" placeholder="Наприклад: 650">
+        <label>Швидкість мовлення (слів за хвилину)</label>
+        <input type="number" id="speechSpeed" min="1" value="125">
+        <button class="btn" onclick="calculateSpeech()">Розрахувати час</button>
+        <div id="speechTimeResult" class="output"></div>
+        <p class="small">Орієнтир для звичайного виступу — приблизно 120–130 слів за хвилину. Реальна швидкість залежить від пауз і манери мовлення.</p>
+    </div>
+
+    <div class="card">
+        <h3>🛟 План Б: якщо забув, що говорити</h3>
+        <p>Підготуй три фрази, які допоможуть виграти кілька секунд і повернутися до думки.</p>
+        <button class="btn" onclick="showRescuePhrases()">Показати фрази-виручалочки</button>
+        <div id="rescueOutput" class="output"></div>
+    </div>
+</section>
+
+<!-- PRACTICE -->
+<section id="tasks">
+    <span class="badge">08 · ПРАКТИЧНА РОБОТА</span>
+    <h2 class="section-title">Три виклики для тебе</h2>
+    <p class="section-desc">Не просто отримай готову відповідь від ШІ — створи власний запит, перевір результат і зроби висновок.</p>
+
+    <div class="card">
+        <h3>🕒 Завдання 1. «Ідеальний вівторок»</h3>
+        <p>Уяви максимально завантажений день: 7 уроків, тренування, проєкт з інформатики та бажання подивитися серіал.</p>
+        <ol>
+            <li>Склади запит за R-C-T-F, щоб ШІ побудував розклад за Time-blocking.</li>
+            <li>Вкажи обов'язковий час у школі, тренування, дорогу та час сну.</li>
+            <li>Додай домашнє завдання, проєкт і відпочинок.</li>
+            <li>Перевір, чи не накладаються справи одна на одну.</li>
+            <li>Якщо розклад нереалістичний — попроси ШІ його скоригувати.</li>
+        </ol>
+        <div class="checkline"><input type="checkbox" id="task1a"><label for="task1a">Я вказав усі обов'язкові блоки.</label></div>
+        <div class="checkline"><input type="checkbox" id="task1b"><label for="task1b">Я передбачив перерви та відпочинок.</label></div>
+        <div class="checkline"><input type="checkbox" id="task1c"><label for="task1c">Я перевірив реалістичність розкладу.</label></div>
+    </div>
+
+    <div class="card">
+        <h3>🧡 Завдання 2. «Операція Дипломат»</h3>
+        <p>Обери одну ситуацію:</p>
+        <ul>
+            <li>Попросити вчителя перенести дедлайн через змагання.</li>
+            <li>Ввічливо відмовити другу, який просить списати твою роботу.</li>
+            <li>Перепросити за неконтрольовану емоцію в чаті.</li>
+        </ul>
+        <p>Створи два варіанти повідомлення через ШІ:</p>
+        <ul>
+            <li>Офіційно-ввічливий.</li>
+            <li>Дружній та емпатичний.</li>
+        </ul>
+        <label>Який варіант ти б надіслав насправді? Чому?</label>
+        <textarea id="task2Answer" placeholder="Напиши власний висновок..."></textarea>
+        <div class="checkline"><input type="checkbox" id="task2a"><label for="task2a">Я порівняв обидва варіанти.</label></div>
+        <div class="checkline"><input type="checkbox" id="task2b"><label for="task2b">Я обрав стиль, який підходить до ситуації.</label></div>
+    </div>
+
+    <div class="card">
+        <h3>🎤 Завдання 3. «Запитання із залу»</h3>
+        <p>Уяви, що ти захищаєш проєкт на тему «Чому підліткам потрібно більше спати».</p>
+        <p>Попроси ШІ діяти як скептичний учитель і поставити три найбільш підступні запитання до тези: «Уроки мають починатися об 11:00».</p>
+        <div class="callout warning">
+            Спочатку спробуй самостійно, без ШІ, придумати відповіді. Лише після цього порівняй їх із відповідями, які запропонує модель.
+        </div>
+        <label>Твоя найвлучніша відповідь</label>
+        <textarea id="task3Answer" placeholder="Запиши відповідь, яку ти вважаєш найпереконливішою..."></textarea>
+        <div class="checkline"><input type="checkbox" id="task3a"><label for="task3a">Я спочатку подумав самостійно.</label></div>
+        <div class="checkline"><input type="checkbox" id="task3b"><label for="task3b">Я порівняв свою відповідь із пропозиціями ШІ.</label></div>
+    </div>
+
+    <div class="card">
+        <h3>📋 Перевірка виконання</h3>
+        <button class="btn green" onclick="checkTasks()">Перевірити готовність</button>
+        <div id="tasksResult" class="output"></div>
+        <p class="small">Результат показує, які етапи ти позначив. Він не замінює оцінювання змісту твоєї роботи.</p>
+    </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+    <span class="badge">09 · САМОПЕРЕВІРКА</span>
+    <h2 class="section-title">Квіз: перевір свої знання</h2>
+    <p class="section-desc">П'ять запитань за матеріалами уроку.</p>
+
+    <div class="card">
+        <div class="progress"><div id="quizProgress"></div></div>
+        <p class="small" id="quizCount">Відповіді: 0 із 5</p>
+
+        <div class="quiz-question" data-question="1">
+            <p>1. Що таке Time-blocking?</p>
+            <label class="option"><input type="radio" name="q1" value="a"> А. Блокування часу для соцмереж.</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Б. Виділення конкретного блоку часу під конкретну задачу.</label>
+            <label class="option"><input type="radio" name="q1" value="c"> В. Тип сповіщень у календарі.</label>
+            <label class="option"><input type="radio" name="q1" value="d"> Г. Алгоритм блокчейну.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="2">
+            <p>2. Що означає метод Pomodoro?</p>
+            <label class="option"><input type="radio" name="q2" value="a"> А. Робити по 60 хвилин без перерв.</label>
+            <label class="option"><input type="radio" name="q2" value="b"> Б. Цикли 25 хвилин роботи / 5 хвилин відпочинку.</label>
+            <label class="option"><input type="radio" name="q2" value="c"> В. Готувати італійську їжу.</label>
+            <label class="option"><input type="radio" name="q2" value="d"> Г. Спати рівно 25 хвилин.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="3">
+            <p>3. З якою швидкістю в середньому говорить людина під час виступу?</p>
+            <label class="option"><input type="radio" name="q3" value="a"> А. 50–60 слів за хвилину.</label>
+            <label class="option"><input type="radio" name="q3" value="b"> Б. 120–130 слів за хвилину.</label>
+            <label class="option"><input type="radio" name="q3" value="c"> В. 250–300 слів за хвилину.</label>
+            <label class="option"><input type="radio" name="q3" value="d"> Г. 500 слів за хвилину.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="4">
+            <p>4. Чого НЕ варто робити з порадами ШІ щодо здоров'я?</p>
+            <label class="option"><input type="radio" name="q4" value="a"> А. Використовувати як базу для роздумів.</label>
+            <label class="option"><input type="radio" name="q4" value="b"> Б. Сліпо виконувати без консультації з лікарем.</label>
+            <label class="option"><input type="radio" name="q4" value="c"> В. Перевіряти інформацію.</label>
+            <label class="option"><input type="radio" name="q4" value="d"> Г. Ставити додаткові запитання.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-question" data-question="5">
+            <p>5. Який сервіс призначений для створення презентацій зі структурованого тексту?</p>
+            <label class="option"><input type="radio" name="q5" value="a"> А. GitHub.</label>
+            <label class="option"><input type="radio" name="q5" value="b"> Б. Gamma.app.</label>
+            <label class="option"><input type="radio" name="q5" value="c"> В. Spotify.</label>
+            <label class="option"><input type="radio" name="q5" value="d"> Г. WhatsApp.</label>
+            <div class="feedback"></div>
+        </div>
+
+        <button class="btn" onclick="checkQuiz()">Перевірити відповіді</button>
+        <button class="btn secondary" onclick="resetQuiz()">Спробувати ще раз</button>
+        <div id="quizResult" class="output"></div>
+    </div>
+</section>
+
+<!-- ПІДСУМОК -->
+<section id="finish">
+    <span class="badge">10 · ПІДСУМОК</span>
+    <h2 class="section-title">Ти керуєш своїм часом і комунікацією</h2>
+
+    <div class="card">
+        <h3>Після цього уроку ти вмієш:</h3>
+        <ul>
+            <li>Планувати день за принципом Time-blocking.</li>
+            <li>Використовувати Pomodoro для організації роботи.</li>
+            <li>Формулювати запити для планування здорових звичок.</li>
+            <li>Змінювати тон повідомлень залежно від ситуації.</li>
+            <li>Створювати логічну структуру презентації.</li>
+            <li>Готуватися до складних запитань аудиторії.</li>
+            <li>Оцінювати власні відповіді та не покладатися на ШІ бездумно.</li>
+        </ul>
+    </div>
+
+    <div class="callout success">
+        <b>Головна думка уроку:</b> ШІ може допомогти організувати день, підготувати слова та структурувати виступ. Але рішення, відповідальність і справжнє спілкування залишаються за тобою.
+    </div>
+
+    <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← Повернутися до курсу</a>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <p>Ліцей імені Олександра Цинкаловського</p>
+    <p>Курс «Штучний інтелект і суспільство» · Урок 07</p>
+    <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+</div>
+</footer>
+
+<script>
+// ----------------------------------
+// ЗАГАЛЬНІ ДОПОМІЖНІ ФУНКЦІЇ
+// ----------------------------------
+
+function getValue(id){
+    return document.getElementById(id).value.trim();
+}
+
+function showOutput(id,text){
+    document.getElementById(id).textContent=text;
+}
+
+function copyOutput(id){
+    const text=document.getElementById(id).innerText.trim();
+    if(!text){
+        alert("Спочатку сформуй запит.");
+        return;
+    }
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text)
+        .then(()=>alert("Скопійовано!"))
+        .catch(()=>fallbackCopy(text));
+    }else{
+        fallbackCopy(text);
+    }
+}
+
+function fallbackCopy(text){
+    const area=document.createElement("textarea");
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    try{
+        document.execCommand("copy");
+        alert("Скопійовано!");
+    }catch(e){
+        alert("Не вдалося скопіювати. Виділи текст вручну.");
+    }
+    area.remove();
+}
+
+// ----------------------------------
+// TIME-BLOCKING
+// ----------------------------------
+
+let scheduleTasks=[];
+
+function timeToMinutes(time){
+    if(!time || !/^\d{2}:\d{2}$/.test(time))return NaN;
+    const [h,m]=time.split(":").map(Number);
+    if(h>23 || m>59)return NaN;
+    return h*60+m;
+}
+
+function minutesToTime(minutes){
+    const h=Math.floor(minutes/60);
+    const m=minutes%60;
+    return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+}
+
+function addScheduleTask(){
+    const name=getValue("taskName");
+    const start=getValue("taskStart");
+    const end=getValue("taskEnd");
+    const type=getValue("taskType");
+    const s=timeToMinutes(start);
+    const e=timeToMinutes(end);
+
+    if(!name){
+        alert("Введи назву справи.");
+        return;
+    }
+    if(!Number.isFinite(s)||!Number.isFinite(e)||e<=s){
+        alert("Перевір час початку та завершення.");
+        return;
+    }
+
+    scheduleTasks.push({name,start,end,type});
+    renderSchedule();
+    document.getElementById("taskName").value="";
+}
+
+function renderSchedule(){
+    const list=document.getElementById("scheduleList");
+    list.innerHTML="";
+
+    const sorted=[...scheduleTasks].sort((a,b)=>timeToMinutes(a.start)-timeToMinutes(b.start));
+
+    sorted.forEach(task=>{
+        const index=scheduleTasks.indexOf(task);
+        const item=document.createElement("div");
+        item.className="schedule-item";
+
+        const time=document.createElement("span");
+        time.className="schedule-time";
+        time.textContent=task.start+"–"+task.end;
+
+        const description=document.createElement("div");
+        const title=document.createElement("b");
+        title.textContent=task.name;
+        const small=document.createElement("small");
+        small.textContent=" · "+task.type;
+        description.appendChild(title);
+        description.appendChild(small);
+
+        const remove=document.createElement("button");
+        remove.className="remove-btn";
+        remove.textContent="Видалити";
+        remove.addEventListener("click",()=>{
+            scheduleTasks.splice(index,1);
+            renderSchedule();
+        });
+
+        item.appendChild(time);
+        item.appendChild(description);
+        item.appendChild(remove);
+        list.appendChild(item);
+    });
+
+    validateSchedule();
+}
+
+function validateSchedule(){
+    const status=document.getElementById("scheduleStatus");
+    const start=timeToMinutes(getValue("dayStart"));
+    const end=timeToMinutes(getValue("dayEnd"));
+
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start){
+        status.textContent="Перевір межі планування дня.";
+        return false;
+    }
+
+    const problems=[];
+    const sorted=[...scheduleTasks].sort((a,b)=>timeToMinutes(a.start)-timeToMinutes(b.start));
+
+    sorted.forEach(task=>{
+        const s=timeToMinutes(task.start);
+        const e=timeToMinutes(task.end);
+        if(s<start || e>end){
+            problems.push(`${task.name}: блок виходить за межі запланованого дня.`);
+        }
+    });
+
+    for(let i=0;i<sorted.length-1;i++){
+        const current=sorted[i];
+        const next=sorted[i+1];
+        if(timeToMinutes(next.start)<timeToMinutes(current.end)){
+            problems.push(`${current.name} перетинається з блоком «${next.name}».`);
+        }
+    }
+
+    if(problems.length){
+        status.textContent="⚠️ Знайдено проблеми:\n"+problems.join("\n");
+        return false;
+    }
+
+    status.textContent=scheduleTasks.length
+        ?`✓ Перевірка завершена. Блоків: ${scheduleTasks.length}. Перетинів та виходу за межі дня не виявлено.`
+        :"Додай перші справи до свого розкладу.";
+    return true;
+}
+
+function clearSchedule(){
+    scheduleTasks=[];
+    renderSchedule();
+    showOutput("scheduleOutput","");
+}
+
+function addExampleSchedule(){
+    scheduleTasks=[
+        {name:"Перекус і відпочинок",start:"15:00",end:"15:30",type:"Відпочинок"},
+        {name:"Алгебра",start:"15:30",end:"16:30",type:"Навчання"},
+        {name:"Перерва",start:"16:30",end:"16:45",type:"Відпочинок"},
+        {name:"Підготовка проєкту",start:"16:45",end:"17:30",type:"Навчання"},
+        {name:"Дорога на тренування",start:"17:30",end:"18:00",type:"Обов'язкова подія"},
+        {name:"Тренування",start:"18:00",end:"19:30",type:"Спорт"},
+        {name:"Дорога додому",start:"19:30",end:"20:00",type:"Обов'язкова подія"},
+        {name:"Вечеря",start:"20:00",end:"20:30",type:"Особисті справи"},
+        {name:"Відпочинок",start:"20:30",end:"21:30",type:"Відпочинок"}
+    ];
+    renderSchedule();
+}
+
+function makeSchedulePrompt(){
+    if(scheduleTasks.length===0){
+        alert("Спочатку додай блоки до розкладу.");
+        return;
+    }
+
+    const start=getValue("dayStart");
+    const end=getValue("dayEnd");
+    const valid=validateSchedule();
+
+    const list=scheduleTasks
+        .slice()
+        .sort((a,b)=>timeToMinutes(a.start)-timeToMinutes(b.start))
+        .map(t=>`${t.start}–${t.end}: ${t.name} (${t.type})`)
+        .join("\n");
+
+    const prompt=`РОЛЬ:
+Ти — професійний коуч із продуктивності.
+
+КОНТЕКСТ:
+Мені потрібно організувати день за принципом Time-blocking.
+Межі планування: ${start}–${end}.
+
+МОЇ ПОПЕРЕДНІ БЛОКИ:
+${list}
+
+ЗАВДАННЯ:
+Перевір мій розклад і запропонуй оптимальний варіант.
+
+ВИМОГИ:
+1. Не допускай накладання справ.
+2. Залишай короткі перерви між складними завданнями.
+3. Врахуй час на їжу, дорогу та відпочинок.
+4. Не скорочуй час сну заради додаткових справ.
+5. Складні завдання розташуй у періоди кращої концентрації.
+6. Якщо все не поміщається, запропонуй, що перенести або скоротити.
+
+ФОРМАТ:
+Зручна часова шкала у вигляді таблиці та коротке пояснення.
+
+ПОПЕРЕДНЯ ПЕРЕВІРКА НА СТОРІНЦІ:
+${valid?"Перетинів не виявлено.":"У розкладі є конфлікти або блоки поза межами дня. Обов'язково перевір їх."}`;
+
+    showOutput("scheduleOutput",prompt);
+}
+
+function makeFrogPrompt(){
+    const task=getValue("frogTask");
+    if(!task){
+        alert("Вкажи справу, яку потрібно виконати.");
+        return;
+    }
+    const prompt=`Ти — коуч із продуктивності.
+
+Моя найскладніша справа: ${task}
+Найкращий час моєї концентрації: ${getValue("frogTime")}.
+
+Використай метод Eat the Frog:
+1. Запропонуй, як розпочати цю справу без відкладання.
+2. Розбий її на невеликі кроки.
+3. Вкажи, скільки часу приблизно потрібно на кожен крок.
+4. Додай короткі перерви.
+5. Запропонуй спосіб оцінити результат.
+
+Не створюй нереалістичний графік і залишай час на відпочинок.`;
+    showOutput("frogOutput",prompt);
+}
+
+// ----------------------------------
+// POMODORO TIMER
+// ----------------------------------
+
+let timerRemaining=25*60;
+let timerInterval=null;
+let timerIsWork=true;
+
+function updateTimer(){
+    const m=Math.floor(timerRemaining/60);
+    const s=timerRemaining%60;
+    document.getElementById("timerDisplay").textContent=
+        String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function startTimer(){
+    if(timerInterval)return;
+    document.getElementById("timerMessage").textContent="Час зосередитися на завданні.";
+    timerInterval=setInterval(()=>{
+        timerRemaining--;
+        updateTimer();
+        if(timerRemaining<=0){
+            clearInterval(timerInterval);
+            timerInterval=null;
+            document.getElementById("timerMessage").textContent=
+                timerIsWork?"Час роботи завершився! Зроби перерву.":"Перерва завершилася! Можна повертатися до роботи.";
+            if("Notification" in window && Notification.permission==="granted"){
+                new Notification("Pomodoro",{
+                    body:timerIsWork?"Час відпочити!":"Час повернутися до роботи!"
+                });
+            }
+        }
+    },1000);
+}
+
+function pauseTimer(){
+    if(timerInterval){
+        clearInterval(timerInterval);
+        timerInterval=null;
+        document.getElementById("timerMessage").textContent="Таймер призупинено.";
+    }
+}
+
+function resetTimer(){
+    pauseTimer();
+    timerIsWork=true;
+    timerRemaining=25*60;
+    document.getElementById("timerMode").textContent="Час роботи";
+    document.getElementById("timerMessage").textContent="Підготуй робоче місце та обери одну задачу.";
+    updateTimer();
+}
+
+function switchTimer(){
+    pauseTimer();
+    timerIsWork=!timerIsWork;
+    timerRemaining=timerIsWork?25*60:5*60;
+    document.getElementById("timerMode").textContent=timerIsWork?"Час роботи":"Час відпочинку";
+    document.getElementById("timerMessage").textContent=timerIsWork?"Повернися до завдання.":"Відпочинь і відволічись від екрана.";
+    updateTimer();
+}
+
+function makePomodoroPrompt(){
+    const task=getValue("pomodoroDescription");
+    if(!task){
+        alert("Опиши завдання.");
+        return;
+    }
+    const prompt=`Ти — помічник із планування навчання.
+
+Моє завдання:
+${task}
+
+Розбий його на реалістичні цикли Pomodoro:
+- 25 хвилин зосередженої роботи;
+- 5 хвилин перерви.
+
+Для кожного циклу:
+1. Вкажи конкретну дію.
+2. Опиши очікуваний результат.
+3. Після циклу запропонуй коротку перевірку виконання.
+
+Не намагайся вмістити надто багато роботи в один цикл.
+Наприкінці запропонуй, коли варто зробити довшу перерву.`;
+    showOutput("pomodoroOutput",prompt);
+}
+
+// ----------------------------------
+// HEALTH
+// ----------------------------------
+
+function makeHealthPrompt(){
+    const context=getValue("healthContext");
+    const task=getValue("healthTask");
+    const place=getValue("healthPlace");
+
+    const prompt=`Ти — інформаційний помічник із повсякденних здорових звичок.
+
+МОЄ ЗАВДАННЯ:
+${task}
+
+УМОВИ:
+${place}
+
+ДОДАТКОВИЙ КОНТЕКСТ:
+${context||"Додаткових даних немає."}
+
+ВИМОГИ:
+1. Спирайся на загальні рекомендації авторитетних організацій, зокрема ВООЗ, якщо це доречно.
+2. Не став діагнозів і не призначай лікування.
+3. Не рекомендуй екстремальних дієт, голодування або небезпечних навантажень.
+4. Не вигадуй медичних фактів.
+5. Пояснюй інформацію простою мовою.
+6. Якщо питання потребує медичної оцінки, порадь звернутися до дорослого та медичного фахівця.
+
+Надай практичні, загальні та безпечні ідеї.`;
+    showOutput("healthOutput",prompt);
+}
+
+// ----------------------------------
+// DIPLOMAT
+// ----------------------------------
+
+function makeDiplomatPrompt(){
+    const text=getValue("diplomatText");
+    if(!text){
+        alert("Введи початковий текст.");
+        return;
+    }
+    const situation=getValue("diplomatSituation");
+    const tone=getValue("diplomatTone");
+
+    const prompt=`Ти — помічник із конструктивної комунікації.
+
+СИТУАЦІЯ:
+${situation}
+
+МІЙ ПОЧАТКОВИЙ ТЕКСТ:
+${text}
+
+ЗАВДАННЯ:
+${tone}
+
+ВИМОГИ:
+1. Збережи основний зміст і мою позицію.
+2. Не додавай обіцянок, яких я не давав.
+3. Уникай образ, звинувачень та маніпуляцій.
+4. Зроби повідомлення природним, а не надмірно офіційним.
+5. Врахуй повагу до співрозмовника.
+6. Не приховуй важливих фактів.
+
+Наприкінці коротко поясни, чим відрізняються запропоновані стилі.`;
+    showOutput("diplomatOutput",prompt);
+}
+
+// ----------------------------------
+// PRESENTATION
+// ----------------------------------
+
+function makePresentationPrompt(){
+    const topic=getValue("presentationTopic");
+    if(!topic){
+        alert("Введи тему презентації.");
+        return;
+    }
+    const audience=getValue("presentationAudience");
+    const style=getValue("presentationStyle");
+
+    const prompt=`Ти — експерт зі створення навчальних презентацій.
+
+ТЕМА:
+${topic}
+
+АУДИТОРІЯ:
+${audience}
+
+СТИЛЬ:
+${style}
+
+ЗАВДАННЯ:
+Розроби логічну структуру презентації на 7 слайдів:
+
+1. Вступ — зацікав аудиторію.
+2. Проблема — поясни, чому тема важлива.
+3. Рішення — представ основну ідею.
+4. Аргумент 1 — перший доказ або приклад.
+5. Аргумент 2 — другий доказ або приклад.
+6. Результат — що це змінює.
+7. Висновок — головна думка та заклик до дії.
+
+ДЛЯ КОЖНОГО СЛАЙДУ:
+- короткий заголовок;
+- 2–4 основні тези;
+- ідея для візуального оформлення;
+- коротка нотатка доповідача.
+
+Використовуй перевірені факти. Не перевантажуй слайди текстом.`;
+    showOutput("presentationOutput",prompt);
+}
+
+// ----------------------------------
+// SPEECH
+// ----------------------------------
+
+function makeSkepticPrompt(){
+    const topic=getValue("speechTopic");
+    const thesis=getValue("speechThesis");
+
+    if(!topic||!thesis){
+        alert("Вкажи тему та головну тезу виступу.");
+        return;
+    }
+
+    const prompt=`Ти — скептичний слухач і вимогливий учитель.
+
+ТЕМА ВИСТУПУ:
+${topic}
+
+МОЯ ГОЛОВНА ТЕЗА:
+${thesis}
+
+${getValue("speechQuestions")}
+
+Вимоги:
+1. Запитання мають перевіряти логіку та докази.
+2. Не обмежуйся простими запитаннями.
+3. Поясни, чому кожне запитання складне.
+4. Не вигадуй факти, які спростовують тезу.
+5. Не відповідай замість мене — спочатку дай можливість самостійно подумати.
+
+Наприкінці визнач, які слабкі місця аргументації варто перевірити.`;
+    showOutput("skepticOutput",prompt);
+}
+
+function makeSpeechPrompt(){
+    const text=getValue("speechText");
+    if(!text){
+        alert("Встав текст доповіді.");
+        return;
+    }
+    const prompt=`Адаптуй наведений текст для усного виступу.
+
+ТЕКСТ:
+${text}
+
+ВИМОГИ:
+1. Збережи основні думки та факти.
+2. Використовуй коротші речення.
+3. Зроби мову природною та зрозумілою.
+4. Познач паузи символом /.
+5. Виділи місця, де варто зробити логічний наголос.
+6. Прибери складні конструкції, які важко вимовляти.
+7. Не додавай неперевірених фактів.
+
+Стиль: живий, переконливий, у дусі TED Talk.
+Наприкінці запропонуй коротку пораду для впевненого виступу.`;
+    showOutput("speechOutput",prompt);
+}
+
+function calculateSpeech(){
+    const words=Number(getValue("wordCount"));
+    const speed=Number(getValue("speechSpeed"));
+
+    if(!Number.isFinite(words)||words<=0||!Number.isFinite(speed)||speed<=0){
+        alert("Введи коректну кількість слів та швидкість мовлення.");
+        return;
+    }
+
+    const minutes=words/speed;
+    const fullMinutes=Math.floor(minutes);
+    const seconds=Math.round((minutes-fullMinutes)*60);
+
+    showOutput("speechTimeResult",
+        `Орієнтовна тривалість: ${fullMinutes} хв ${seconds} с.\n\n`+
+        `Кількість слів: ${words}.\n`+
+        `Швидкість: ${speed} слів/хв.\n\n`+
+        `Пам'ятай: паузи, реакція аудиторії та демонстрація слайдів можуть збільшити реальний час виступу.`
+    );
+}
+
+function showRescuePhrases(){
+    const phrases=[
+        "«Дозвольте мені ще раз коротко пояснити цю думку…»",
+        "«Це важливе запитання. Я хочу звернути увагу на головний аргумент…»",
+        "«Повернімося до основної ідеї мого виступу…»"
+    ];
+    showOutput("rescueOutput",phrases.map((p,i)=>(i+1)+". "+p).join("\n\n"));
+}
+
+// ----------------------------------
+// PRACTICE CHECK
+// ----------------------------------
+
+function checkTasks(){
+    const ids=[
+        "task1a","task1b","task1c",
+        "task2a","task2b",
+        "task3a","task3b"
+    ];
+    const count=ids.filter(id=>document.getElementById(id).checked).length;
+    const total=ids.length;
+    let message=`Позначено виконаних етапів: ${count} із ${total}.\n`;
+
+    if(count===total){
+        message+="✓ Усі етапи позначено. Переконайся, що результати справді збережені у твоїй роботі.";
+    }else{
+        message+=`Залишилося позначити: ${total-count}.\nПовернися до відповідних практичних завдань.`;
+    }
+
+    const answer2=getValue("task2Answer");
+    const answer3=getValue("task3Answer");
+
+    if(answer2.length<15)message+="\nЗверни увагу: додай власне пояснення до завдання «Операція Дипломат».";
+    if(answer3.length<15)message+="\nЗверни увагу: запиши власну відповідь на запитання із залу.";
+
+    showOutput("tasksResult",message);
+}
+
+// ----------------------------------
+// QUIZ
+// ----------------------------------
+
+const correctAnswers={
+    q1:"b",
+    q2:"b",
+    q3:"b",
+    q4:"b",
+    q5:"b"
+};
+
+function updateQuizProgress(){
+    let answered=0;
+    for(let i=1;i<=5;i++){
+        if(document.querySelector(`input[name="q${i}"]:checked`))answered++;
+    }
+    document.getElementById("quizCount").textContent=`Відповіді: ${answered} із 5`;
+    document.getElementById("quizProgress").style.width=(answered/5*100)+"%";
+}
+
+document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>{
+    input.addEventListener("change",updateQuizProgress);
+});
+
+function checkQuiz(){
+    let score=0;
+    let unanswered=0;
+
+    for(let i=1;i<=5;i++){
+        const selected=document.querySelector(`input[name="q${i}"]:checked`);
+        const question=document.querySelector(`[data-question="${i}"]`);
+        const feedback=question.querySelector(".feedback");
+
+        if(!selected){
+            unanswered++;
+            feedback.textContent="Оберіть відповідь.";
+            feedback.style.color="var(--yellow)";
+        }else if(selected.value===correctAnswers["q"+i]){
+            score++;
+            feedback.textContent="✓ Правильно!";
+            feedback.style.color="var(--green)";
+        }else{
+            feedback.textContent="✗ Неправильно. Переглянь матеріал уроку.";
+            feedback.style.color="var(--red)";
+        }
+    }
+
+    if(unanswered>0){
+        showOutput("quizResult",`Ти ще не відповів на всі запитання. Залишилося: ${unanswered}.`);
+        return;
+    }
+
+    const percent=score*20;
+    let level=score===5?"Відмінно!":score>=4?"Дуже добре!":score>=3?"Непогано!":"Варто повторити матеріал.";
+
+    showOutput("quizResult",`Твій результат: ${score} із 5 (${percent}%).\n${level}`);
+}
+
+function resetQuiz(){
+    document.querySelectorAll('#quiz input[type="radio"]').forEach(input=>input.checked=false);
+    document.querySelectorAll('#quiz .feedback').forEach(el=>el.textContent="");
+    showOutput("quizResult","");
+    updateQuizProgress();
+}
+
+// ----------------------------------
+// ПЕРШИЙ РЕНДЕР
+// ----------------------------------
+
+renderSchedule();
+updateTimer();
+updateQuizProgress();
+
+</script>
+</body>
+</html>
