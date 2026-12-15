@@ -1,1 +1,1071 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 8 | Генерація та редагування зображень</title>
+<style>
+:root{
+    --bg:#071225;
+    --card:#102543;
+    --card2:#142e50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --yellow:#facc15;
+    --green:#4ade80;
+    --red:#fb7185;
+    --text:#e8f1ff;
+    --muted:#a9bdd7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.container{max-width:1150px;margin:auto;padding:22px}
+.hero{
+    background:linear-gradient(135deg,#102e55,#123d67 60%,#075985);
+    border:1px solid #31618d;
+    border-radius:25px;
+    padding:38px 30px;
+    margin:18px 0 28px;
+    position:relative;
+    overflow:hidden;
+}
+.hero:after{
+    content:"🎨";
+    position:absolute;
+    right:35px;
+    top:25px;
+    font-size:95px;
+    opacity:.13;
+}
+.eyebrow{
+    color:#bae6fd;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:13px;
+    font-weight:bold;
+}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}
+h2{font-size:27px;margin:0 0 16px}
+h3{font-size:19px;margin:0 0 10px}
+p{margin:9px 0}
+.subtitle{color:#d4e8ff;font-size:17px;max-width:760px}
+.home-link{
+    display:inline-block;
+    color:#bfdbfe;
+    text-decoration:none;
+    font-weight:bold;
+    padding:10px 15px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin:8px 0;
+}
+.home-link:hover{background:var(--card)}
+nav{
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin:20px 0;
+}
+nav a{
+    color:#c7e7ff;
+    text-decoration:none;
+    background:#102543;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:8px 12px;
+    font-size:13px;
+}
+nav a:hover{background:#1d416b}
+.section{margin:38px 0;scroll-margin-top:15px}
+.section-head{display:flex;gap:13px;align-items:center;margin-bottom:17px}
+.section-num{
+    width:43px;height:43px;flex-shrink:0;
+    display:grid;place-items:center;
+    border-radius:13px;background:#1d4ed8;
+    font-weight:bold;font-size:19px;
+}
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:21px;
+    margin:14px 0;
+}
+.card-inner{
+    background:#0b1c34;
+    border:1px solid #254464;
+    border-radius:13px;
+    padding:16px;
+}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.highlight{
+    border-left:4px solid var(--yellow);
+    background:#172c45;
+    padding:14px 17px;
+    border-radius:8px;
+    margin:16px 0;
+}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{
+    background:#0b1c34;border:1px solid var(--border);
+    padding:16px;border-radius:14px;
+}
+.step strong{color:#7dd3fc;display:block;margin-bottom:5px}
+input,select,textarea{
+    width:100%;background:#08172b;color:var(--text);
+    border:1px solid #365779;border-radius:10px;
+    padding:11px 12px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}
+.btn{
+    border:0;border-radius:10px;padding:11px 17px;
+    background:var(--blue);color:white;font-weight:bold;
+    margin:5px 5px 5px 0;
+}
+.btn:hover{filter:brightness(1.13)}
+.btn.secondary{background:#24476d}
+.btn.green{background:#15803d}
+.btn.yellow{background:#a16207}
+.btn.red{background:#9f1239}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.result{
+    background:#071a30;border:1px solid #2b5278;
+    border-radius:12px;padding:15px;margin-top:13px;
+    white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.tag{
+    display:inline-block;padding:4px 9px;border-radius:20px;
+    background:#173b60;color:#bae6fd;font-size:12px;
+    margin:3px;
+}
+.progress{
+    height:9px;background:#263d58;border-radius:20px;overflow:hidden;
+}
+.progress div{height:100%;background:var(--cyan);width:0;transition:.3s}
+.option{
+    display:block;width:100%;text-align:left;
+    background:#0b1c34;color:var(--text);
+    border:1px solid var(--border);border-radius:11px;
+    padding:13px;margin:8px 0;
+}
+.option:hover{border-color:var(--cyan)}
+.option.selected{border-color:var(--cyan);background:#123a5c}
+.option.correct{border-color:var(--green);background:#123b31}
+.option.wrong{border-color:var(--red);background:#451b2b}
+.feedback{margin-top:10px;font-weight:bold}
+.preview{
+    width:100%;max-height:320px;object-fit:contain;
+    background:#071225;border:1px dashed #52708f;
+    border-radius:12px;padding:8px;
+}
+.upload-box{
+    border:2px dashed #42658b;border-radius:13px;
+    padding:20px;text-align:center;background:#0b1c34;
+}
+.upload-box input{border:0;background:transparent}
+.placeholder{
+    min-height:140px;display:grid;place-items:center;
+    color:#7792b3;text-align:center;
+    border:1px dashed #385779;border-radius:12px;
+    padding:15px;
+}
+.compare-item{
+    background:#0b1c34;border:1px solid var(--border);
+    padding:13px;border-radius:12px;
+}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.checkrow input{width:auto;margin-top:5px}
+.checkrow label{margin:0;font-weight:normal}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+footer{text-align:center;color:var(--muted);padding:30px 10px}
+@media(max-width:760px){
+    .grid2,.grid3,.grid4{grid-template-columns:1fr}
+    .hero{padding:28px 20px}
+    .hero:after{font-size:60px;right:15px}
+    .container{padding:14px}
+    nav{gap:6px}
+    nav a{font-size:12px;padding:7px 9px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+
+<header class="hero">
+    <div class="eyebrow">Штучний інтелект і суспільство · Урок 08</div>
+    <h1>Генерація та<br>редагування зображень</h1>
+    <p class="subtitle">Від короткого опису до повноцінного візуального проєкту. Навчись керувати тим, що створює штучний інтелект.</p>
+    <div style="margin-top:20px">
+        <span class="tag">🎨 Генерація</span>
+        <span class="tag">🖼️ Редагування</span>
+        <span class="tag">🔍 Аналіз</span>
+        <span class="tag">⚖️ Авторство</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#diffusion">Як працює ШІ</a>
+    <a href="#formula">Формула промпту</a>
+    <a href="#experiment">Експеримент</a>
+    <a href="#sketch">Ескіз</a>
+    <a href="#editing">Редагування</a>
+    <a href="#ethics">Етика</a>
+    <a href="#project">Практична робота</a>
+    <a href="#quiz">Квіз</a>
+</nav>
+
+<!-- 1 -->
+<section class="section" id="diffusion">
+<div class="section-head">
+    <div class="section-num">01</div>
+    <div><h2>Як ШІ створює зображення?</h2><div class="muted">Дифузійні моделі: від шуму до картинки</div></div>
+</div>
+
+<div class="card">
+    <h3>Це не пошук готової картинки</h3>
+    <p>Генератор зображень не шукає в інтернеті готову фотографію, щоб показати її тобі. Він створює нове зображення, поступово формуючи його з цифрового шуму.</p>
+    <div class="grid4" style="margin-top:20px">
+        <div class="step"><strong>КРОК 1</strong><div style="font-size:30px">🌫️</div><b>Шум</b><p class="small">Початкова випадкова структура.</p></div>
+        <div class="step"><strong>КРОК 2</strong><div style="font-size:30px">🔎</div><b>Уточнення</b><p class="small">Модель поступово прибирає шум.</p></div>
+        <div class="step"><strong>КРОК 3</strong><div style="font-size:30px">🧩</div><b>Формування</b><p class="small">З'являються форми й деталі.</p></div>
+        <div class="step"><strong>КРОК 4</strong><div style="font-size:30px">🖼️</div><b>Результат</b><p class="small">Отримуємо готове зображення.</p></div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Інтерактив: віднови послідовність</h3>
+    <p class="muted">Розташуй етапи в правильному порядку. Натискай на картки, щоб додати їх до послідовності.</p>
+    <div class="grid2" id="diffOptions">
+        <button class="option" onclick="addDiff('Формування об’єктів')">🧩 Формування об'єктів</button>
+        <button class="option" onclick="addDiff('Цифровий шум')">🌫️ Цифровий шум</button>
+        <button class="option" onclick="addDiff('Готове зображення')">🖼️ Готове зображення</button>
+        <button class="option" onclick="addDiff('Поступове очищення шуму')">🔎 Поступове очищення шуму</button>
+    </div>
+    <div class="result" id="diffSequence">Твоя послідовність з'явиться тут.</div>
+    <div id="diffFeedback" class="feedback"></div>
+    <button class="btn" onclick="checkDiff()">Перевірити</button>
+    <button class="btn secondary" onclick="resetDiff()">Почати спочатку</button>
+</div>
+
+<div class="highlight">
+    <b>Запам'ятай:</b> дифузійна модель навчається знаходити закономірності у зображеннях і текстових описах, а потім використовує ці знання для створення нового результату.
+</div>
+</section>
+
+<!-- 2 -->
+<section class="section" id="formula">
+<div class="section-head">
+    <div class="section-num">02</div>
+    <div><h2>Анатомія візуального промпту</h2><div class="muted">Чотири складові, які допомагають керувати результатом</div></div>
+</div>
+
+<div class="card">
+    <div class="grid2">
+        <div class="step"><strong>01 · ОБ'ЄКТ</strong><h3>Що зображено?</h3><p class="muted">Людина, тварина, будинок, предмет, пейзаж.</p></div>
+        <div class="step"><strong>02 · ДІЯ / ОТОЧЕННЯ</strong><h3>Що відбувається?</h3><p class="muted">Поза, рух, місце, фон, обставини.</p></div>
+        <div class="step"><strong>03 · СТИЛЬ</strong><h3>Як це виглядає?</h3><p class="muted">Фотореалізм, акварель, цифровий живопис, кіберпанк.</p></div>
+        <div class="step"><strong>04 · СВІТЛО / РАКУРС</strong><h3>Як це показано?</h3><p class="muted">Західне світло, крупний план, вигляд згори, низький ракурс.</p></div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Конструктор візуального задуму</h3>
+    <p class="muted">Створи власний опис. Не копіюй готовий приклад — сформулюй ідею самостійно.</p>
+
+    <label for="obj">1. Об'єкт — що має бути на зображенні?</label>
+    <input id="obj" placeholder="Наприклад: старовинний годинник">
+
+    <label for="scene">2. Дія або оточення — що відбувається?</label>
+    <textarea id="scene" placeholder="Опиши місце, дію, деталі навколо об'єкта..."></textarea>
+
+    <label for="style">3. Стиль зображення</label>
+    <select id="style">
+        <option value="">Обери стиль</option>
+        <option>Фотореалізм</option>
+        <option>Цифровий живопис</option>
+        <option>Акварель</option>
+        <option>Олійний живопис</option>
+        <option>3D-ілюстрація</option>
+        <option>Кіберпанк</option>
+        <option>Ретро 80-х</option>
+        <option>Мінімалізм</option>
+        <option>Власний стиль, описаний у тексті</option>
+    </select>
+
+    <label for="light">4. Освітлення та ракурс</label>
+    <textarea id="light" placeholder="Наприклад: м'яке бокове світло, крупний план..."></textarea>
+
+    <button class="btn" onclick="buildPrompt()">Сформувати мій промпт</button>
+    <button class="btn secondary" onclick="clearPrompt()">Очистити</button>
+    <div class="result" id="promptResult">Тут з'явиться твій промпт.</div>
+    <button class="btn green" onclick="copyPrompt()">Копіювати промпт</button>
+    <div id="promptStatus" class="small"></div>
+</div>
+
+<div class="highlight">
+    <b>Порада:</b> слова на кшталт <code>photorealistic</code>, <code>cinematic</code>, <code>watercolor</code>, <code>oil painting</code> можуть допомогти точніше описати бажаний вигляд. Але самі по собі вони не гарантують якісний результат.
+</div>
+</section>
+
+<!-- 3 -->
+<section class="section" id="experiment">
+<div class="section-head">
+    <div class="section-num">03</div>
+    <div><h2>Експеримент «Що змінилося?»</h2><div class="muted">Один задум — різні результати</div></div>
+</div>
+
+<div class="card">
+    <p>Уяви, що ти створюєш зображення одного й того самого об'єкта. Змінюється лише один параметр. Спробуй передбачити, що відбудеться.</p>
+    <div class="grid2">
+        <div class="compare-item">
+            <span class="tag">ВАРІАНТ А</span>
+            <h3>Освітлення</h3>
+            <p>М'яке ранкове світло.</p>
+            <div style="font-size:36px">🌅</div>
+        </div>
+        <div class="compare-item">
+            <span class="tag">ВАРІАНТ Б</span>
+            <h3>Освітлення</h3>
+            <p>Контрастне нічне освітлення.</p>
+            <div style="font-size:36px">🌙</div>
+        </div>
+    </div>
+    <label>Що найімовірніше зміниться?</label>
+    <button class="option" onclick="experimentAnswer(0)">Зміниться лише розмір зображення.</button>
+    <button class="option" onclick="experimentAnswer(1)">Зміняться атмосфера, кольори та тіні.</button>
+    <button class="option" onclick="experimentAnswer(2)">Об'єкт обов'язково зникне.</button>
+    <div id="experimentFeedback" class="feedback"></div>
+</div>
+
+<div class="card">
+    <h3>Самостійний експеримент</h3>
+    <p class="muted">Згенеруй два зображення в одному сервісі. Намагайся змінити тільки один параметр.</p>
+    <label for="experimentObject">Твій незмінний об'єкт або сюжет</label>
+    <input id="experimentObject" placeholder="Напиши, що зображуватимеш">
+
+    <label for="parameter">Який параметр порівнюватимеш?</label>
+    <select id="parameter">
+        <option value="">Обери параметр</option>
+        <option>Освітлення</option>
+        <option>Ракурс</option>
+        <option>Художній стиль</option>
+        <option>Оточення</option>
+        <option>Рівень деталізації</option>
+    </select>
+
+    <label for="variantA">Варіант А</label>
+    <input id="variantA" placeholder="Перше значення параметра">
+
+    <label for="variantB">Варіант Б</label>
+    <input id="variantB" placeholder="Друге значення параметра">
+
+    <button class="btn" onclick="makeExperiment()">Підготувати план порівняння</button>
+    <div class="result" id="experimentPlan">Тут з'явиться план експерименту.</div>
+    <button class="btn green" onclick="copyExperiment()">Копіювати план</button>
+</div>
+
+<div class="card">
+    <h3>Зафіксуй результати</h3>
+    <p class="muted">Після генерації завантаж два зображення. Вони залишаються лише у твоєму браузері.</p>
+    <div class="grid2">
+        <div>
+            <label>Зображення А</label>
+            <div class="upload-box">
+                <input type="file" accept="image/*" onchange="previewFile(this,'previewA')">
+                <img id="previewA" class="preview" style="display:none">
+            </div>
+        </div>
+        <div>
+            <label>Зображення Б</label>
+            <div class="upload-box">
+                <input type="file" accept="image/*" onchange="previewFile(this,'previewB')">
+                <img id="previewB" class="preview" style="display:none">
+            </div>
+        </div>
+    </div>
+    <label for="compareNote">Що змінилося між результатами?</label>
+    <textarea id="compareNote" placeholder="Опиши відмінності: кольори, композиція, світло, деталі, відповідність задуму..."></textarea>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="section" id="sketch">
+<div class="section-head">
+    <div class="section-num">04</div>
+    <div><h2>Sketch to Image: ескіз оживає</h2><div class="muted">Перетвори власний малюнок на цифрове зображення</div></div>
+</div>
+
+<div class="card">
+    <p>Для цієї роботи не потрібно бути художником. Намалюй простий ескіз: будинок, кімнату, транспорт, персонажа або будь-який предмет.</p>
+    <div class="grid3">
+        <div class="step"><strong>1. СТВОРИ</strong><div style="font-size:30px">✏️</div><p class="small">Намалюй ескіз на папері або в графічному редакторі.</p></div>
+        <div class="step"><strong>2. ЗАВАНТАЖ</strong><div style="font-size:30px">📷</div><p class="small">Сфотографуй або збережи малюнок і завантаж у сервіс.</p></div>
+        <div class="step"><strong>3. ПЕРЕТВОРИ</strong><div style="font-size:30px">✨</div><p class="small">Задай опис і отримай нову версію ескізу.</p></div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Завантаж свій ескіз</h3>
+    <div class="upload-box">
+        <input type="file" accept="image/*" onchange="previewFile(this,'sketchPreview')">
+        <p class="small">Вибери фотографію або файл зі своїм малюнком.</p>
+        <img id="sketchPreview" class="preview" style="display:none">
+    </div>
+    <div class="highlight">
+        <b>Важливо:</b> попередній перегляд тут не перетворює малюнок на готове зображення. Для генерації потрібно завантажити ескіз у сервіс, який підтримує Sketch to Image або Image-to-Image.
+    </div>
+</div>
+
+<div class="card">
+    <h3>План трьох ітерацій</h3>
+    <p class="muted">Не змінюй усе одночасно. Кожна ітерація має перевіряти окрему ідею.</p>
+    <div class="grid3">
+        <div class="step">
+            <strong>ІТЕРАЦІЯ 1</strong>
+            <label for="iteration1">Який стиль перевіриш?</label>
+            <input id="iteration1" placeholder="Наприклад, фотореалізм">
+        </div>
+        <div class="step">
+            <strong>ІТЕРАЦІЯ 2</strong>
+            <label for="iteration2">Що зміниш?</label>
+            <input id="iteration2" placeholder="Наприклад, освітлення">
+        </div>
+        <div class="step">
+            <strong>ІТЕРАЦІЯ 3</strong>
+            <label for="iteration3">Що вдосконалиш?</label>
+            <input id="iteration3" placeholder="Наприклад, деталі фону">
+        </div>
+    </div>
+    <button class="btn" onclick="makeIterations()">Сформувати план</button>
+    <div class="result" id="iterationResult">Тут з'явиться план трьох ітерацій.</div>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="section" id="editing">
+<div class="section-head">
+    <div class="section-num">05</div>
+    <div><h2>Майстерня редагування</h2><div class="muted">Не завжди потрібно генерувати картинку з нуля</div></div>
+</div>
+
+<div class="card">
+    <h3>Який інструмент обрати?</h3>
+    <p class="muted">Прочитай ситуацію та обери відповідну функцію.</p>
+    <div id="toolTask" class="card-inner">
+        <div class="tag">ЗАВДАННЯ 1 / 5</div>
+        <h3 id="toolQuestion">Ти хочеш використати персонажа на плакаті, але навколо нього білий фон. Що зробити?</h3>
+        <div id="toolOptions"></div>
+        <div id="toolFeedback" class="feedback"></div>
+        <button class="btn" id="toolNext" onclick="nextTool()" disabled>Наступна ситуація →</button>
+    </div>
+    <div class="progress" style="margin-top:15px"><div id="toolProgress"></div></div>
+    <p class="small" id="toolScore">Правильних відповідей: 0</p>
+</div>
+
+<div class="card">
+    <h3>Швидкий довідник</h3>
+    <div class="grid2">
+        <div class="step"><strong>UPSCALE</strong><h3>Збільшити якість</h3><p class="small">Підвищення роздільної здатності та деталізації зображення.</p></div>
+        <div class="step"><strong>REMOVE BACKGROUND</strong><h3>Прибрати фон</h3><p class="small">Відокремлення об'єкта від фону.</p></div>
+        <div class="step"><strong>EDIT IN CANVAS</strong><h3>Змінити частину</h3><p class="small">Редагування окремих ділянок або елементів зображення.</p></div>
+        <div class="step"><strong>IMAGE TO VIDEO</strong><h3>Оживити картинку</h3><p class="small">Створення короткого відео на основі статичного зображення. Детальніше — в окремому уроці.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="section" id="ethics">
+<div class="section-head">
+    <div class="section-num">06</div>
+    <div><h2>Етичний детектив</h2><div class="muted">Коли потрібно повідомляти про використання ШІ?</div></div>
+</div>
+
+<div class="card">
+    <p>Зображення, створене штучним інтелектом, може виглядати як справжня фотографія. Але глядач має розуміти, що саме він бачить.</p>
+    <div class="highlight">
+        <b>Головне правило:</b> не видавай згенероване зображення за справжню фотографію чи власноруч намальовану роботу, якщо це може ввести інших в оману. Дотримуйся правил конкурсу або платформи.
+    </div>
+    <h3>Розглянь ситуації</h3>
+    <div id="ethicsScenario" class="card-inner">
+        <div class="tag">СИТУАЦІЯ 1 / 4</div>
+        <h3 id="ethicsQuestion"></h3>
+        <div id="ethicsOptions"></div>
+        <div id="ethicsFeedback" class="feedback"></div>
+        <button class="btn" id="ethicsNext" onclick="nextEthics()" disabled>Наступна ситуація →</button>
+    </div>
+    <div class="progress" style="margin-top:15px"><div id="ethicsProgress"></div></div>
+    <p class="small" id="ethicsScore">Правильних рішень: 0</p>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="section" id="project">
+<div class="section-head">
+    <div class="section-num">07</div>
+    <div><h2>Підсумкова лабораторна</h2><div class="muted">Створи власне зображення та доведи, що керуєш процесом</div></div>
+</div>
+
+<div class="card">
+    <div class="tag">ПРАКТИЧНА РОБОТА</div>
+    <h3>«Від задуму до візуального результату»</h3>
+    <p>Створи зображення на тему, яку обереш самостійно. Це може бути обкладинка музичного треку, афіша події, фантастичний пейзаж, дизайн кімнати, персонаж гри або ілюстрація до власної історії.</p>
+
+    <h3 style="margin-top:20px">Етапи роботи</h3>
+    <div class="checkrow"><input type="checkbox" id="task1"><label for="task1">1. Обрав тему та сформулював власну ідею.</label></div>
+    <div class="checkrow"><input type="checkbox" id="task2"><label for="task2">2. Створив перший промпт і згенерував зображення.</label></div>
+    <div class="checkrow"><input type="checkbox" id="task3"><label for="task3">3. Змінив параметри та отримав ще два варіанти.</label></div>
+    <div class="checkrow"><input type="checkbox" id="task4"><label for="task4">4. Порівняв результати й обрав найкращий.</label></div>
+    <div class="checkrow"><input type="checkbox" id="task5"><label for="task5">5. За потреби відредагував зображення.</label></div>
+    <div class="checkrow"><input type="checkbox" id="task6"><label for="task6">6. Зберіг результати та підготував короткий опис роботи.</label></div>
+    <div class="checkrow"><input type="checkbox" id="task7"><label for="task7">7. Зазначив, що зображення створене за допомогою ШІ.</label></div>
+
+    <div class="progress" style="margin:18px 0"><div id="taskProgress"></div></div>
+    <p class="small" id="taskProgressText">Виконано: 0 із 7</p>
+</div>
+
+<div class="card">
+    <h3>Паспорт твого зображення</h3>
+    <p class="muted">Заповни коротку інформацію про свій результат.</p>
+    <label for="workName">Назва роботи</label>
+    <input id="workName" placeholder="Назва твого зображення">
+    <label for="workIdea">Ідея та задум</label>
+    <textarea id="workIdea" placeholder="Що ти хотів зобразити і чому?"></textarea>
+    <label for="workService">Який сервіс використовував?</label>
+    <input id="workService" placeholder="ChatGPT, Leonardo, Gemini тощо">
+    <label for="workChanges">Що змінив під час експериментів?</label>
+    <textarea id="workChanges" placeholder="Які параметри змінював? Який результат виявився найкращим?"></textarea>
+    <label for="workResult">Чому обрав саме цей результат?</label>
+    <textarea id="workResult" placeholder="Поясни, наскільки він відповідає твоєму задуму."></textarea>
+    <button class="btn" onclick="makePassport()">Сформувати паспорт роботи</button>
+    <div class="result" id="passportResult">Тут з'явиться паспорт твоєї роботи.</div>
+    <button class="btn green" onclick="copyPassport()">Копіювати паспорт</button>
+    <button class="btn secondary" onclick="downloadPassport()">Завантажити TXT</button>
+</div>
+
+<div class="highlight">
+    <b>Як подати роботу:</b> збережи в Google Drive створене зображення, початковий задум, промпт і результати експериментів. Додай паспорт роботи. Надішли посилання в Google Classroom та перевір, чи вчитель має доступ до файлів.
+</div>
+</section>
+
+<!-- 8 -->
+<section class="section" id="quiz">
+<div class="section-head">
+    <div class="section-num">08</div>
+    <div><h2>Перевір себе</h2><div class="muted">П'ять запитань за матеріалом уроку</div></div>
+</div>
+
+<div class="card">
+    <div class="progress"><div id="quizProgress"></div></div>
+    <p class="small" id="quizCounter">Запитання 1 із 5</p>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizOptions"></div>
+    <div id="quizFeedback" class="feedback"></div>
+    <button class="btn" id="quizNext" onclick="nextQuiz()" disabled>Наступне запитання →</button>
+    <div id="quizFinal" style="display:none;margin-top:20px">
+        <h2 id="quizResult"></h2>
+        <p id="quizAdvice"></p>
+        <button class="btn" onclick="restartQuiz()">Пройти ще раз</button>
+    </div>
+</div>
+</section>
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+<footer>Ліцей імені Олександра Цинкаловського · Штучний інтелект і суспільство</footer>
+</div>
+
+<script>
+// --------------------------------------------------
+// 1. ДИФУЗІЙНА МОДЕЛЬ
+// --------------------------------------------------
+const diffCorrect=[
+    'Цифровий шум',
+    'Поступове очищення шуму',
+    'Формування об’єктів',
+    'Готове зображення'
+];
+let diffSelected=[];
+
+function addDiff(value){
+    if(diffSelected.length>=4 || diffSelected.includes(value))return;
+    diffSelected.push(value);
+    renderDiff();
+}
+function renderDiff(){
+    document.getElementById('diffSequence').textContent=
+        diffSelected.length
+        ? diffSelected.map((v,i)=>(i+1)+'. '+v).join('\n')
+        : "Твоя послідовність з'явиться тут.";
+}
+function checkDiff(){
+    const ok=diffSelected.length===4 &&
+        diffSelected.every((v,i)=>v===diffCorrect[i]);
+    document.getElementById('diffFeedback').textContent=ok
+        ?'✓ Правильно! Ти відновив послідовність.'
+        :'Поки що не зовсім. Згадай: спочатку шум, а в кінці готове зображення.';
+    document.getElementById('diffFeedback').style.color=ok?'#4ade80':'#facc15';
+}
+function resetDiff(){
+    diffSelected=[];
+    renderDiff();
+    document.getElementById('diffFeedback').textContent='';
+}
+
+// --------------------------------------------------
+// 2. КОНСТРУКТОР ВІЗУАЛЬНОГО ПРОМПТУ
+// --------------------------------------------------
+let currentPrompt='';
+
+function buildPrompt(){
+    const obj=document.getElementById('obj').value.trim();
+    const scene=document.getElementById('scene').value.trim();
+    const style=document.getElementById('style').value;
+    const light=document.getElementById('light').value.trim();
+
+    if(!obj||!scene||!style||!light){
+        document.getElementById('promptStatus').textContent=
+            'Заповни всі чотири складові.';
+        return;
+    }
+    currentPrompt=`${obj}. ${scene}. Стиль: ${style}. Освітлення та ракурс: ${light}.`;
+    document.getElementById('promptResult').textContent=currentPrompt;
+    document.getElementById('promptStatus').textContent='Промпт сформовано. Перевір його перед використанням.';
+}
+function clearPrompt(){
+    ['obj','scene','style','light'].forEach(id=>document.getElementById(id).value='');
+    currentPrompt='';
+    document.getElementById('promptResult').textContent='Тут з’явиться твій промпт.';
+    document.getElementById('promptStatus').textContent='';
+}
+async function copyText(text){
+    if(!text)return;
+    try{
+        await navigator.clipboard.writeText(text);
+        return true;
+    }catch(e){
+        const area=document.createElement('textarea');
+        area.value=text;
+        document.body.appendChild(area);
+        area.select();
+        const ok=document.execCommand('copy');
+        area.remove();
+        return ok;
+    }
+}
+async function copyPrompt(){
+    if(!currentPrompt){buildPrompt();if(!currentPrompt)return;}
+    const ok=await copyText(currentPrompt);
+    document.getElementById('promptStatus').textContent=
+        ok?'Скопійовано! Можеш вставити опис у генератор зображень.':'Не вдалося скопіювати.';
+}
+
+// --------------------------------------------------
+// 3. ЕКСПЕРИМЕНТ
+// --------------------------------------------------
+function experimentAnswer(n){
+    const f=document.getElementById('experimentFeedback');
+    if(n===1){
+        f.textContent='✓ Правильно! Освітлення впливає на атмосферу, кольори, контраст і тіні.';
+        f.style.color='#4ade80';
+    }else{
+        f.textContent='Не зовсім. Подумай, як ранкове та нічне світло змінюють вигляд тієї самої сцени.';
+        f.style.color='#facc15';
+    }
+}
+let experimentText='';
+function makeExperiment(){
+    const obj=document.getElementById('experimentObject').value.trim();
+    const par=document.getElementById('parameter').value;
+    const a=document.getElementById('variantA').value.trim();
+    const b=document.getElementById('variantB').value.trim();
+    if(!obj||!par||!a||!b){
+        document.getElementById('experimentPlan').textContent='Заповни всі поля.';
+        return;
+    }
+    experimentText=`МІЙ ЕКСПЕРИМЕНТ\n\nОб'єкт: ${obj}\nПараметр для порівняння: ${par}\n\nВаріант А: ${a}\nВаріант Б: ${b}\n\nУмови: в обох генераціях залишаю незмінними об'єкт, основний сюжет та інші параметри. Змінюю лише ${par.toLowerCase()}.\n\nПісля генерації порівнюю композицію, кольори, деталі, атмосферу та відповідність початковому задуму.`;
+    document.getElementById('experimentPlan').textContent=experimentText;
+}
+function copyExperiment(){copyText(experimentText);}
+
+function previewFile(input,id){
+    const file=input.files && input.files[0];
+    if(!file)return;
+    if(!file.type.startsWith('image/'))return;
+    const reader=new FileReader();
+    reader.onload=e=>{
+        const img=document.getElementById(id);
+        img.src=e.target.result;
+        img.style.display='block';
+    };
+    reader.readAsDataURL(file);
+}
+
+// --------------------------------------------------
+// 4. SKETCH TO IMAGE
+// --------------------------------------------------
+let iterationText='';
+function makeIterations(){
+    const a=document.getElementById('iteration1').value.trim();
+    const b=document.getElementById('iteration2').value.trim();
+    const c=document.getElementById('iteration3').value.trim();
+    if(!a||!b||!c){
+        document.getElementById('iterationResult').textContent='Заповни всі три етапи.';
+        return;
+    }
+    iterationText=`ПЛАН РОБОТИ З ЕСКІЗОМ\n\n1. Перша генерація: перевіряю стиль — ${a}.\n2. Друга генерація: змінюю параметр — ${b}.\n3. Третя генерація: вдосконалюю — ${c}.\n\nПісля кожної генерації порівнюю результат з оригінальним ескізом. Фіксую, які елементи збережено, а які змінилися.`;
+    document.getElementById('iterationResult').textContent=iterationText;
+}
+
+// --------------------------------------------------
+// 5. МАЙСТЕРНЯ РЕДАГУВАННЯ
+// --------------------------------------------------
+const toolQuestions=[
+    {
+        q:'Ти хочеш використати персонажа на плакаті, але навколо нього білий фон. Що зробити?',
+        a:['Upscale','Remove Background','Image to Video'],
+        c:1,
+        e:'Remove Background відокремлює об’єкт від фону.'
+    },
+    {
+        q:'Маленьке зображення потрібно підготувати для великого друкованого плаката.',
+        a:['Edit in Canvas','Remove Background','Upscale'],
+        c:2,
+        e:'Upscale допомагає збільшити роздільну здатність і деталізацію.'
+    },
+    {
+        q:'На зображенні є зайвий предмет. Ти хочеш змінити лише цю частину.',
+        a:['Edit in Canvas','Upscale','Image to Video'],
+        c:0,
+        e:'Редагування в Canvas дозволяє змінювати окремі ділянки зображення.'
+    },
+    {
+        q:'Ти маєш готову ілюстрацію та хочеш зробити з неї короткий ролик.',
+        a:['Remove Background','Image to Video','Upscale'],
+        c:1,
+        e:'Image to Video створює рух на основі статичного зображення.'
+    },
+    {
+        q:'Зображення має низьку роздільну здатність і виглядає нечітким.',
+        a:['Upscale','Remove Background','Edit in Canvas'],
+        c:0,
+        e:'Upscale може підвищити роздільну здатність і покращити вигляд деталей.'
+    }
+];
+let toolIndex=0,toolScore=0,toolAnswered=false;
+function renderTool(){
+    const t=toolQuestions[toolIndex];
+    document.getElementById('toolQuestion').textContent=t.q;
+    document.getElementById('toolOptions').innerHTML='';
+    document.getElementById('toolFeedback').textContent='';
+    document.getElementById('toolNext').disabled=true;
+    toolAnswered=false;
+    t.a.forEach((v,i)=>{
+        const b=document.createElement('button');
+        b.className='option';
+        b.textContent=v;
+        b.onclick=()=>answerTool(i,b);
+        document.getElementById('toolOptions').appendChild(b);
+    });
+    document.getElementById('toolTask').querySelector('.tag').textContent=
+        `ЗАВДАННЯ ${toolIndex+1} / ${toolQuestions.length}`;
+    document.getElementById('toolProgress').style.width=
+        (toolIndex/toolQuestions.length*100)+'%';
+}
+function answerTool(i,button){
+    if(toolAnswered)return;
+    toolAnswered=true;
+    const t=toolQuestions[toolIndex];
+    const buttons=document.querySelectorAll('#toolOptions button');
+    buttons.forEach((b,j)=>{
+        b.disabled=true;
+        if(j===t.c)b.classList.add('correct');
+    });
+    if(i===t.c){
+        toolScore++;
+        document.getElementById('toolFeedback').textContent='✓ Правильно! '+t.e;
+        document.getElementById('toolFeedback').style.color='#4ade80';
+    }else{
+        button.classList.add('wrong');
+        document.getElementById('toolFeedback').textContent='Не зовсім. '+t.e;
+        document.getElementById('toolFeedback').style.color='#facc15';
+    }
+    document.getElementById('toolScore').textContent=
+        `Правильних відповідей: ${toolScore} із ${toolQuestions.length}`;
+    document.getElementById('toolNext').disabled=false;
+}
+function nextTool(){
+    if(toolIndex<toolQuestions.length-1){toolIndex++;renderTool();}
+    else{
+        document.getElementById('toolQuestion').textContent=
+            `Майстерню завершено! Результат: ${toolScore} із ${toolQuestions.length}.`;
+        document.getElementById('toolOptions').innerHTML='';
+        document.getElementById('toolFeedback').textContent=
+            toolScore===5?'Чудово! Ти правильно обираєш інструменти.':'Переглянь довідник і спробуй ще раз.';
+        document.getElementById('toolNext').textContent='Пройти ще раз';
+        document.getElementById('toolNext').disabled=false;
+        document.getElementById('toolNext').onclick=()=>{
+            toolIndex=0;toolScore=0;
+            document.getElementById('toolNext').textContent='Наступна ситуація →';
+            document.getElementById('toolNext').onclick=nextTool;
+            document.getElementById('toolScore').textContent='Правильних відповідей: 0';
+            renderTool();
+        };
+        document.getElementById('toolProgress').style.width='100%';
+    }
+}
+
+// --------------------------------------------------
+// 6. ЕТИЧНИЙ ДЕТЕКТИВ
+// --------------------------------------------------
+const ethicsQuestions=[
+    {
+        q:'Ти створив ШІ-зображення для шкільного конкурсу. У правилах конкурсу вимагають вказати спосіб створення. Що робити?',
+        a:['Не говорити про ШІ','Зазначити, що зображення створене за допомогою ШІ','Сказати, що намалював сам'],
+        c:1,
+        e:'Потрібно дотримуватися правил конкурсу та чесно вказувати спосіб створення.'
+    },
+    {
+        q:'Ти згенерував реалістичну фотографію вигаданої події. Хочеш опублікувати її як справжній новинний кадр.',
+        a:['Опублікувати без пояснення','Додати пояснення, що це згенерована ілюстрація','Змінити дату на фотографії'],
+        c:1,
+        e:'Не можна вводити аудиторію в оману. Потрібно чітко позначити вигадане зображення.'
+    },
+    {
+        q:'Ти використав зображення від ШІ у презентації. Як правильно його представити?',
+        a:['Вказати, що ілюстрацію створено за допомогою ШІ','Назвати його фотографією з власного архіву','Приховати інформацію про походження'],
+        c:0,
+        e:'Прозорість допомагає аудиторії розуміти походження матеріалу.'
+    },
+    {
+        q:'Ти хочеш використати у своїй роботі зображення відомого персонажа або логотип бренду.',
+        a:['Не перевіряти жодних правил','Перевірити умови використання та права на матеріал','Вважати, що все створене ШІ можна використовувати без обмежень'],
+        c:1,
+        e:'Генерація за допомогою ШІ не скасовує авторських прав, правил платформ та інших обмежень.'
+    }
+];
+let ethicsIndex=0,ethicsScore=0,ethicsAnswered=false;
+function renderEthics(){
+    const t=ethicsQuestions[ethicsIndex];
+    document.getElementById('ethicsQuestion').textContent=t.q;
+    document.getElementById('ethicsOptions').innerHTML='';
+    document.getElementById('ethicsFeedback').textContent='';
+    document.getElementById('ethicsNext').disabled=true;
+    ethicsAnswered=false;
+    t.a.forEach((v,i)=>{
+        const b=document.createElement('button');
+        b.className='option';b.textContent=v;
+        b.onclick=()=>answerEthics(i,b);
+        document.getElementById('ethicsOptions').appendChild(b);
+    });
+    document.getElementById('ethicsScenario').querySelector('.tag').textContent=
+        `СИТУАЦІЯ ${ethicsIndex+1} / ${ethicsQuestions.length}`;
+    document.getElementById('ethicsProgress').style.width=
+        (ethicsIndex/ethicsQuestions.length*100)+'%';
+}
+function answerEthics(i,button){
+    if(ethicsAnswered)return;
+    ethicsAnswered=true;
+    const t=ethicsQuestions[ethicsIndex];
+    const buttons=document.querySelectorAll('#ethicsOptions button');
+    buttons.forEach((b,j)=>{
+        b.disabled=true;
+        if(j===t.c)b.classList.add('correct');
+    });
+    if(i===t.c){
+        ethicsScore++;
+        document.getElementById('ethicsFeedback').textContent='✓ Правильне рішення. '+t.e;
+        document.getElementById('ethicsFeedback').style.color='#4ade80';
+    }else{
+        button.classList.add('wrong');
+        document.getElementById('ethicsFeedback').textContent=t.e;
+        document.getElementById('ethicsFeedback').style.color='#facc15';
+    }
+    document.getElementById('ethicsScore').textContent=
+        `Правильних рішень: ${ethicsScore} із ${ethicsQuestions.length}`;
+    document.getElementById('ethicsNext').disabled=false;
+}
+function nextEthics(){
+    if(ethicsIndex<ethicsQuestions.length-1){ethicsIndex++;renderEthics();}
+    else{
+        document.getElementById('ethicsQuestion').textContent=
+            `Розслідування завершено! Результат: ${ethicsScore} із ${ethicsQuestions.length}.`;
+        document.getElementById('ethicsOptions').innerHTML='';
+        document.getElementById('ethicsFeedback').textContent=
+            'Пам’ятай: чесність, прозорість і повага до авторства — основа відповідального використання ШІ.';
+        document.getElementById('ethicsNext').textContent='Пройти ще раз';
+        document.getElementById('ethicsNext').disabled=false;
+        document.getElementById('ethicsNext').onclick=()=>{
+            ethicsIndex=0;ethicsScore=0;
+            document.getElementById('ethicsNext').textContent='Наступна ситуація →';
+            document.getElementById('ethicsNext').onclick=nextEthics;
+            document.getElementById('ethicsScore').textContent='Правильних рішень: 0';
+            renderEthics();
+        };
+        document.getElementById('ethicsProgress').style.width='100%';
+    }
+}
+
+// --------------------------------------------------
+// 7. ПРАКТИЧНА РОБОТА
+// --------------------------------------------------
+const taskChecks=document.querySelectorAll('#project input[type="checkbox"]');
+taskChecks.forEach(c=>c.addEventListener('change',updateTaskProgress));
+function updateTaskProgress(){
+    const done=[...taskChecks].filter(c=>c.checked).length;
+    document.getElementById('taskProgress').style.width=(done/7*100)+'%';
+    document.getElementById('taskProgressText').textContent=`Виконано: ${done} із 7`;
+}
+let passportText='';
+function makePassport(){
+    const name=document.getElementById('workName').value.trim();
+    const idea=document.getElementById('workIdea').value.trim();
+    const service=document.getElementById('workService').value.trim();
+    const changes=document.getElementById('workChanges').value.trim();
+    const result=document.getElementById('workResult').value.trim();
+    if(!name||!idea||!service||!changes||!result){
+        document.getElementById('passportResult').textContent='Заповни всі поля паспорта роботи.';
+        return;
+    }
+    passportText=`ПАСПОРТ ВІЗУАЛЬНОЇ РОБОТИ\n\nНазва: ${name}\n\nІдея та задум:\n${idea}\n\nВикористаний сервіс:\n${service}\n\nЗміни під час експериментів:\n${changes}\n\nОбґрунтування вибору результату:\n${result}\n\nПримітка: зображення створене за допомогою штучного інтелекту.`;
+    document.getElementById('passportResult').textContent=passportText;
+}
+function copyPassport(){
+    if(!passportText){makePassport();if(!passportText)return;}
+    copyText(passportText);
+}
+function downloadPassport(){
+    if(!passportText){makePassport();if(!passportText)return;}
+    const blob=new Blob([passportText],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='pasport-vizualnoi-roboty.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+// --------------------------------------------------
+// 8. КВІЗ
+// --------------------------------------------------
+const quiz=[
+    {
+        q:'З чого починає роботу дифузійна модель під час генерації зображення?',
+        a:['З пошуку готової фотографії','З цифрового шуму','З відкриття камери','З вибору випадкового сайту'],
+        c:1,
+        e:'Дифузійна модель поступово прибирає шум і формує зображення.'
+    },
+    {
+        q:'Який набір містить чотири основні складові візуального промпту?',
+        a:['Колір, форма, розмір, жанр','Об’єкт, дія/оточення, стиль, освітлення/ракурс','Тема, жанр, епоха, деталь','Формат, роздільність, файл, колір'],
+        c:1,
+        e:'Саме ці чотири складові допомагають описати бажаний візуальний результат.'
+    },
+    {
+        q:'Яка функція допомагає прибрати фон навколо об’єкта?',
+        a:['Upscale','Image to Video','Remove Background','Color Picker'],
+        c:2,
+        e:'Remove Background відокремлює об’єкт від фону.'
+    },
+    {
+        q:'Що потрібно зробити, якщо публікуєш зображення, створене ШІ?',
+        a:['Видати його за справжню фотографію','Зазначити використання ШІ, якщо це потрібно за правилами або щоб не вводити в оману','Не повідомляти нікому'],
+        c:1,
+        e:'Прозорість щодо походження зображення — важливе правило відповідального використання ШІ.'
+    },
+    {
+        q:'Що найкраще допомагає зрозуміти вплив конкретного параметра на результат?',
+        a:['Змінити всі параметри одночасно','Згенерувати лише одну картинку','Змінити один параметр і порівняти два результати','Використати найдовший промпт'],
+        c:2,
+        e:'Контрольований експеримент дозволяє побачити вплив саме того параметра, який ти змінив.'
+    }
+];
+let quizIndex=0,quizScore=0,quizAnswered=false;
+function renderQuiz(){
+    const q=quiz[quizIndex];
+    document.getElementById('quizQuestion').textContent=q.q;
+    document.getElementById('quizCounter').textContent=
+        `Запитання ${quizIndex+1} із ${quiz.length}`;
+    document.getElementById('quizOptions').innerHTML='';
+    document.getElementById('quizFeedback').textContent='';
+    document.getElementById('quizNext').disabled=true;
+    document.getElementById('quizNext').style.display='inline-block';
+    document.getElementById('quizFinal').style.display='none';
+    quizAnswered=false;
+    q.a.forEach((v,i)=>{
+        const b=document.createElement('button');
+        b.className='option';b.textContent=v;
+        b.onclick=()=>answerQuiz(i,b);
+        document.getElementById('quizOptions').appendChild(b);
+    });
+    document.getElementById('quizProgress').style.width=
+        (quizIndex/quiz.length*100)+'%';
+}
+function answerQuiz(i,button){
+    if(quizAnswered)return;
+    quizAnswered=true;
+    const q=quiz[quizIndex];
+    const buttons=document.querySelectorAll('#quizOptions button');
+    buttons.forEach((b,j)=>{
+        b.disabled=true;
+        if(j===q.c)b.classList.add('correct');
+    });
+    if(i===q.c){
+        quizScore++;
+        document.getElementById('quizFeedback').textContent='✓ Правильно! '+q.e;
+        document.getElementById('quizFeedback').style.color='#4ade80';
+    }else{
+        button.classList.add('wrong');
+        document.getElementById('quizFeedback').textContent='Не зовсім. '+q.e;
+        document.getElementById('quizFeedback').style.color='#facc15';
+    }
+    document.getElementById('quizNext').disabled=false;
+    document.getElementById('quizNext').textContent=
+        quizIndex===quiz.length-1?'Показати результат':'Наступне запитання →';
+}
+function nextQuiz(){
+    if(quizIndex<quiz.length-1){quizIndex++;renderQuiz();}
+    else{
+        document.getElementById('quizQuestion').textContent='Квіз завершено!';
+        document.getElementById('quizOptions').innerHTML='';
+        document.getElementById('quizFeedback').textContent='';
+        document.getElementById('quizNext').style.display='none';
+        document.getElementById('quizProgress').style.width='100%';
+        document.getElementById('quizFinal').style.display='block';
+        document.getElementById('quizResult').textContent=`Твій результат: ${quizScore} / ${quiz.length}`;
+        document.getElementById('quizAdvice').textContent=
+            quizScore===5?'Чудово! Ти добре засвоїв матеріал уроку.':
+            quizScore>=3?'Непогано! Переглянь пояснення до помилкових відповідей.':
+            'Раджу ще раз опрацювати матеріал і пройти квіз повторно.';
+    }
+}
+function restartQuiz(){
+    quizIndex=0;quizScore=0;renderQuiz();
+}
+
+// --------------------------------------------------
+// ІНІЦІАЛІЗАЦІЯ
+// --------------------------------------------------
+renderDiff();
+renderTool();
+renderEthics();
+renderQuiz();
+updateTaskProgress();
+</script>
+</body>
+</html>
