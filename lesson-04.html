@@ -5,746 +5,1087 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Урок 4 | ШІ як твій персональний редактор</title>
+
 <style>
 :root{
- --bg:#071225;--card:#102543;--card2:#142d4d;--border:#29476b;
- --blue:#3b82f6;--cyan:#38bdf8;--yellow:#facc15;
- --text:#f1f5f9;--muted:#b5c7dc;--green:#4ade80;--red:#fb7185;
+    --bg:#071225;
+    --card:#102543;
+    --card2:#142f50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --yellow:#facc15;
+    --text:#e5eefb;
+    --muted:#a9bdd5;
+    --green:#34d399;
+    --red:#fb7185;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,Helvetica,sans-serif;line-height:1.65;font-size:17px;
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+}
+.container{
+    width:min(1100px,92%);
+    margin:auto;
 }
 header{
- padding:55px 20px 45px;text-align:center;
- background:linear-gradient(135deg,#102d50,#071225 75%);
- border-bottom:1px solid var(--border);
+    padding:48px 0 35px;
+    background:linear-gradient(135deg,#102c50,#071225 75%);
+    border-bottom:1px solid var(--border);
 }
-header .tag{
- display:inline-block;padding:6px 15px;border-radius:30px;
- background:#1e3a5f;color:#7dd3fc;font-size:14px;font-weight:bold;
+.eyebrow{
+    color:var(--cyan);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:13px;
+    font-weight:bold;
 }
-header h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:18px auto;max-width:900px}
-header p{max-width:800px;margin:auto;color:var(--muted);font-size:19px}
-header strong{color:var(--yellow)}
+h1{
+    font-size:clamp(30px,5vw,48px);
+    line-height:1.15;
+    margin:12px 0;
+}
+.subtitle{
+    color:var(--muted);
+    font-size:18px;
+    max-width:750px;
+}
+.home-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:22px;
+    padding:10px 18px;
+    border:1px solid var(--cyan);
+    border-radius:10px;
+    color:#7dd3fc;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.2s;
+}
+.home-link:hover{
+    background:#1e3a5f;
+    color:white;
+}
 nav{
- position:sticky;top:0;z-index:10;background:#09182c;
- border-bottom:1px solid var(--border);padding:10px 15px;
- display:flex;gap:9px;overflow-x:auto;white-space:nowrap;
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#091a30ed;
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+}
+.nav-inner{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:12px 0;
 }
 nav a{
- color:var(--muted);text-decoration:none;padding:7px 12px;
- border-radius:8px;font-size:14px;
+    flex-shrink:0;
+    color:var(--muted);
+    text-decoration:none;
+    padding:8px 13px;
+    border-radius:8px;
+    font-size:14px;
 }
-nav a:hover{background:var(--card2);color:white}
-main{max-width:1100px;margin:auto;padding:25px 18px 70px}
-section{margin:35px 0;scroll-margin-top:80px}
-h2{font-size:29px;margin:0 0 9px;color:#7dd3fc}
-h3{font-size:21px;margin:0 0 10px;color:#fff}
-.subtitle{color:var(--muted);margin:0 0 20px}
+nav a:hover{
+    background:var(--card2);
+    color:white;
+}
+main{padding:30px 0 60px}
+section{margin:35px 0}
+.section-title{
+    font-size:27px;
+    margin:0 0 8px;
+}
+.section-desc{
+    color:var(--muted);
+    margin:0 0 20px;
+}
 .card{
- background:var(--card);border:1px solid var(--border);
- border-radius:16px;padding:22px;margin:15px 0;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin:16px 0;
 }
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.small-card{
- background:var(--card2);border:1px solid var(--border);
- border-radius:13px;padding:18px;
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
 }
-.small-card p{color:var(--muted);margin-bottom:0}
-.number{
- display:inline-flex;width:34px;height:34px;align-items:center;
- justify-content:center;border-radius:10px;background:#1d4ed8;
- font-weight:bold;margin-bottom:10px;
+.mini-card{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
 }
-.highlight{color:var(--yellow);font-weight:bold}
-.blue{color:#7dd3fc;font-weight:bold}
-.green{color:var(--green);font-weight:bold}
+.mini-card h3{margin:0 0 8px;color:#7dd3fc}
+.tag{
+    display:inline-block;
+    background:#1d4269;
+    color:#bae6fd;
+    padding:4px 10px;
+    border-radius:20px;
+    font-size:12px;
+    margin-bottom:8px;
+}
+.highlight{
+    color:var(--yellow);
+    font-weight:bold;
+}
 .muted{color:var(--muted)}
-.example{
- background:#071a30;border-left:4px solid var(--cyan);
- padding:14px 17px;border-radius:8px;margin:12px 0;
+button,.button{
+    border:0;
+    border-radius:9px;
+    background:var(--blue);
+    color:white;
+    padding:11px 17px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+    transition:.2s;
 }
-.pill{
- display:inline-block;padding:4px 10px;border-radius:20px;
- background:#1e3a5f;color:#93c5fd;font-size:13px;margin:3px;
+button:hover,.button:hover{filter:brightness(1.15)}
+button.secondary{
+    background:#29476b;
 }
-button{
- background:var(--blue);color:white;border:0;border-radius:9px;
- padding:11px 17px;font-size:15px;font-weight:bold;cursor:pointer;
- margin:5px 5px 5px 0;
-}
-button:hover{filter:brightness(1.15)}
-button.secondary{background:#29476b}
-button.yellow{background:#a16207;color:#fff}
-button.greenbtn{background:#15803d}
+button.success{background:#047857}
+button.warning{background:#a16207}
+button.danger{background:#9f1239}
 input,select,textarea{
- width:100%;padding:12px 14px;border-radius:9px;
- border:1px solid var(--border);background:#071a30;
- color:white;font-size:16px;margin:6px 0 13px;
- font-family:inherit;
+    width:100%;
+    background:#081a30;
+    border:1px solid var(--border);
+    border-radius:9px;
+    color:white;
+    padding:12px;
+    margin:6px 0 13px;
+    font:inherit;
 }
 textarea{min-height:110px;resize:vertical}
-label{display:block;font-weight:bold;color:#cbd5e1;margin-top:8px}
-.result{
- background:#06182b;border:1px dashed #38bdf8;
- border-radius:10px;padding:15px;margin-top:13px;
- white-space:pre-wrap;overflow-wrap:anywhere;
+label{
+    display:block;
+    font-weight:bold;
+    color:#c7dcf4;
+    margin-top:10px;
 }
-.feedback{padding:12px;border-radius:9px;margin-top:12px;display:none}
-.good{display:block;background:#123b31;color:#bbf7d0;border:1px solid #166534}
-.bad{display:block;background:#451d2b;color:#fecdd3;border:1px solid #9f1239}
-.task{border:1px solid var(--border);border-radius:13px;padding:17px;margin:12px 0;background:#0c2039}
-.task label{font-weight:normal}
-.checkline{display:flex;gap:10px;align-items:flex-start;margin:9px 0}
-.checkline input{width:auto;margin-top:6px}
-.progress-wrap{background:#071a30;border-radius:20px;height:10px;overflow:hidden;margin:12px 0}
-.progress{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.3s}
-.quiz-question{padding:18px;background:var(--card2);border-radius:12px;margin:13px 0}
-.quiz-question label{font-weight:normal;cursor:pointer}
-.quiz-question input{width:auto;margin-right:8px}
-footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--border)}
-hr{border:0;border-top:1px solid var(--border);margin:22px 0}
-.image-preview{max-width:100%;max-height:300px;border-radius:12px;display:none;margin:12px 0}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-@media(max-width:650px){
- header{padding:40px 16px}
- .two-col{grid-template-columns:1fr}
- main{padding:15px 12px 50px}
- .card{padding:17px}
- h2{font-size:25px}
+.output{
+    background:#061426;
+    border:1px dashed #39719d;
+    border-radius:10px;
+    padding:15px;
+    min-height:65px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    color:#d8edff;
+    margin:12px 0;
+}
+.feedback{
+    padding:12px;
+    border-radius:9px;
+    margin-top:12px;
+    display:none;
+}
+.feedback.good{
+    display:block;
+    background:#064e3b;
+    color:#a7f3d0;
+}
+.feedback.bad{
+    display:block;
+    background:#881337;
+    color:#fecdd3;
+}
+.progress-wrap{
+    height:9px;
+    background:#243c59;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+.progress-bar{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));
+    transition:.3s;
+}
+.choice{
+    display:block;
+    background:#0a1c33;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:12px;
+    margin:8px 0;
+    cursor:pointer;
+}
+.choice:hover{border-color:var(--cyan)}
+.choice input{
+    width:auto;
+    margin:0 8px 0 0;
+}
+hr{
+    border:0;
+    border-top:1px solid var(--border);
+    margin:25px 0;
+}
+.step{
+    border-left:3px solid var(--cyan);
+    padding:5px 0 5px 16px;
+    margin:15px 0;
+}
+.small{font-size:13px;color:var(--muted)}
+footer{
+    border-top:1px solid var(--border);
+    padding:25px 0;
+    color:var(--muted);
+    text-align:center;
+}
+.image-preview{
+    max-width:100%;
+    max-height:320px;
+    display:none;
+    border-radius:12px;
+    margin:12px 0;
+    border:1px solid var(--border);
+}
+.quiz-question{
+    background:#142f50;
+    padding:16px;
+    border-radius:12px;
+    margin:15px 0;
+}
+.quiz-question p{font-weight:bold;margin-top:0}
+@media(max-width:600px){
+    header{padding:32px 0}
+    .card{padding:16px}
+    .section-title{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <span class="tag">УРОК 04 · ПРАКТИЧНИЙ ПРАКТИКУМ</span>
- <h1>ШІ як твій <strong>персональний редактор</strong></h1>
- <p>Навчися змінювати стиль тексту, аналізувати зображення, перекладати з урахуванням культури та використовувати ШІ як мовного репетитора.</p>
+<div class="container">
+    <div class="eyebrow">Курс «Штучний інтелект і суспільство» · Урок 04</div>
+    <h1>ШІ як твій персональний редактор</h1>
+    <p class="subtitle">
+        Копірайтер, перекладач, сценарист і мовний репетитор —
+        навчися використовувати штучний інтелект для роботи з текстами,
+        зображеннями та мовами.
+    </p>
+
+    <a class="home-link"
+       href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+       ← На головну сторінку курсу
+    </a>
+</div>
 </header>
 
 <nav>
- <a href="#start">Старт</a>
- <a href="#style">Стилі</a>
- <a href="#editor">Редактор</a>
- <a href="#vision">Зображення</a>
- <a href="#translation">Переклад</a>
- <a href="#tutor">Репетитор</a>
- <a href="#practice">Практика</a>
- <a href="#quiz">Квіз</a>
+<div class="container nav-inner">
+    <a href="#tone">Стилі тексту</a>
+    <a href="#editor">Редакторська майстерня</a>
+    <a href="#vision">Computer Vision</a>
+    <a href="#culture">Переклад</a>
+    <a href="#tutor">Мовний репетитор</a>
+    <a href="#practice">Практика</a>
+    <a href="#quiz">Перевір себе</a>
+</div>
 </nav>
 
-<main>
+<main class="container">
 
-<section id="start">
- <h2>01. Що вміє персональний редактор?</h2>
- <p class="subtitle">ШІ може бути копірайтером, перекладачем, редактором, сценаристом і репетитором. Але якість результату залежить від твого запиту.</p>
+<!-- ВСТУП -->
+<section id="intro">
+    <h2 class="section-title">01. Один ШІ — багато ролей</h2>
+    <p class="section-desc">
+        Штучний інтелект може не лише відповідати на запитання.
+        Він здатний змінювати стиль тексту, допомагати з перекладом,
+        аналізувати зображення та тренувати мовні навички.
+    </p>
 
- <div class="grid">
-  <div class="small-card">
-   <div class="number">1</div>
-   <h3>Редагує тексти</h3>
-   <p>Виправляє помилки, скорочує, покращує структуру та змінює стиль.</p>
-  </div>
-  <div class="small-card">
-   <div class="number">2</div>
-   <h3>Аналізує зображення</h3>
-   <p>Розпізнає текст на фото, описує предмети та пояснює побачене.</p>
-  </div>
-  <div class="small-card">
-   <div class="number">3</div>
-   <h3>Перекладає</h3>
-   <p>Ураховує контекст, ідіоми, аудиторію та культурні особливості.</p>
-  </div>
-  <div class="small-card">
-   <div class="number">4</div>
-   <h3>Навчає</h3>
-   <p>Проводить діалоги, пояснює граматику та допомагає практикувати мову.</p>
-  </div>
- </div>
-
- <div class="card">
-  <h3>Головне правило</h3>
-  <p>Не сприймай першу відповідь ШІ як остаточний результат. Сформулюй запит, отримай відповідь, перевір її та попроси вдосконалити.</p>
-  <div class="example"><strong>Запам'ятай:</strong> ШІ — це помічник, а не автор твого мислення. Остаточне рішення завжди за тобою.</div>
- </div>
+    <div class="grid">
+        <div class="mini-card">
+            <span class="tag">ТЕКСТ</span>
+            <h3>Копірайтер</h3>
+            <p>Створює дописи, оголошення, листи та описи.</p>
+        </div>
+        <div class="mini-card">
+            <span class="tag">РЕДАГУВАННЯ</span>
+            <h3>Редактор</h3>
+            <p>Виправляє помилки, прибирає повтори, покращує структуру.</p>
+        </div>
+        <div class="mini-card">
+            <span class="tag">МОВИ</span>
+            <h3>Перекладач</h3>
+            <p>Перекладає та адаптує зміст для різних аудиторій.</p>
+        </div>
+        <div class="mini-card">
+            <span class="tag">НАВЧАННЯ</span>
+            <h3>Репетитор</h3>
+            <p>Пояснює правила, перевіряє відповіді та створює вправи.</p>
+        </div>
+    </div>
 </section>
 
-<section id="style">
- <h2>02. Майстерність стилю: одна тема — різні голоси</h2>
- <p class="subtitle">Tone of Voice — це стиль, тон і настрій повідомлення, який ти задаєш для певної аудиторії.</p>
+<!-- TONE OF VOICE -->
+<section id="tone">
+    <h2 class="section-title">02. Tone of Voice — голос тексту</h2>
+    <p class="section-desc">
+        Tone of Voice — це стиль і тон спілкування.
+        Залежно від ситуації той самий зміст можна подати по-різному.
+    </p>
 
- <div class="grid">
-  <div class="small-card"><h3>Офіційно-діловий</h3><p>Для заяв, звернень, листів адміністрації.</p></div>
-  <div class="small-card"><h3>Дружній</h3><p>Для повідомлень друзям та однокласникам.</p></div>
-  <div class="small-card"><h3>Науковий</h3><p>Для доповідей, досліджень і пояснень.</p></div>
-  <div class="small-card"><h3>Slang / Gen Z</h3><p>Для неформальних дописів і молодіжної аудиторії.</p></div>
-  <div class="small-card"><h3>Іронічний</h3><p>Для гумористичних текстів і жартів.</p></div>
-  <div class="small-card"><h3>Емпатичний</h3><p>Для підтримки, співчуття та делікатних повідомлень.</p></div>
- </div>
+    <div class="grid">
+        <div class="mini-card">
+            <h3>Офіційно-діловий</h3>
+            <p>Чітко, стримано, без зайвих емоцій.</p>
+            <p class="small">Для заяв, листів, оголошень.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Дружній</h3>
+            <p>Просто, доброзичливо, невимушено.</p>
+            <p class="small">Для спілкування та дописів.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Науковий</h3>
+            <p>Точно, логічно, з термінами та поясненнями.</p>
+            <p class="small">Для досліджень і навчальних матеріалів.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Gen Z / Slang</h3>
+            <p>Сучасна лексика, короткі фрази, невимушеність.</p>
+            <p class="small">Для молодіжного контенту.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Іронічний</h3>
+            <p>Дотепність, легкий гумор, несподівані порівняння.</p>
+            <p class="small">Для розважального контенту.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Емпатичний</h3>
+            <p>Підтримка, розуміння, уважність до почуттів.</p>
+            <p class="small">Для делікатних повідомлень.</p>
+        </div>
+    </div>
 
- <div class="card">
-  <h3>4 кроки до потрібного стилю</h3>
-  <div class="grid">
-   <div class="small-card"><span class="pill">Крок 1</span><h3>Голос</h3><p>Хто говорить і до кого звертається?</p></div>
-   <div class="small-card"><span class="pill">Крок 2</span><h3>Структура</h3><p>Список, лист, діалог, тези чи стаття?</p></div>
-   <div class="small-card"><span class="pill">Крок 3</span><h3>Настрій</h3><p>Офіційний, дружній, переконливий, іронічний?</p></div>
-   <div class="small-card"><span class="pill">Крок 4</span><h3>Удосконалення</h3><p>Скороти, уточни, додай приклади або зміни тон.</p></div>
-  </div>
- </div>
+    <div class="card">
+        <h3>Спробуй змінити голос тексту</h3>
+        <label for="toneText">Введи звичайне повідомлення</label>
+        <textarea id="toneText" placeholder="Наприклад: Завтра відбудеться зустріч учнів о 14:00."></textarea>
 
- <div class="card">
-  <h3>Перевір себе: кому адресовано повідомлення?</h3>
-  <p>«Шановні учасники! Просимо до п'ятниці заповнити форму реєстрації».</p>
-  <button onclick="styleAnswer(0)">Друзям у чаті</button>
-  <button onclick="styleAnswer(1)">Офіційне звернення</button>
-  <button onclick="styleAnswer(2)">Гумористичний допис</button>
-  <div id="styleFeedback" class="feedback"></div>
- </div>
+        <label for="toneStyle">Обери стиль</label>
+        <select id="toneStyle">
+            <option value="офіційно-діловому">Офіційно-діловий</option>
+            <option value="дружньому">Дружній</option>
+            <option value="науковому">Науковий</option>
+            <option value="сучасному молодіжному (Gen Z)">Gen Z / Slang</option>
+            <option value="іронічному">Іронічний</option>
+            <option value="емпатичному">Емпатичний</option>
+        </select>
+
+        <button onclick="makeTonePrompt()">Створити запит для ШІ</button>
+        <div class="output" id="toneOutput">Тут з'явиться сформований запит.</div>
+        <button class="secondary" onclick="copyElement('toneOutput')">Копіювати запит</button>
+    </div>
 </section>
 
+<!-- EDITOR -->
 <section id="editor">
- <h2>03. Редакторська майстерня</h2>
- <p class="subtitle">Створи запит, який допоможе ШІ відредагувати текст. Не віддавай йому все наосліп — визнач, що саме потрібно змінити.</p>
+    <h2 class="section-title">03. Редакторська майстерня</h2>
+    <p class="section-desc">
+        ШІ може зробити текст красивішим, але чи завжди він зберігає
+        початковий зміст? Перевір це на практиці.
+    </p>
 
- <div class="card">
-  <h3>Конструктор редакторського запиту</h3>
-  <label for="sourceText">Встав свій текст</label>
-  <textarea id="sourceText" placeholder="Встав сюди абзац, повідомлення або власний текст..."></textarea>
+    <div class="card">
+        <span class="tag">ЗАВДАННЯ</span>
+        <h3>Знайди проблеми в тексті</h3>
+        <p>
+            Прочитай текст. У ньому є повтори, нечіткі формулювання
+            та невдала структура.
+        </p>
+        <div class="output">
+            Наш клас класний і ми дуже хочемо зробити захід.
+            Захід буде цікавий і на заході будуть різні цікаві речі.
+            Ми хочемо запросити всіх, щоб всі прийшли і було багато людей.
+            Буде весело, тому що ми все підготуємо.
+        </div>
 
-  <div class="two-col">
-   <div>
-    <label for="editTask">Що потрібно зробити?</label>
-    <select id="editTask">
-     <option>Виправити орфографію та пунктуацію</option>
-     <option>Зробити текст коротшим</option>
-     <option>Покращити структуру та логіку</option>
-     <option>Прибрати повтори й зайві слова</option>
-     <option>Зробити текст зрозумілішим</option>
-     <option>Переписати текст у новому стилі</option>
-    </select>
-   </div>
-   <div>
-    <label for="editStyle">Бажаний стиль</label>
-    <select id="editStyle">
-     <option>Нейтральний і зрозумілий</option>
-     <option>Офіційно-діловий</option>
-     <option>Дружній і розмовний</option>
-     <option>Науковий</option>
-     <option>Емпатичний</option>
-     <option>Іронічний</option>
-    </select>
-   </div>
-  </div>
+        <label for="editorTask">Твоє завдання для ШІ</label>
+        <textarea id="editorTask" placeholder="Напиши власний запит: що саме потрібно виправити, для кого призначений текст і який результат ти хочеш отримати?"></textarea>
 
-  <label for="editAudience">Для кого цей текст?</label>
-  <input id="editAudience" placeholder="Наприклад: для учнів 10 класу">
+        <button onclick="makeEditorPrompt()">Сформувати запит</button>
+        <div class="output" id="editorOutput">Тут з'явиться твій запит.</div>
+        <button class="secondary" onclick="copyElement('editorOutput')">Копіювати</button>
+    </div>
 
-  <label for="editExtra">Додаткові побажання</label>
-  <input id="editExtra" placeholder="Наприклад: не змінюй основну думку, використовуй короткі речення">
+    <div class="card">
+        <h3>Редактор чи вигадувач?</h3>
+        <p>
+            Уяви: ти попросив ШІ скоротити текст про шкільний захід.
+            У відповідь він додав нову дату, кількість учасників
+            і назву організації, яких не було в оригіналі.
+        </p>
+        <p class="highlight">Чи можна вважати таке редагування якісним?</p>
 
-  <button onclick="makeEditPrompt()">Створити запит</button>
-  <div id="editResult" class="result" style="display:none"></div>
-  <button class="secondary" onclick="copyResult('editResult')">Копіювати запит</button>
- </div>
+        <label class="choice">
+            <input type="radio" name="editorCheck" value="yes">
+            Так, адже текст став цікавішим.
+        </label>
+        <label class="choice">
+            <input type="radio" name="editorCheck" value="no">
+            Ні, ШІ не повинен самостійно додавати неперевірені факти.
+        </label>
+        <label class="choice">
+            <input type="radio" name="editorCheck" value="maybe">
+            Можна залишити все, якщо це звучить переконливо.
+        </label>
 
- <div class="card">
-  <h3>Редактор чи вигадувач?</h3>
-  <p>ШІ може зробити текст красивішим, але водночас змінити його зміст або додати неправдиві факти.</p>
-  <p class="highlight">Твоє завдання — не просто покращити текст, а перевірити результат.</p>
-  <div class="grid">
-   <div class="small-card"><h3><span class="green">✓</span> Що перевірити</h3><p>Чи збережено головну думку? Чи не з'явилися нові факти? Чи немає перекручень?</p></div>
-   <div class="small-card"><h3><span class="highlight">!</span> На що звернути увагу</h3><p>Вигадані цитати, неіснуючі джерела, перебільшення, неправильні дати та числа.</p></div>
-  </div>
- </div>
+        <button onclick="checkEditor()">Перевірити відповідь</button>
+        <div id="editorFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card">
+        <h3>Алгоритм якісного редагування</h3>
+        <div class="step"><b>1. Роль і контекст.</b> Поясни ШІ, ким він має бути та для кого створюється текст.</div>
+        <div class="step"><b>2. Завдання.</b> Вкажи, що потрібно зробити: скоротити, виправити, переписати чи структурувати.</div>
+        <div class="step"><b>3. Формат.</b> Задай обсяг, структуру та бажаний результат.</div>
+        <div class="step"><b>4. Перевірка.</b> Порівняй результат з оригіналом і перевір факти.</div>
+        <div class="step"><b>5. Ітерація.</b> Уточни запит, якщо результат не відповідає очікуванням.</div>
+    </div>
 </section>
 
+<!-- COMPUTER VISION -->
 <section id="vision">
- <h2>04. ШІ з «очима»: Computer Vision</h2>
- <p class="subtitle">Computer Vision — технології, що дають змогу комп'ютерним системам аналізувати зображення та відео.</p>
+    <h2 class="section-title">04. Computer Vision — коли ШІ бачить</h2>
+    <p class="section-desc">
+        Computer Vision — технології, які дають комп'ютеру змогу
+        аналізувати зображення та відео.
+    </p>
 
- <div class="grid">
-  <div class="small-card"><h3>📝 Фото конспекту</h3><p>Розпізнавання рукописного тексту та перетворення його на друкований.</p></div>
-  <div class="small-card"><h3>🔍 Розпізнавання предметів</h3><p>Опис невідомої речі, приладу, рослини або деталі.</p></div>
-  <div class="small-card"><h3>🌍 Переклад із фото</h3><p>Розпізнавання написів, інструкцій та етикеток.</p></div>
-  <div class="small-card"><h3>📊 Аналіз схем</h3><p>Пояснення діаграм, графіків, таблиць та навчальних ілюстрацій.</p></div>
- </div>
+    <div class="grid">
+        <div class="mini-card">
+            <h3>Розпізнавання тексту</h3>
+            <p>Фото конспекту або документа можна перетворити на текст.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Розпізнавання об'єктів</h3>
+            <p>ШІ може визначати предмети на фотографії.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Аналіз зображень</h3>
+            <p>Можна описати композицію, кольори та видимі деталі.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Переклад з фото</h3>
+            <p>Камера допомагає розпізнати напис іноземною мовою.</p>
+        </div>
+    </div>
 
- <div class="card">
-  <h3>Практикум: підготуй фото для аналізу</h3>
-  <p>Можеш вибрати зображення зі свого пристрою. Воно лише відобразиться в цьому вікні — сторінка не завантажує його на сервер.</p>
-  <label for="photoInput">Обери зображення</label>
-  <input type="file" id="photoInput" accept="image/*">
-  <img id="photoPreview" class="image-preview" alt="Попередній перегляд обраного зображення">
+    <div class="card">
+        <h3>Фото-детектив</h3>
+        <p>
+            Обери зображення зі свого пристрою. Воно відобразиться
+            на сторінці локально — файл не надсилається на цей сайт.
+        </p>
 
-  <label for="visionTask">Що потрібно зробити із зображенням?</label>
-  <select id="visionTask">
-   <option>Розпізнати текст і переписати його</option>
-   <option>Описати предмет та його призначення</option>
-   <option>Перекласти текст із зображення</option>
-   <option>Пояснити схему або діаграму</option>
-   <option>Знайти помилки або незрозумілі елементи</option>
-  </select>
+        <label for="imageInput">Завантажити зображення</label>
+        <input type="file" id="imageInput" accept="image/*">
 
-  <label for="visionContext">Додатковий контекст</label>
-  <input id="visionContext" placeholder="Наприклад: це фото сторінки з підручника з біології">
+        <img id="imagePreview" class="image-preview" alt="Попередній перегляд">
 
-  <button onclick="makeVisionPrompt()">Сформувати запит для аналізу</button>
-  <div id="visionResult" class="result" style="display:none"></div>
-  <button class="secondary" onclick="copyResult('visionResult')">Копіювати запит</button>
-  <p class="muted">Після копіювання відкрий інструмент ШІ, який підтримує роботу із зображеннями, прикріпи фото та встав запит.</p>
- </div>
+        <label for="visionTask">Що потрібно з'ясувати за зображенням?</label>
+        <select id="visionTask">
+            <option value="розпізнай текст на зображенні та збережи його структуру">Розпізнати текст</option>
+            <option value="визнач об'єкти на зображенні та опиши їхні видимі ознаки">Визначити предмети</option>
+            <option value="опиши композицію, кольори та основні елементи зображення">Проаналізувати композицію</option>
+            <option value="розпізнай іншомовний напис і переклади його українською">Перекласти напис</option>
+            <option value="опиши, що зображено, не роблячи припущень про невидимі деталі">Описати зображення</option>
+        </select>
 
- <div class="card">
-  <h3>Пам'ятай про обмеження</h3>
-  <ul>
-   <li>ШІ може неправильно прочитати рукописний текст.</li>
-   <li>Не завжди правильно розпізнає невідомі предмети.</li>
-   <li>Може помилитися в цифрах, формулах і дрібних написах.</li>
-   <li>Не завантажуй чужі особисті документи або приватні фотографії без дозволу.</li>
-  </ul>
- </div>
+        <label for="visionExtra">Додаткові уточнення</label>
+        <textarea id="visionExtra" placeholder="Наприклад: поясни призначення предмета простими словами."></textarea>
+
+        <button onclick="makeVisionPrompt()">Створити запит</button>
+        <div class="output" id="visionOutput">Тут з'явиться запит для ШІ.</div>
+        <button class="secondary" onclick="copyElement('visionOutput')">Копіювати запит</button>
+        <p class="small">
+            Важливо: попередній перегляд не означає, що ШІ вже проаналізував фото.
+            Для аналізу потрібно окремо завантажити його в сервіс із підтримкою зображень.
+            Не завантажуй особисті документи та чужі фотографії без дозволу.
+        </p>
+    </div>
 </section>
 
-<section id="translation">
- <h2>05. Магія перекладу: не слово в слово</h2>
- <p class="subtitle">Якісний переклад передає не тільки значення слів, а й думку, настрій та культурний контекст.</p>
+<!-- CULTURAL TRANSLATION -->
+<section id="culture">
+    <h2 class="section-title">05. Переклад — це більше, ніж слова</h2>
+    <p class="section-desc">
+        Дослівний переклад не завжди передає справжній зміст.
+        Важливо враховувати культуру, контекст та аудиторію.
+    </p>
 
- <div class="card">
-  <h3>Приклад: It's raining cats and dogs</h3>
-  <div class="grid">
-   <div class="small-card">
-    <span class="pill">Дослівно</span>
-    <h3>«Дощ із котів і собак»</h3>
-    <p>Слова перекладено буквально, але зміст англійського ідіоматичного виразу втрачено.</p>
-   </div>
-   <div class="small-card">
-    <span class="pill">Адаптовано</span>
-    <h3>«Ллє як із відра»</h3>
-    <p>Передано справжнє значення вислову звичним для української мови способом.</p>
-   </div>
-  </div>
-  <div class="example"><strong>Локалізація</strong> — пристосування тексту, жарту, зображення чи іншого контенту до мови та культури конкретної країни.</div>
- </div>
+    <div class="card">
+        <h3>Культурна адаптація</h3>
+        <p>
+            Наприклад, англійський вислів <b>It's raining cats and dogs</b>
+            не потрібно перекладати дослівно як «Дощить котами й собаками».
+        </p>
+        <p class="highlight">Український відповідник: «Ллє як із відра».</p>
 
- <div class="card">
-  <h3>Конструктор культурної адаптації</h3>
-  <label for="translateText">Текст для перекладу</label>
-  <textarea id="translateText" placeholder="Введи речення, повідомлення або фразу іноземною мовою..."></textarea>
+        <label for="culturePhrase">Вислів або текст</label>
+        <input id="culturePhrase" placeholder="Введи фразу для адаптації">
 
-  <div class="two-col">
-   <div>
-    <label for="fromLang">Мова оригіналу</label>
-    <select id="fromLang">
-     <option>Англійська</option><option>Німецька</option>
-     <option>Польська</option><option>Французька</option>
-     <option>Іспанська</option><option>Інша</option>
-    </select>
-   </div>
-   <div>
-    <label for="toLang">Мова перекладу</label>
-    <select id="toLang">
-     <option>Українська</option><option>Англійська</option>
-     <option>Німецька</option><option>Польська</option>
-     <option>Французька</option>
-    </select>
-   </div>
-  </div>
+        <label for="cultureLang">Мова оригіналу</label>
+        <select id="cultureLang">
+            <option>Англійська</option>
+            <option>Німецька</option>
+            <option>Польська</option>
+            <option>Французька</option>
+            <option>Іспанська</option>
+            <option>Інша</option>
+        </select>
 
-  <label for="translateAudience">Для кого перекладаємо?</label>
-  <input id="translateAudience" placeholder="Наприклад: для підлітків, туристів, клієнтів">
+        <label for="cultureAudience">Для кого адаптуємо?</label>
+        <select id="cultureAudience">
+            <option>Українські підлітки</option>
+            <option>Українські школярі молодшого віку</option>
+            <option>Офіційна аудиторія</option>
+            <option>Міжнародна аудиторія</option>
+            <option>Соціальні мережі</option>
+        </select>
 
-  <label for="translatePurpose">Мета перекладу</label>
-  <select id="translatePurpose">
-   <option>Природне повсякденне спілкування</option>
-   <option>Офіційний документ</option>
-   <option>Реклама або соціальні мережі</option>
-   <option>Навчальний матеріал</option>
-   <option>Жарт або ідіома</option>
-  </select>
+        <label for="cultureFormat">Формат результату</label>
+        <select id="cultureFormat">
+            <option>Природний переклад із поясненням</option>
+            <option>Кілька варіантів адаптації</option>
+            <option>Короткий переклад для допису</option>
+            <option>Порівняння дослівного та культурного перекладу</option>
+        </select>
 
-  <button onclick="makeTranslationPrompt()">Створити запит на переклад</button>
-  <div id="translationResult" class="result" style="display:none"></div>
-  <button class="secondary" onclick="copyResult('translationResult')">Копіювати запит</button>
- </div>
-
- <div class="card">
-  <h3>Що попросити у ШІ?</h3>
-  <ul>
-   <li>Не перекладати ідіоми дослівно.</li>
-   <li>Пояснити культурні особливості.</li>
-   <li>Запропонувати кілька варіантів перекладу.</li>
-   <li>Пояснити, чому один варіант звучить природніше.</li>
-  </ul>
- </div>
+        <button onclick="makeCulturePrompt()">Створити запит</button>
+        <div class="output" id="cultureOutput">Тут з'явиться запит.</div>
+        <button class="secondary" onclick="copyElement('cultureOutput')">Копіювати</button>
+    </div>
 </section>
 
+<!-- LANGUAGE TUTOR -->
 <section id="tutor">
- <h2>06. ШІ як персональний репетитор</h2>
- <p class="subtitle">ШІ може проводити рольові ігри, пояснювати граматику, тренувати словниковий запас і допомагати подолати мовний бар'єр.</p>
+    <h2 class="section-title">06. ШІ як мовний репетитор</h2>
+    <p class="section-desc">
+        ШІ може стати тренером, який підлаштовує вправи під твій рівень.
+    </p>
 
- <div class="grid">
-  <div class="small-card"><h3>🎭 Рольові ігри</h3><p>Розмова в кафе, аеропорту, магазині чи під час співбесіди.</p></div>
-  <div class="small-card"><h3>📚 Граматика</h3><p>Пояснення правил на прикладах із повсякденного життя.</p></div>
-  <div class="small-card"><h3>🧠 Флешкартки</h3><p>Слова, переклад, приклади та перевірка знань.</p></div>
-  <div class="small-card"><h3>🗣 Практика</h3><p>Діалог із виправленням помилок і поясненням правильних форм.</p></div>
- </div>
+    <div class="grid">
+        <div class="mini-card">
+            <h3>Рольова гра</h3>
+            <p>Розіграй діалог у кафе, готелі або під час подорожі.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Граматика</h3>
+            <p>Отримуй пояснення правил на конкретних прикладах.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Флешкартки</h3>
+            <p>Створюй набір слів із перекладом та прикладами.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Перевірка помилок</h3>
+            <p>Отримуй виправлення та пояснення своїх помилок.</p>
+        </div>
+    </div>
 
- <div class="card">
-  <h3>Створи власного мовного репетитора</h3>
-  <label for="tutorLang">Яку мову вивчаєш?</label>
-  <select id="tutorLang">
-   <option>Англійську</option><option>Німецьку</option>
-   <option>Польську</option><option>Французьку</option>
-   <option>Іспанську</option>
-  </select>
+    <div class="card">
+        <h3>Конструктор мовного репетитора</h3>
 
-  <div class="two-col">
-   <div>
-    <label for="tutorLevel">Твій рівень</label>
-    <select id="tutorLevel">
-     <option>Початковий (A1)</option>
-     <option>Елементарний (A2)</option>
-     <option>Середній (B1)</option>
-     <option>Вище середнього (B2)</option>
-     <option>Просунутий (C1)</option>
-    </select>
-   </div>
-   <div>
-    <label for="tutorTopic">Тема розмови</label>
-    <select id="tutorTopic">
-     <option>Знайомство</option>
-     <option>Подорожі</option>
-     <option>У кафе або ресторані</option>
-     <option>Технології та штучний інтелект</option>
-     <option>Музика та фільми</option>
-     <option>Школа та навчання</option>
-     <option>Співбесіда</option>
-    </select>
-   </div>
-  </div>
+        <label for="tutorLang">Яку мову вивчаємо?</label>
+        <select id="tutorLang">
+            <option>Англійська</option>
+            <option>Німецька</option>
+            <option>Польська</option>
+            <option>Французька</option>
+            <option>Іспанська</option>
+        </select>
 
-  <label for="tutorCorrection">Як виправляти помилки?</label>
-  <select id="tutorCorrection">
-   <option>Виправляти після кожної моєї відповіді</option>
-   <option>Не перебивати, виправляти наприкінці діалогу</option>
-   <option>Пояснювати лише найважливіші помилки</option>
-  </select>
+        <label for="tutorLevel">Твій рівень</label>
+        <select id="tutorLevel">
+            <option>Початковий (A1)</option>
+            <option>Елементарний (A2)</option>
+            <option>Середній (B1)</option>
+            <option>Вище середнього (B2)</option>
+            <option>Просунутий (C1)</option>
+        </select>
 
-  <label for="tutorExtra">Додаткові побажання</label>
-  <input id="tutorExtra" placeholder="Наприклад: використовуй прості слова та короткі речення">
+        <label for="tutorTopic">Тема заняття</label>
+        <input id="tutorTopic" placeholder="Наприклад: подорожі, технології, школа">
 
-  <button onclick="makeTutorPrompt()">Створити мого репетитора</button>
-  <div id="tutorResult" class="result" style="display:none"></div>
-  <button class="secondary" onclick="copyResult('tutorResult')">Копіювати інструкцію</button>
-  <p class="muted">Скопіюй інструкцію в новий діалог із ШІ. Відповідай іноземною мовою та не бійся помилятися.</p>
- </div>
+        <label for="tutorMode">Формат навчання</label>
+        <select id="tutorMode">
+            <option>Діалог із виправленням помилок</option>
+            <option>Пояснення граматики з прикладами</option>
+            <option>Вивчення нових слів і флешкартки</option>
+            <option>Мінітест із поясненням відповідей</option>
+            <option>Рольова ситуація з реального життя</option>
+        </select>
+
+        <label for="tutorExtra">Додаткові побажання</label>
+        <textarea id="tutorExtra" placeholder="Наприклад: став по одному запитанню та не підказуй відповідь одразу."></textarea>
+
+        <button onclick="makeTutorPrompt()">Створити репетитора</button>
+        <div class="output" id="tutorOutput">Тут з'явиться твій запит.</div>
+        <button class="secondary" onclick="copyElement('tutorOutput')">Копіювати запит</button>
+    </div>
 </section>
 
+<!-- PRACTICE -->
 <section id="practice">
- <h2>07. Практичні виклики</h2>
- <p class="subtitle">Тепер перевіримо, чи вмієш ти керувати ШІ, а не просто отримувати від нього відповіді.</p>
+    <h2 class="section-title">07. Практичні виклики</h2>
+    <p class="section-desc">
+        Обери завдання та створи власний запит до ШІ.
+        Готовий результат обов'язково перевір.
+    </p>
 
- <div class="card">
-  <span class="pill">Практика №1</span>
-  <h3>Один текст — три стилі</h3>
-  <p>Візьми будь-який короткий текст: власний допис, абзац із підручника або нейтральну новину.</p>
-  <p>Попроси ШІ переписати його у трьох стилях:</p>
-  <ol>
-   <li><strong>Офіційний</strong> — для звернення до адміністрації школи.</li>
-   <li><strong>Slang / Gen Z</strong> — для молодіжного допису.</li>
-   <li><strong>Іронічний</strong> — для гумористичного повідомлення.</li>
-  </ol>
-  <p class="highlight">Порівняй результати: що змінилося в лексиці, тоні, довжині та сприйнятті?</p>
-  <label for="styleReflection">Який стиль виявився найдоречнішим і чому?</label>
-  <textarea id="styleReflection" placeholder="Напиши власний висновок..."></textarea>
- </div>
+    <div class="card">
+        <h3>Виклик №1. Один текст — три стилі</h3>
+        <p>
+            Візьми коротке повідомлення про шкільну подію.
+            Підготуй три версії: офіційну, дружню та молодіжну.
+        </p>
+        <ul>
+            <li>Збережи однаковий основний зміст.</li>
+            <li>Зміни тон, лексику та подачу.</li>
+            <li>Порівняй, яка версія найкраще підходить для оголошення.</li>
+        </ul>
+    </div>
 
- <div class="card">
-  <span class="pill">Практика №2</span>
-  <h3>ШІ-фотодетектив</h3>
-  <p>Обери три предмети або зображення та попроси ШІ їх проаналізувати.</p>
-  <div class="task">
-   <strong>📕 Книжка</strong>
-   <p>Завантаж фото обкладинки. Попроси визначити назву, автора та розповісти про тематику книжки. Перевір інформацію окремо.</p>
-  </div>
-  <div class="task">
-   <strong>🔌 Побутовий прилад</strong>
-   <p>Сфотографуй прилад. Попроси пояснити його призначення, основні частини та правила безпечного використання.</p>
-  </div>
-  <div class="task">
-   <strong>🌍 Іноземна етикетка</strong>
-   <p>Сфотографуй етикетку продукту. Попроси перекласти напис і пояснити інформацію про продукт.</p>
-  </div>
-  <p class="muted">Не сприймай результат розпізнавання як безпомилковий. Особливо уважно перевіряй склад, дати, числа та інструкції.</p>
- </div>
+    <div class="card">
+        <h3>Виклик №2. Фото-детектив</h3>
+        <p>Обери один об'єкт для дослідження:</p>
+        <ul>
+            <li>Фото книжки — розпізнай назву та автора.</li>
+            <li>Фото приладу — з'ясуй його призначення.</li>
+            <li>Фото етикетки — розпізнай текст і поясни інформацію.</li>
+        </ul>
+        <p class="small">Не фотографуй особисті документи та конфіденційну інформацію.</p>
+    </div>
 
- <div class="card">
-  <span class="pill">Практика №3</span>
-  <h3>Переклади так, щоб тебе зрозуміли</h3>
-  <p>Обери короткий жарт, ідіому або рекламне повідомлення іноземною мовою.</p>
-  <ol>
-   <li>Попроси ШІ перекласти його дослівно.</li>
-   <li>Попроси адаптувати його для української аудиторії.</li>
-   <li>Порівняй два варіанти.</li>
-   <li>Поясни, який варіант краще передає зміст.</li>
-  </ol>
-  <label for="localReflection">Твій висновок</label>
-  <textarea id="localReflection" placeholder="Чим відрізняється дослівний переклад від адаптованого?"></textarea>
- </div>
+    <div class="card">
+        <h3>Виклик №3. Перекладач культур</h3>
+        <p>
+            Знайди англійський ідіоматичний вислів.
+            Попроси ШІ запропонувати український відповідник,
+            пояснити значення та навести приклад використання.
+        </p>
+    </div>
 
- <div class="card">
-  <span class="pill">Мініпроєкт</span>
-  <h3>Мій персональний редактор</h3>
-  <p>Обери один власний текст і пройди повний цикл роботи:</p>
-  <ol>
-   <li>Підготуй початковий текст.</li>
-   <li>Сформулюй промпт із роллю, завданням, аудиторією та стилем.</li>
-   <li>Отримай відповідь ШІ.</li>
-   <li>Знайди щонайменше одну річ, яку потрібно покращити.</li>
-   <li>Сформулюй уточнювальний запит.</li>
-   <li>Порівняй початковий і фінальний варіанти.</li>
-  </ol>
-  <label for="miniReflection">Що саме ти змінив у фінальному тексті?</label>
-  <textarea id="miniReflection" placeholder="Опиши, які зміни зробив ШІ та що ти перевірив або виправив самостійно..."></textarea>
- </div>
+    <div class="card">
+        <h3>Виклик №4. Створи власного мовного репетитора</h3>
+        <p>
+            Налаштуй ШІ для вивчення іноземної мови.
+            Проведи короткий діалог і попроси пояснювати твої помилки.
+        </p>
+    </div>
+
+    <div class="card">
+        <h3>Мій результат</h3>
+        <label for="practiceResult">Що вдалося створити?</label>
+        <textarea id="practiceResult" placeholder="Опиши, яке завдання виконав, що отримав від ШІ та що перевірив самостійно."></textarea>
+
+        <label for="practiceReflection">Що було найскладнішим?</label>
+        <textarea id="practiceReflection" placeholder="Напиши коротку рефлексію."></textarea>
+
+        <button onclick="makePracticeSummary()">Сформувати підсумок роботи</button>
+        <div class="output" id="practiceOutput">Тут з'явиться підсумок.</div>
+        <button class="secondary" onclick="copyElement('practiceOutput')">Копіювати підсумок</button>
+    </div>
 </section>
 
+<!-- QUIZ -->
 <section id="quiz">
- <h2>08. Квіз на самоперевірку</h2>
- <p class="subtitle">Перевір, наскільки добре ти засвоїв матеріал.</p>
+    <h2 class="section-title">08. Перевір себе</h2>
+    <p class="section-desc">
+        Дай відповіді на 7 запитань і перевір, наскільки добре
+        ти засвоїв матеріал уроку.
+    </p>
 
- <div class="card">
-  <div class="progress-wrap"><div class="progress" id="quizProgress"></div></div>
-  <div id="quizContainer"></div>
-  <button onclick="checkQuiz()">Перевірити відповіді</button>
-  <button class="secondary" onclick="resetQuiz()">Пройти ще раз</button>
-  <div id="quizResult" class="feedback"></div>
- </div>
+    <div class="card">
+        <div class="progress-wrap">
+            <div class="progress-bar" id="quizProgress"></div>
+        </div>
+        <p class="small" id="quizCounter">Відповіді: 0 із 7</p>
+
+        <form id="quizForm">
+
+            <div class="quiz-question">
+                <p>1. Що означає Tone of Voice?</p>
+                <label class="choice"><input type="radio" name="q1" value="a"> Швидкість створення тексту</label>
+                <label class="choice"><input type="radio" name="q1" value="b"> Стиль і тон спілкування</label>
+                <label class="choice"><input type="radio" name="q1" value="c"> Кількість слів у тексті</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>2. Яка технологія дає змогу ШІ аналізувати зображення?</p>
+                <label class="choice"><input type="radio" name="q2" value="a"> Computer Vision</label>
+                <label class="choice"><input type="radio" name="q2" value="b"> Tone of Voice</label>
+                <label class="choice"><input type="radio" name="q2" value="c"> Spreadsheet</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>3. Як правильно адаптувати вислів «It's raining cats and dogs»?</p>
+                <label class="choice"><input type="radio" name="q3" value="a"> Дощить котами й собаками</label>
+                <label class="choice"><input type="radio" name="q3" value="b"> Ллє як із відра</label>
+                <label class="choice"><input type="radio" name="q3" value="c"> Коти гуляють під дощем</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>4. Що потрібно зробити, якщо перший результат ШІ не відповідає очікуванням?</p>
+                <label class="choice"><input type="radio" name="q4" value="a"> Одразу припинити роботу</label>
+                <label class="choice"><input type="radio" name="q4" value="b"> Прийняти результат без перевірки</label>
+                <label class="choice"><input type="radio" name="q4" value="c"> Уточнити запит і повторити спробу</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>5. Що важливо перевірити після редагування тексту ШІ?</p>
+                <label class="choice"><input type="radio" name="q5" value="a"> Чи збережено зміст і чи не додано вигаданих фактів</label>
+                <label class="choice"><input type="radio" name="q5" value="b"> Чи стало більше складних слів</label>
+                <label class="choice"><input type="radio" name="q5" value="c"> Чи став текст довшим</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>6. Яке завдання найкраще підходить для мовного репетитора на основі ШІ?</p>
+                <label class="choice"><input type="radio" name="q6" value="a"> Видалення фотографій</label>
+                <label class="choice"><input type="radio" name="q6" value="b"> Діалог із виправленням мовних помилок</label>
+                <label class="choice"><input type="radio" name="q6" value="c"> Зміна налаштувань комп'ютера</label>
+            </div>
+
+            <div class="quiz-question">
+                <p>7. Чому не варто завжди перекладати дослівно?</p>
+                <label class="choice"><input type="radio" name="q7" value="a"> Дослівний переклад завжди коротший</label>
+                <label class="choice"><input type="radio" name="q7" value="b"> Усі мови мають однакову граматику</label>
+                <label class="choice"><input type="radio" name="q7" value="c"> Можна втратити культурний зміст і значення вислову</label>
+            </div>
+
+            <button type="button" onclick="checkQuiz()">Перевірити відповіді</button>
+            <button type="reset" class="secondary" onclick="resetQuiz()">Пройти ще раз</button>
+        </form>
+
+        <div id="quizResult" class="feedback"></div>
+    </div>
 </section>
 
-<section id="finish">
- <h2>09. Підсумок уроку</h2>
- <div class="card">
-  <h3>Тепер ти вмієш:</h3>
-  <div class="checkline"><span class="green">✓</span><span>Задавати ШІ потрібний стиль і тон тексту.</span></div>
-  <div class="checkline"><span class="green">✓</span><span>Формулювати запити для аналізу зображень.</span></div>
-  <div class="checkline"><span class="green">✓</span><span>Відрізняти дослівний переклад від культурної адаптації.</span></div>
-  <div class="checkline"><span class="green">✓</span><span>Створювати інструкції для мовного репетитора.</span></div>
-  <div class="checkline"><span class="green">✓</span><span>Перевіряти й удосконалювати відповіді ШІ.</span></div>
-  <hr>
-  <p class="highlight">Пам'ятай: ШІ може відредагувати текст, але тільки ти знаєш, що саме хочеш сказати.</p>
- </div>
+<section>
+    <div class="card">
+        <h2 class="section-title">Головна думка уроку</h2>
+        <p>
+            <span class="highlight">ШІ — це помічник, а не заміна твого мислення.</span>
+            Він може створити, перекласти або відредагувати текст,
+            але саме людина визначає мету, перевіряє факти
+            та відповідає за кінцевий результат.
+        </p>
+    </div>
 </section>
 
 </main>
 
 <footer>
- <p>Курс «Штучний інтелект і суспільство»</p>
- <p>Ліцей імені Олександра Цинкаловського · Урок 04</p>
+<div class="container">
+    <p>Курс «Штучний інтелект і суспільство» · Ліцей імені Олександра Цинкаловського</p>
+    <a class="home-link"
+       href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+       ← На головну сторінку курсу
+    </a>
+</div>
 </footer>
 
 <script>
-function showFeedback(id,text,type){
- const el=document.getElementById(id);
- el.className='feedback '+type;
- el.textContent=text;
-}
-function styleAnswer(n){
- if(n===1){
-  showFeedback('styleFeedback','Правильно! Формулювання «Шановні учасники» та «Просимо» характерні для офіційно-ділового стилю.','good');
- }else{
-  showFeedback('styleFeedback','Спробуй ще раз. Зверни увагу на слова «Шановні» та «Просимо» — вони підказують офіційний характер повідомлення.','bad');
- }
-}
-function makeEditPrompt(){
- const text=document.getElementById('sourceText').value.trim();
- if(!text){alert('Спочатку встав текст для редагування.');return}
- const task=document.getElementById('editTask').value;
- const style=document.getElementById('editStyle').value;
- const audience=document.getElementById('editAudience').value.trim()||'цільової аудиторії';
- const extra=document.getElementById('editExtra').value.trim();
- const prompt=`Дій як професійний редактор текстів.
+// КОПІЮВАННЯ
+function copyElement(id){
+    const text=document.getElementById(id).innerText;
+    if(!text.trim()) return;
 
-ЗАВДАННЯ: ${task}.
-СТИЛЬ: ${style}.
-АУДИТОРІЯ: ${audience}.
-
-Важливо:
-- Збережи основну думку та фактичний зміст оригіналу.
-- Не додавай неперевірених фактів.
-- Якщо щось незрозуміло, познач це окремо.
-${extra?'ДОДАТКОВІ УМОВИ: '+extra:''}
-
-ТЕКСТ ДЛЯ РЕДАГУВАННЯ:
-${text}
-
-Спочатку подай відредагований варіант, а потім коротко поясни основні зміни.`;
- setResult('editResult',prompt);
-}
-function makeVisionPrompt(){
- const task=document.getElementById('visionTask').value;
- const context=document.getElementById('visionContext').value.trim();
- const prompt=`Проаналізуй прикріплене зображення.
-
-ЗАВДАННЯ: ${task}.
-${context?'КОНТЕКСТ: '+context:''}
-
-Вимоги:
-1. Спирайся лише на те, що можна побачити на зображенні.
-2. Якщо текст або деталь нерозбірливі, прямо про це повідом.
-3. Не вигадуй відсутніх фактів.
-4. Познач, які висновки потребують додаткової перевірки.
-5. Подай відповідь структуровано та зрозуміло.`;
- setResult('visionResult',prompt);
-}
-function makeTranslationPrompt(){
- const text=document.getElementById('translateText').value.trim();
- if(!text){alert('Введи текст для перекладу.');return}
- const from=document.getElementById('fromLang').value;
- const to=document.getElementById('toLang').value;
- const audience=document.getElementById('translateAudience').value.trim()||'широкої аудиторії';
- const purpose=document.getElementById('translatePurpose').value;
- const prompt=`Дій як професійний перекладач і фахівець із міжкультурної комунікації.
-
-Переклади текст із ${from} на ${to}.
-АУДИТОРІЯ: ${audience}.
-МЕТА: ${purpose}.
-
-Не перекладай ідіоми та жарти механічно. Передавай їхній зміст природними висловами цільової мови.
-Зверни увагу на культурні особливості та можливі непорозуміння.
-Якщо є кілька варіантів перекладу, запропонуй найдоречніший і поясни свій вибір.
-
-ОРИГІНАЛ:
-${text}
-
-Формат відповіді:
-1. Адаптований переклад.
-2. Пояснення важливих мовних або культурних нюансів.
-3. За потреби — альтернативний варіант.`;
- setResult('translationResult',prompt);
-}
-function makeTutorPrompt(){
- const lang=document.getElementById('tutorLang').value;
- const level=document.getElementById('tutorLevel').value;
- const topic=document.getElementById('tutorTopic').value;
- const correction=document.getElementById('tutorCorrection').value;
- const extra=document.getElementById('tutorExtra').value.trim();
- const prompt=`Ти — мій персональний репетитор з ${lang}.
-
-МІЙ РІВЕНЬ: ${level}.
-ТЕМА: ${topic}.
-ПРАВИЛА ВИПРАВЛЕННЯ: ${correction}.
-${extra?'ДОДАТКОВІ ПОБАЖАННЯ: '+extra:''}
-
-Почни з короткого привітання та першого запитання за темою.
-Спілкуйся зі мною переважно ${lang}.
-Не використовуй надто складну лексику для мого рівня.
-За потреби пояснюй нові слова.
-Після моїх відповідей допомагай виправляти помилки та пояснюй правильні варіанти.
-Не давай усіх відповідей замість мене — заохочуй мене говорити самостійно.
-Наприкінці діалогу підсумуй мій прогрес і запропонуй три слова або вирази для повторення.`;
- setResult('tutorResult',prompt);
-}
-function setResult(id,text){
- const el=document.getElementById(id);
- el.textContent=text;
- el.style.display='block';
-}
-function copyResult(id){
- const text=document.getElementById(id).textContent;
- if(!text){alert('Спочатку сформуй запит.');return}
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text).then(()=>alert('Запит скопійовано!')).catch(()=>fallbackCopy(text));
- }else fallbackCopy(text);
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(()=>{
+            alert("Скопійовано!");
+        }).catch(()=>{
+            fallbackCopy(text);
+        });
+    }else{
+        fallbackCopy(text);
+    }
 }
 function fallbackCopy(text){
- const area=document.createElement('textarea');
- area.value=text;document.body.appendChild(area);
- area.select();document.execCommand('copy');area.remove();
- alert('Запит скопійовано!');
+    const area=document.createElement("textarea");
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    alert("Скопійовано!");
 }
-document.getElementById('photoInput').addEventListener('change',function(e){
- const file=e.target.files[0];
- if(!file)return;
- if(!file.type.startsWith('image/')){alert('Оберіть файл зображення.');return}
- const reader=new FileReader();
- reader.onload=function(event){
-  const img=document.getElementById('photoPreview');
-  img.src=event.target.result;img.style.display='block';
- };
- reader.readAsDataURL(file);
+
+// TONE OF VOICE
+function makeTonePrompt(){
+    const text=document.getElementById("toneText").value.trim();
+    const style=document.getElementById("toneStyle").value;
+
+    if(!text){
+        alert("Спочатку введи текст.");
+        return;
+    }
+
+    document.getElementById("toneOutput").innerText=
+`Перепиши наведений текст у ${style} стилі.
+
+Збережи основний зміст і всі факти.
+Не додавай інформації, якої немає в оригіналі.
+Зроби текст природним і зрозумілим.
+
+Оригінальний текст:
+${text}`;
+}
+
+// EDITOR
+function makeEditorPrompt(){
+    const task=document.getElementById("editorTask").value.trim();
+
+    if(!task){
+        alert("Опиши завдання для ШІ.");
+        return;
+    }
+
+    document.getElementById("editorOutput").innerText=
+`Ти — професійний редактор текстів.
+
+Моє завдання:
+${task}
+
+Працюй з текстом, який я надам.
+Збережи його основний зміст.
+Не вигадуй фактів, дат, імен або подій.
+Якщо щось незрозуміло — постав уточнювальне запитання.
+Наприкінці коротко поясни, що саме було змінено.`;
+}
+
+function checkEditor(){
+    const answer=document.querySelector('input[name="editorCheck"]:checked');
+    const box=document.getElementById("editorFeedback");
+
+    if(!answer){
+        box.className="feedback bad";
+        box.innerText="Обери відповідь.";
+        return;
+    }
+
+    if(answer.value==="no"){
+        box.className="feedback good";
+        box.innerText="Правильно! Редактор має зберігати зміст і не додавати неперевірених фактів.";
+    }else{
+        box.className="feedback bad";
+        box.innerText="Подумай ще. Гарний стиль не виправдовує вигадані факти.";
+    }
+}
+
+// COMPUTER VISION: LOCAL PREVIEW
+document.getElementById("imageInput").addEventListener("change",function(event){
+    const file=event.target.files[0];
+    const preview=document.getElementById("imagePreview");
+
+    if(!file){
+        preview.style.display="none";
+        return;
+    }
+
+    if(!file.type.startsWith("image/")){
+        alert("Будь ласка, обери файл зображення.");
+        this.value="";
+        preview.style.display="none";
+        return;
+    }
+
+    const reader=new FileReader();
+    reader.onload=function(e){
+        preview.src=e.target.result;
+        preview.style.display="block";
+    };
+    reader.readAsDataURL(file);
 });
 
-const questions=[
- {q:'Що таке Tone of Voice?',a:['Гучність голосу під час диктування','Стиль і настрій тексту','Швидкість генерації відповіді','Технічна назва API'],c:1,e:'Tone of Voice — це стиль і настрій повідомлення, який ти задаєш.'},
- {q:'Як називається технологія аналізу зображень?',a:['Photo Recognition','Computer Vision','Visual Decoder','Picture Translator'],c:1,e:'Computer Vision дає змогу комп’ютерним системам аналізувати зображення та відео.'},
- {q:'Як природно перекласти “It’s raining cats and dogs”?',a:['Дощ із котів і собак','Ллє як із відра','Коти й собаки сваряться','Погана погода для тварин'],c:1,e:'Це ідіома. Її зміст українською передає вислів «Ллє як із відра».'},
- {q:'Чому варто перевіряти першу відповідь ШІ?',a:['У ній завжди є помилки','Вона може бути неточною або не відповідати завданню','ШІ блокує копіювання','Це завжди порушує авторське право'],c:1,e:'Перша відповідь — лише чернетка. Її потрібно перевірити та за потреби вдосконалити.'},
- {q:'Який запит допомагає перевірити розуміння складної теми?',a:['«Скажи мені відповідь»','«Поясни для 12-річної дитини з аналогіями з відеоігор»','«Зроби формальніше»','«Перекладай слово в слово»'],c:1,e:'Пояснення складної теми простими словами допомагає перевірити власне розуміння.'},
- {q:'Що таке локалізація?',a:['Дослівний переклад кожного слова','Пристосування контенту до мови та культури аудиторії','Видалення складних слів','Автоматичне скорочення тексту'],c:1,e:'Локалізація враховує мову, культуру та особливості цільової аудиторії.'},
- {q:'Що потрібно зробити після аналізу фото за допомогою ШІ?',a:['Одразу повірити всім висновкам','Перевірити важливі факти та нерозбірливі деталі','Видалити оригінал','Не звертати уваги на помилки'],c:1,e:'ШІ може помилятися під час розпізнавання тексту, предметів і деталей.'}
-];
-function renderQuiz(){
- const container=document.getElementById('quizContainer');
- container.innerHTML='';
- questions.forEach((q,i)=>{
-  const div=document.createElement('div');
-  div.className='quiz-question';
-  const title=document.createElement('h3');
-  title.textContent=(i+1)+'. '+q.q;
-  div.appendChild(title);
-  q.a.forEach((a,j)=>{
-   const label=document.createElement('label');
-   const input=document.createElement('input');
-   input.type='radio';input.name='q'+i;input.value=j;
-   input.addEventListener('change',updateProgress);
-   label.appendChild(input);label.appendChild(document.createTextNode(a));
-   div.appendChild(label);
-  });
-  const feedback=document.createElement('div');
-  feedback.id='qfeedback'+i;feedback.className='feedback';
-  div.appendChild(feedback);
-  container.appendChild(div);
- });
- updateProgress();
+function makeVisionPrompt(){
+    const task=document.getElementById("visionTask").value;
+    const extra=document.getElementById("visionExtra").value.trim();
+
+    document.getElementById("visionOutput").innerText=
+`Проаналізуй прикріплене мною зображення.
+
+Завдання:
+${task}.
+
+Дотримуйся таких правил:
+- Спирайся лише на те, що справді видно.
+- Не вигадуй невідомих деталей.
+- Якщо текст або об'єкт неможливо розпізнати, повідом про це.
+- Відокремлюй факти від припущень.
+${extra ? "\nДодаткові побажання:\n"+extra : ""}
+
+Надай відповідь українською мовою.`;
 }
-function updateProgress(){
- let count=0;
- questions.forEach((q,i)=>{
-  if(document.querySelector('input[name="q'+i+'"]:checked'))count++;
- });
- document.getElementById('quizProgress').style.width=(count/questions.length*100)+'%';
+
+// CULTURAL TRANSLATION
+function makeCulturePrompt(){
+    const phrase=document.getElementById("culturePhrase").value.trim();
+    const lang=document.getElementById("cultureLang").value;
+    const audience=document.getElementById("cultureAudience").value;
+    const format=document.getElementById("cultureFormat").value;
+
+    if(!phrase){
+        alert("Введи фразу або текст.");
+        return;
+    }
+
+    document.getElementById("cultureOutput").innerText=
+`Ти — професійний перекладач і фахівець із культурної адаптації.
+
+Мова оригіналу: ${lang}.
+Текст або вислів: ${phrase}
+Цільова аудиторія: ${audience}.
+Бажаний формат: ${format}.
+
+Не обмежуйся механічним дослівним перекладом.
+Врахуй контекст, значення вислову та культурні особливості.
+Якщо є кілька варіантів, поясни різницю між ними.
+Відповідай українською мовою.`;
 }
+
+// LANGUAGE TUTOR
+function makeTutorPrompt(){
+    const lang=document.getElementById("tutorLang").value;
+    const level=document.getElementById("tutorLevel").value;
+    const topic=document.getElementById("tutorTopic").value.trim();
+    const mode=document.getElementById("tutorMode").value;
+    const extra=document.getElementById("tutorExtra").value.trim();
+
+    if(!topic){
+        alert("Вкажи тему заняття.");
+        return;
+    }
+
+    document.getElementById("tutorOutput").innerText=
+`Ти — мій персональний викладач іноземної мови.
+
+Мова: ${lang}.
+Мій рівень: ${level}.
+Тема: ${topic}.
+Формат заняття: ${mode}.
+
+Правила роботи:
+1. Використовуй лексику відповідно до мого рівня.
+2. Пояснюй складні моменти простими словами.
+3. Виправляй помилки та пояснюй, чому це помилка.
+4. Давай можливість самостійно подумати.
+5. Не переходь до наступного завдання, поки я не відповім.
+
+${extra ? "Додаткові побажання:\n"+extra : ""}
+
+Почни заняття з короткого вступу.`;
+}
+
+// PRACTICE SUMMARY
+function makePracticeSummary(){
+    const result=document.getElementById("practiceResult").value.trim();
+    const reflection=document.getElementById("practiceReflection").value.trim();
+
+    if(!result){
+        alert("Опиши результат своєї роботи.");
+        return;
+    }
+
+    document.getElementById("practiceOutput").innerText=
+`ПІДСУМОК ПРАКТИЧНОЇ РОБОТИ
+
+Виконана робота:
+${result}
+
+Моя рефлексія:
+${reflection || "Не заповнено."}
+
+Я перевірив(ла) результат роботи ШІ та оцінив(ла), чи відповідає він поставленому завданню.`;
+}
+
+// QUIZ
+const correctAnswers={
+    q1:"b",
+    q2:"a",
+    q3:"b",
+    q4:"c",
+    q5:"a",
+    q6:"b",
+    q7:"c"
+};
+
+function updateQuizProgress(){
+    let count=0;
+    for(let i=1;i<=7;i++){
+        if(document.querySelector(`input[name="q${i}"]:checked`)) count++;
+    }
+    document.getElementById("quizCounter").innerText=`Відповіді: ${count} із 7`;
+    document.getElementById("quizProgress").style.width=(count/7*100)+"%";
+}
+
+document.getElementById("quizForm").addEventListener("change",updateQuizProgress);
+
 function checkQuiz(){
- let score=0,answered=0;
- questions.forEach((q,i)=>{
-  const selected=document.querySelector('input[name="q'+i+'"]:checked');
-  const feedback=document.getElementById('qfeedback'+i);
-  if(selected){
-   answered++;
-   if(Number(selected.value)===q.c){
-    score++;feedback.className='feedback good';feedback.textContent='Правильно! '+q.e;
-   }else{
-    feedback.className='feedback bad';feedback.textContent='Не зовсім. '+q.e;
-   }
-  }else{
-   feedback.className='feedback bad';feedback.textContent='Ти не обрав відповідь. '+q.e;
-  }
- });
- const result=document.getElementById('quizResult');
- result.className='feedback '+(score>=5?'good':'bad');
- result.textContent='Твій результат: '+score+' із '+questions.length+'. Відповіді надано: '+answered+'. '+(score>=6?'Чудова робота!':'Переглянь пояснення та спробуй ще раз.');
- result.style.display='block';
+    let score=0;
+    let unanswered=0;
+
+    for(let i=1;i<=7;i++){
+        const answer=document.querySelector(`input[name="q${i}"]:checked`);
+        if(!answer){
+            unanswered++;
+        }else if(answer.value===correctAnswers["q"+i]){
+            score++;
+        }
+    }
+
+    const result=document.getElementById("quizResult");
+
+    if(unanswered>0){
+        result.className="feedback bad";
+        result.innerText=`Ти ще не відповів(ла) на всі запитання. Залишилося: ${unanswered}.`;
+        return;
+    }
+
+    let message="";
+    if(score===7){
+        message="Чудово! Ти відмінно засвоїв(ла) матеріал.";
+    }else if(score>=5){
+        message="Гарний результат! Переглянь запитання, у яких припустився помилок.";
+    }else if(score>=3){
+        message="Непогано, але варто ще раз опрацювати матеріал.";
+    }else{
+        message="Рекомендуємо повернутися до матеріалу уроку та спробувати ще раз.";
+    }
+
+    result.className="feedback good";
+    result.innerText=`Твій результат: ${score} із 7.\n${message}`;
 }
+
 function resetQuiz(){
- renderQuiz();
- const result=document.getElementById('quizResult');
- result.style.display='none';
+    setTimeout(()=>{
+        document.getElementById("quizResult").className="feedback";
+        document.getElementById("quizResult").innerText="";
+        updateQuizProgress();
+    },0);
 }
-renderQuiz();
 </script>
+
 </body>
 </html>
