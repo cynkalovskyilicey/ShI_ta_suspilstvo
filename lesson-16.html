@@ -83,16 +83,6 @@ label.field input,label.field select{margin-top:5px}
     background:linear-gradient(135deg,#2563eb,#0891b2);
     color:white;font-weight:bold;font-size:15px;cursor:pointer;
 }
-.save-row{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:12px;flex-wrap:wrap;margin-top:14px;
-}
-.save-message{color:var(--muted);font-size:12px;flex:1;min-width:180px}
-.save-button{
-    border:1px solid #397bb5;border-radius:8px;padding:10px 15px;
-    background:#183b5b;color:#e1f1ff;font-weight:700;cursor:pointer;
-}
-.save-button:disabled{opacity:.5;cursor:not-allowed}
 body:not(.started) #practiceCard,
 body:not(.started) #summaryCard{display:none}
 body.started #registrationCard{display:none}
@@ -121,7 +111,7 @@ body.started #registrationCard{display:none}
 
 <section class="card" id="registrationCard">
     <h2>Дані учня</h2>
-    <p class="muted">Заповни перед початком роботи.</p>
+    <p class="muted">Заповни перед початком роботи. Це демонстраційні поля — дані нікуди не надсилаються.</p>
 
     <form id="studentForm" onsubmit="startLab(event)">
         <div class="student-grid">
@@ -162,22 +152,12 @@ body.started #registrationCard{display:none}
         Перевірено: 0 із 24 · Правильних відповідей: 0 із 24 балів
     </p>
 
-    <div class="save-row">
-        <span class="save-message" id="saveMessage">
-            Результати надсилатимуться до журналу після перевірки завдань.
-        </span>
-        <button type="button" class="save-button" id="saveButton"
-                onclick="manualSave()" disabled>
-            💾 Зберегти результат
-        </button>
-    </div>
-
     <div id="tasks"></div>
 </section>
 
 <section class="card" id="summaryCard">
     <h2>Підсумок роботи</h2>
-    <p class="muted">Коли перевіриш усі завдання, натисни кнопку нижче.</p>
+    <p class="muted">Коли перевіриш усі завдання, натисни кнопку нижче, щоб побачити підсумок.</p>
 
     <button class="btn" onclick="finishWork()">Завершити практикум</button>
     <button class="btn secondary" onclick="resetWork()">Почати спочатку</button>
@@ -188,22 +168,10 @@ body.started #registrationCard{display:none}
 </main>
 
 <script>
-/* =====================================================
-   ПІДКЛЮЧЕННЯ ДО ЖУРНАЛУ
-===================================================== */
-
-const RESULTS_WEB_APP_URL =
-"https://script.google.com/macros/s/AKfycbwI6jESt5PyQp5Zei4ZNFGjiAYC7RwUcW9n4uYUGMHRh9xOCrKluwsAbO2ewjlqXw0P/exec";
-
-const EXERCISE_NAME = "Практикум 16 — Штучний інтелект у нашому житті";
 const MAX_POINTS = 24;
 
 let student = null;
-let startedAt = null;
-let attemptId = null;
 let attemptFinished = false;
-let saveQueue = Promise.resolve();
-let sendingResult = false;
 
 
 /* =====================================================
@@ -559,8 +527,6 @@ function startLab(event){
         return;
     }
 
-    startedAt=Date.now();
-    attemptId=createAttemptId();
     attemptFinished=false;
 
     attempted=new Set();
@@ -569,26 +535,10 @@ function startLab(event){
 
     document.body.classList.add("started");
 
-    document.getElementById("saveButton").disabled=false;
-    document.getElementById("saveMessage").textContent=
-        "Роботу розпочато. Результати перевірених завдань надсилатимуться до журналу.";
-
     renderTasks();
     updateProgress();
-    sendProgress("У процесі");
-
     document.getElementById("practiceCard").scrollIntoView({behavior:"smooth"});
 }
-
-function createAttemptId(){
-    if(window.crypto&&typeof window.crypto.randomUUID==="function"){
-        return window.crypto.randomUUID();
-    }
-
-    return "lesson-16-"+Date.now()+"-"+
-        Math.random().toString(36).substring(2,12);
-}
-
 
 /* =====================================================
    ВІДОБРАЖЕННЯ ЗАВДАНЬ
@@ -693,7 +643,7 @@ function lockTask(i){
 ===================================================== */
 
 function checkTask(i){
-    if(!student||!startedAt||attemptFinished)return;
+    if(!student||attemptFinished)return;
 
     // Якщо спробу вже використано — повторна перевірка заборонена
     if(attempted.has(i))return;
@@ -767,8 +717,6 @@ function checkTask(i){
 
     updateProgress();
 
-    // Надсилаємо результат після кожної перевірки
-    sendProgress("У процесі");
 }
 
 
@@ -784,96 +732,6 @@ function updateProgress(){
 
     document.getElementById("progressText").textContent=
         `Перевірено: ${count} із 24 · Правильних відповідей: ${points} із ${MAX_POINTS} балів`;
-}
-
-
-/* =====================================================
-   ФОРМУВАННЯ РЕЗУЛЬТАТУ ДЛЯ ЖУРНАЛУ
-===================================================== */
-
-function createPayload(status){
-    return {
-        surname:student.surname,
-        firstName:student.firstName,
-        studentClass:student.studentClass,
-        exercise:EXERCISE_NAME,
-        completed:attempted.size,
-        attempted:attempted.size,
-        total:tasks.length,
-        points:points,
-        maxPoints:MAX_POINTS,
-        duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
-        attemptId:attemptId,
-        status:status
-    };
-}
-
-
-/* =====================================================
-   НАДСИЛАННЯ РЕЗУЛЬТАТУ
-===================================================== */
-
-function sendProgress(status){
-    if(!student||!startedAt||!attemptId){
-        return Promise.resolve();
-    }
-
-    const payload=createPayload(status);
-
-    saveQueue=saveQueue.catch(function(){}).then(function(){
-        return sendRequest(payload);
-    });
-
-    return saveQueue;
-}
-
-
-function sendRequest(payload){
-    const message=document.getElementById("saveMessage");
-    const button=document.getElementById("saveButton");
-
-    sendingResult=true;
-    button.disabled=true;
-    button.textContent="Надсилання...";
-
-    message.textContent="Надсилаємо результат до журналу...";
-
-    const formData=new URLSearchParams();
-    formData.append("data",JSON.stringify(payload));
-
-    return fetch(RESULTS_WEB_APP_URL,{
-        method:"POST",
-        mode:"no-cors",
-        body:formData
-    })
-    .then(function(){
-        message.textContent=
-            "Запит на збереження надіслано. Перевірити запис можна в журналі вчителя.";
-    })
-    .catch(function(error){
-        console.error("Помилка надсилання:",error);
-
-        message.textContent=
-            "Не вдалося надіслати результат. Перевір підключення та спробуй зберегти ще раз.";
-    })
-    .finally(function(){
-        sendingResult=false;
-        button.disabled=false;
-        button.textContent="💾 Зберегти результат";
-    });
-}
-
-
-/* =====================================================
-   РУЧНЕ ЗБЕРЕЖЕННЯ
-===================================================== */
-
-function manualSave(){
-    if(!student||!attemptId||sendingResult)return;
-
-    const status=attemptFinished?"Завершено":"У процесі";
-
-    sendProgress(status);
 }
 
 
@@ -909,11 +767,9 @@ function finishWork(){
         <p>Перевірено завдань: ${attempted.size} із 24</p>
         <p>Правильних відповідей: ${points} із 24</p>
         <p>Результат: ${points} балів із ${MAX_POINTS}</p>
-        <p>Запит на збереження результату надіслано до журналу вчителя.</p>
+        <p>Результат сформовано лише на цій сторінці. Дані нікуди не надсилаються.</p>
         <button class="btn" onclick="window.print()">Зберегти результат / Друк</button>
     `;
-
-    sendProgress("Завершено");
 
     result.scrollIntoView({behavior:"smooth"});
 }
@@ -931,19 +787,12 @@ function resetWork(){
     answers={};
 
     attemptFinished=false;
-    startedAt=Date.now();
-    attemptId=createAttemptId();
 
     renderTasks();
     updateProgress();
 
     document.getElementById("finalResult").className="feedback";
     document.getElementById("finalResult").innerHTML="";
-
-    document.getElementById("saveMessage").textContent=
-        "Розпочато нову спробу. Результати надсилатимуться до журналу.";
-
-    sendProgress("У процесі");
 
     document.getElementById("practiceCard").scrollIntoView({behavior:"smooth"});
 }
