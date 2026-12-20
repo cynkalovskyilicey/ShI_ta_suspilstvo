@@ -1,1 +1,630 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 9 | Відео, голос і цифрові двійники</title>
+<style>
+:root{
+ --bg:#071225;--card:#102543;--card2:#142e50;
+ --border:#29476b;--blue:#3b82f6;--cyan:#38bdf8;
+ --yellow:#facc15;--green:#4ade80;--red:#fb7185;
+ --text:#f1f5f9;--muted:#a9bad0;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.6;
+}
+.container{max-width:1100px;margin:auto;padding:22px}
+.hero{
+ padding:35px 25px;border:1px solid var(--border);
+ border-radius:22px;
+ background:linear-gradient(135deg,#102c50,#071225);
+ margin:18px 0 25px;
+}
+.tag{
+ display:inline-block;background:#1e3a5f;color:#7dd3fc;
+ padding:5px 12px;border-radius:20px;font-size:13px;
+}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.2;margin:15px 0}
+h2{font-size:25px;margin:0 0 15px}
+h3{font-size:19px;margin:10px 0}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+section{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:18px;padding:23px;margin:20px 0;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini{
+ background:var(--card2);border:1px solid var(--border);
+ border-radius:13px;padding:16px;
+}
+.icon{font-size:27px}
+.step{
+ display:flex;gap:12px;align-items:flex-start;
+ padding:12px 0;border-bottom:1px solid var(--border);
+}
+.step:last-child{border:0}
+.num{
+ background:#1d4ed8;border-radius:50%;min-width:30px;
+ height:30px;display:grid;place-items:center;font-weight:bold;
+}
+button,.btn{
+ background:var(--blue);color:white;border:0;
+ border-radius:10px;padding:11px 17px;font-size:15px;
+ cursor:pointer;font-weight:bold;
+}
+button:hover,.btn:hover{filter:brightness(1.15)}
+button.secondary{background:#29476b}
+button.green{background:#15803d}
+button.yellow{background:#a16207}
+input,textarea,select{
+ width:100%;background:#071a32;color:white;
+ border:1px solid var(--border);border-radius:9px;
+ padding:11px;font-size:15px;margin:6px 0 13px;
+}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:bold;margin-top:10px}
+.result{
+ background:#071a32;border:1px solid var(--border);
+ padding:15px;border-radius:10px;margin:13px 0;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.highlight{color:var(--cyan);font-weight:bold}
+.warning{
+ border-left:4px solid var(--yellow);
+ padding:12px 15px;background:#332b16;border-radius:8px;
+ margin:13px 0;
+}
+.good{
+ border-left:4px solid var(--green);
+ padding:12px 15px;background:#123326;border-radius:8px;
+ margin:13px 0;
+}
+.bad{
+ border-left:4px solid var(--red);
+ padding:12px 15px;background:#3b1c2a;border-radius:8px;
+ margin:13px 0;
+}
+.camera{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+ gap:9px;margin:12px 0;
+}
+.camera button{background:#203c5e}
+.camera button.active{background:#087ca7;outline:2px solid var(--cyan)}
+.progress{
+ height:9px;background:#071a32;border-radius:10px;overflow:hidden;
+}
+.progress div{height:100%;width:0;background:var(--cyan);transition:.3s}
+.quiz-question{
+ background:#142e50;border-radius:12px;padding:16px;margin:13px 0;
+}
+.quiz-question button{
+ display:block;width:100%;text-align:left;margin:7px 0;
+ background:#203c5e;font-weight:normal;
+}
+.quiz-question button.correct{background:#166534}
+.quiz-question button.wrong{background:#991b1b}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:25px}
+.home-link{
+ display:inline-block;text-decoration:none;color:#7dd3fc;
+ border:1px solid var(--border);padding:10px 16px;
+ border-radius:10px;margin:8px 0;
+}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.checkrow input{width:auto;margin-top:5px}
+.checkrow label{font-weight:normal;margin:0}
+@media(max-width:600px){
+ .container{padding:12px}
+ section{padding:16px}
+ .hero{padding:25px 17px}
+}
+</style>
+</head>
+<body>
+<div class="container">
 
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+
+<header class="hero">
+ <span class="tag">УРОК 09 · ВІД ЗОБРАЖЕННЯ ДО ВІДЕО</span>
+ <h1>🎬 ШІ створює відео, голос і цифрових двійників</h1>
+ <p style="font-size:19px;color:#bae6fd">
+ Ти вже навчився створювати зображення. Тепер час змусити їх рухатися, говорити й розповідати історії.
+ </p>
+ <p class="muted">Ти сьогодні — режисер, сценарист і звукорежисер.</p>
+</header>
+
+<section>
+ <h2>🎯 Місія уроку</h2>
+ <div class="grid">
+  <div class="mini"><div class="icon">🎥</div><b>Відеорежисер</b><p class="muted">Керує рухом об'єктів і камери.</p></div>
+  <div class="mini"><div class="icon">🎙️</div><b>Звукорежисер</b><p class="muted">Працює з голосом і музикою.</p></div>
+  <div class="mini"><div class="icon">🤖</div><b>Творець аватарів</b><p class="muted">Створює цифрових персонажів.</p></div>
+  <div class="mini"><div class="icon">🛡️</div><b>Медіадетектив</b><p class="muted">Відрізняє творчість від маніпуляції.</p></div>
+ </div>
+</section>
+
+<section>
+ <h2>1. Як ШІ створює рух?</h2>
+ <p>Генеративний ШІ може створювати не лише окреме зображення, а й послідовність кадрів.</p>
+ <div class="grid">
+  <div class="mini">
+   <div class="icon">🖼️</div>
+   <h3>Початковий кадр</h3>
+   <p class="muted">Модель отримує зображення або текстовий опис сцени.</p>
+  </div>
+  <div class="mini">
+   <div class="icon">🧠</div>
+   <h3>Прогнозування</h3>
+   <p class="muted">Модель визначає, як сцена може змінюватися в часі.</p>
+  </div>
+  <div class="mini">
+   <div class="icon">🎞️</div>
+   <h3>Послідовність кадрів</h3>
+   <p class="muted">Створюються кадри, які формують рухоме відео.</p>
+  </div>
+ </div>
+ <div class="warning">
+ <b>Важливо:</b> це спрощена схема. Сучасні відеомоделі використовують складні методи генерації, а не просто копіюють попередній кадр.
+ </div>
+ <h3>Перевір себе: розташуй етапи у правильному порядку</h3>
+ <p class="muted">Натисни на етапи в правильній послідовності.</p>
+ <div class="grid" id="sequenceOptions">
+  <button class="secondary" onclick="chooseStep('video',this)">🎞️ Готове відео</button>
+  <button class="secondary" onclick="chooseStep('predict',this)">🧠 Аналіз і прогноз руху</button>
+  <button class="secondary" onclick="chooseStep('start',this)">🖼️ Початковий кадр або опис</button>
+ </div>
+ <div class="result" id="sequenceResult">Твоя послідовність: ще не розпочато.</div>
+ <button class="secondary" onclick="resetSequence()">Скинути</button>
+</section>
+
+<section>
+ <h2>2. 🎥 Режисерська майстерня</h2>
+ <p>У статичному зображенні важливі об'єкт, стиль і освітлення. У відео додається ще один вимір — <b>рух</b>.</p>
+ <div class="result">
+ <span class="highlight">Формула відеопромпту:</span><br>
+ Об'єкт + Дія + Рух камери + Стиль / Освітлення
+ </div>
+ <div class="mini">
+ <b>Команди оператора:</b>
+ <div class="grid">
+  <div><code>close-up</code><p class="small">Крупний план</p></div>
+  <div><code>slow zoom-in</code><p class="small">Повільне наближення</p></div>
+  <div><code>pan left</code><p class="small">Поворот ліворуч</p></div>
+  <div><code>tracking shot</code><p class="small">Камера рухається за об'єктом</p></div>
+  <div><code>aerial drone shot</code><p class="small">Зйомка з висоти</p></div>
+  <div><code>cinematic</code><p class="small">Кінематографічний стиль</p></div>
+ </div>
+ </div>
+
+ <h3>Створи власний відеопромпт</h3>
+ <label>1. Що буде в кадрі?</label>
+ <input id="vObject" placeholder="Наприклад: старовинний український замок">
+ <label>2. Що робить об'єкт?</label>
+ <input id="vAction" placeholder="Наприклад: над замком повільно пролітають птахи">
+ <label>3. Як рухається камера?</label>
+ <div class="camera" id="cameraOptions">
+  <button class="active" onclick="setCamera('slow zoom-in',this)">🔍 Zoom in</button>
+  <button onclick="setCamera('pan left',this)">⬅️ Pan left</button>
+  <button onclick="setCamera('tracking shot',this)">🎯 Tracking</button>
+  <button onclick="setCamera('aerial drone shot',this)">🚁 Drone</button>
+  <button onclick="setCamera('close-up',this)">👁️ Close-up</button>
+ </div>
+ <label>4. Стиль і освітлення</label>
+ <input id="vStyle" placeholder="Наприклад: cinematic, golden hour, dramatic lighting">
+ <button onclick="makeVideoPrompt()">🎬 Сформувати відеопромпт</button>
+ <div class="result" id="videoPrompt">Тут з'явиться твій відеопромпт.</div>
+ <button class="green" onclick="copyText('videoPrompt')">📋 Скопіювати промпт</button>
+ <p class="small">Спробуй змінити лише рух камери й порівняти, як змінюється задум сцени.</p>
+</section>
+
+<section>
+ <h2>3. 🎞️ Відеолабораторія: від картинки до руху</h2>
+ <p>Ти вже створював зображення в попередньому уроці. Тепер використай його як основу для відео.</p>
+ <div class="grid">
+  <div class="mini">
+   <div class="icon">✍️</div>
+   <h3>Text to Video</h3>
+   <p>Описуєш сцену словами — ШІ створює відео.</p>
+  </div>
+  <div class="mini">
+   <div class="icon">🖼️</div>
+   <h3>Image to Video</h3>
+   <p>Завантажуєш зображення — ШІ додає рух.</p>
+  </div>
+ </div>
+ <h3>Інструменти з посібника</h3>
+ <div class="grid">
+  <div class="mini"><b>Runway</b><p class="muted">Генерація відео з тексту та зображень.</p></div>
+  <div class="mini"><b>Stable Video</b><p class="muted">Інструменти генерації відео.</p></div>
+  <div class="mini"><b>Sora</b><p class="muted">Генерація відео за текстовим описом.</p></div>
+  <div class="mini"><b>Kling AI / Luma</b><p class="muted">Альтернативні відеогенератори.</p></div>
+ </div>
+ <div class="warning">
+ <b>Зверни увагу:</b> доступність сервісів, безкоштовні ліміти та можливості тарифів змінюються. Перед роботою перевір умови використання й вікові обмеження.
+ </div>
+ <h3>План твоєї 5-секундної сцени</h3>
+ <label>Яке зображення використаєш?</label>
+ <input id="sceneImage" placeholder="Назва або короткий опис зображення">
+ <label>Що має почати рухатися?</label>
+ <input id="sceneMove" placeholder="Наприклад: вода, хмари, листя, персонаж">
+ <label>Який рух має бути?</label>
+ <textarea id="sceneMotion" placeholder="Опиши рух: напрямок, швидкість, характер, що залишається нерухомим..."></textarea>
+ <label>Який результат хочеш отримати?</label>
+ <select id="sceneGoal">
+  <option>Плавна природна анімація</option>
+  <option>Кінематографічна сцена</option>
+  <option>Фантастичний ефект</option>
+  <option>Історична реконструкція</option>
+ </select>
+ <button onclick="makeScenePlan()">Сформувати план сцени</button>
+ <div class="result" id="scenePlan">Тут з'явиться твій план.</div>
+ <button class="green" onclick="copyText('scenePlan')">📋 Скопіювати план</button>
+</section>
+
+<section>
+ <h2>4. 🎙️ Аудіолабораторія: голос і музика</h2>
+ <p>ШІ може працювати зі звуком кількома різними способами. Не плутай їх!</p>
+ <div class="grid">
+  <div class="mini">
+   <h3>🗣️ Text to Speech</h3>
+   <p>Перетворення написаного тексту на мовлення.</p>
+  </div>
+  <div class="mini">
+   <h3>🎚️ Voice Changer</h3>
+   <p>Зміна характеристик уже записаного голосу.</p>
+  </div>
+  <div class="mini">
+   <h3>🎤 Voice Cloning</h3>
+   <p>Створення голосової моделі на основі зразка голосу.</p>
+  </div>
+  <div class="mini">
+   <h3>🎵 Music Generation</h3>
+   <p>Створення музики за описом настрою, стилю чи жанру.</p>
+  </div>
+ </div>
+ <h3>Інструмент із посібника — ElevenLabs</h3>
+ <p>Може озвучувати текст, змінювати голос і створювати голосові моделі. Якість результату залежить від запису, мови, моделі та умов сервісу.</p>
+ <div class="warning">
+ <b>Безпека голосу:</b> голос — це частина особистості людини. Не завантажуй чужі записи й не створюй клон без чіткої згоди власника. Не використовуй голосову модель для обману або видавання себе за іншу людину.
+ </div>
+ <h3>Мініпрактика: підготуй текст для озвучення</h3>
+ <label>Напиши власний текст для короткого аудіоповідомлення</label>
+ <textarea id="voiceText" placeholder="Напиши 2–3 речення, які хотів би почути у виконанні ШІ..."></textarea>
+ <label>Який настрій має передати голос?</label>
+ <select id="voiceMood">
+  <option>Спокійний та доброзичливий</option>
+  <option>Енергійний та захоплений</option>
+  <option>Урочистий та впевнений</option>
+  <option>Таємничий та драматичний</option>
+  <option>Нейтральний інформаційний</option>
+ </select>
+ <button onclick="makeVoicePlan()">Підготувати завдання для озвучення</button>
+ <div class="result" id="voicePlan">Тут з'явиться твій план озвучення.</div>
+ <button class="green" onclick="copyText('voicePlan')">📋 Скопіювати</button>
+ <p class="small">Для цієї вправи достатньо звичайного синтезу мовлення. Клонувати голос не потрібно.</p>
+</section>
+
+<section>
+ <h2>5. 🤖 Цифрові двійники та ШІ-аватари</h2>
+ <p>Аватар — цифровий персонаж, який може відтворювати міміку, рухи й мовлення.</p>
+ <div class="grid">
+  <div class="mini">
+   <div class="icon">👤</div>
+   <h3>Фотоаватар</h3>
+   <p>Статичне зображення перетворюється на персонажа, який промовляє текст.</p>
+  </div>
+  <div class="mini">
+   <div class="icon">🎥</div>
+   <h3>Відеоаватар</h3>
+   <p>Цифрова версія людини, створена на основі відеозапису.</p>
+  </div>
+ </div>
+ <h3>HeyGen</h3>
+ <p>Сервіс, який дозволяє створювати відео з цифровими аватарами, озвучувати текст і використовувати різні мови.</p>
+ <div class="warning">
+ <b>Правило згоди:</b> створюй власний аватар або використовуй образ іншої людини лише з її чіткою згодою. Для неповнолітніх потрібно враховувати вікові вимоги сервісу та згоду законних представників. Не завантажуй шкільні фото чи відео інших учнів без дозволу.
+ </div>
+ <h3>Інтерактив: де межа дозволеного?</h3>
+ <div id="avatarCases">
+  <div class="quiz-question">
+   <b>Ситуація 1.</b> Ти створюєш власний аватар для навчальної презентації.
+   <div class="camera">
+    <button onclick="caseAnswer(0,0,this)">Дозволено за дотримання правил сервісу</button>
+    <button onclick="caseAnswer(0,1,this)">Завжди заборонено</button>
+   </div>
+   <div id="caseResult0" class="small"></div>
+  </div>
+  <div class="quiz-question">
+   <b>Ситуація 2.</b> Ти створюєш аватар однокласника без його відома й публікуєш відео.
+   <div class="camera">
+    <button onclick="caseAnswer(1,0,this)">Це нормально, якщо смішно</button>
+    <button onclick="caseAnswer(1,1,this)">Не можна без згоди</button>
+   </div>
+   <div id="caseResult1" class="small"></div>
+  </div>
+  <div class="quiz-question">
+   <b>Ситуація 3.</b> Ти створив відео, у якому Шевченко говорить про ChatGPT. Що треба зазначити?
+   <div class="camera">
+    <button onclick="caseAnswer(2,0,this)">Що це справжній запис Шевченка</button>
+    <button onclick="caseAnswer(2,1,this)">Що це художня ШІ-реконструкція</button>
+   </div>
+   <div id="caseResult2" class="small"></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>6. 🧠 Майстерня сценариста</h2>
+ <p>30-секундне відео потребує короткого й зрозумілого тексту. Орієнтир — приблизно 60–80 слів, залежно від темпу мовлення.</p>
+ <h3>Створи сценарій для історичного аватара</h3>
+ <label>Хто буде персонажем?</label>
+ <select id="character">
+  <option>Тарас Шевченко</option>
+  <option>Леся Українка</option>
+  <option>Іван Франко</option>
+  <option>Історична постать на мій вибір</option>
+ </select>
+ <label>Про що він або вона говоритиме?</label>
+ <select id="topic">
+  <option>Штучний інтелект у сучасному світі</option>
+  <option>Дипфейки та відповідальність</option>
+  <option>Майбутнє освіти</option>
+  <option>Творчість і технології</option>
+ </select>
+ <label>Напиши власний текст виступу</label>
+ <textarea id="scriptText" oninput="countWords()" placeholder="Напиши короткий авторський монолог. Не видавай вигаданий текст за справжню цитату історичної особи..."></textarea>
+ <div class="row">
+  <span class="highlight" id="wordCount">0 слів</span>
+  <span class="small">Орієнтир: 60–80 слів</span>
+ </div>
+ <div class="progress"><div id="wordProgress"></div></div>
+ <div id="scriptHint" class="small">Почни писати сценарій.</div>
+ <button onclick="makeScriptCard()">Створити паспорт сценарію</button>
+ <div class="result" id="scriptCard">Тут буде паспорт твого сценарію.</div>
+ <button class="green" onclick="copyText('scriptCard')">📋 Скопіювати</button>
+ <div class="warning">
+ <b>Історична точність:</b> персонаж може виголошувати сучасний текст лише як художній образ. Не приписуй історичній особі вигадані цитати чи погляди без відповідного позначення.
+ </div>
+</section>
+
+<section>
+ <h2>7. 🏆 Великий челендж: «Шевченко-аватар»</h2>
+ <p>Твоя мета — створити освітнє відео, у якому історичний персонаж розповідає про сучасний штучний інтелект.</p>
+ <div class="step"><span class="num">1</span><div><b>Портрет</b><p class="muted">Створи або підготуй зображення Тараса Шевченка. Можна використати результат роботи з уроку 8.</p></div></div>
+ <div class="step"><span class="num">2</span><div><b>Сценарій</b><p class="muted">Напиши авторський монолог приблизно на 60–80 слів.</p></div></div>
+ <div class="step"><span class="num">3</span><div><b>Анімація</b><p class="muted">За можливості використай сервіс для створення відеоаватара. Перевір доступність і правила платформи.</p></div></div>
+ <div class="step"><span class="num">4</span><div><b>Звук</b><p class="muted">Додай озвучення та музику з бібліотеки, яка дозволяє таке використання.</p></div></div>
+ <div class="step"><span class="num">5</span><div><b>Фінальний монтаж</b><p class="muted">Перевір синхронізацію, якість звуку, титри й позначення ШІ.</p></div></div>
+ <div class="good">
+ <b>Обов'язковий титр:</b><br>
+ «Художня реконструкція. Відео та озвучення створені за допомогою ШІ. Текст є авторською вигадкою, а не справжньою цитатою історичної особи».
+ </div>
+ <h3>Контроль якості проєкту</h3>
+ <div id="projectChecks">
+  <div class="checkrow"><input type="checkbox" id="p1"><label for="p1">Підготував портрет персонажа.</label></div>
+  <div class="checkrow"><input type="checkbox" id="p2"><label for="p2">Написав власний сценарій.</label></div>
+  <div class="checkrow"><input type="checkbox" id="p3"><label for="p3">Продумав рух і спосіб озвучення.</label></div>
+  <div class="checkrow"><input type="checkbox" id="p4"><label for="p4">Перевірив авторські права на музику та матеріали.</label></div>
+  <div class="checkrow"><input type="checkbox" id="p5"><label for="p5">Додав позначення ШІ-реконструкції.</label></div>
+  <div class="checkrow"><input type="checkbox" id="p6"><label for="p6">Перевірив відео перед демонстрацією.</label></div>
+ </div>
+ <div class="progress"><div id="projectProgress"></div></div>
+ <p id="projectStatus" class="muted">Виконано: 0 із 6</p>
+ <button onclick="saveProject()">📄 Сформувати звіт про проєкт</button>
+ <div class="result" id="projectReport">Тут з'явиться твій звіт.</div>
+ <button class="green" onclick="copyText('projectReport')">📋 Скопіювати звіт</button>
+</section>
+
+<section>
+ <h2>8. ⚡ Перевір себе</h2>
+ <p class="muted">Обери одну правильну відповідь у кожному запитанні.</p>
+ <div id="quiz"></div>
+ <button onclick="finishQuiz()">Перевірити відповіді</button>
+ <div class="result" id="quizResult">Тут з'явиться результат.</div>
+</section>
+
+<section>
+ <h2>📤 Що здати вчителю?</h2>
+ <div class="grid">
+  <div class="mini">
+   <h3>🎬 Основна робота</h3>
+   <p>Відео або план відеопроєкту «Шевченко-аватар».</p>
+  </div>
+  <div class="mini">
+   <h3>📝 Сценарій</h3>
+   <p>Авторський текст, який персонаж промовляє у відео.</p>
+  </div>
+  <div class="mini">
+   <h3>💡 Рефлексія</h3>
+   <p>Коротко: що вдалося, що було складним, де ШІ помилився або спотворив результат?</p>
+  </div>
+ </div>
+ <div class="warning">
+ Зберігай матеріали на Google Drive або в іншому дозволеному хмарному сховищі. Не покладайся на файли, що залишаються на шкільному комп'ютері.
+ </div>
+</section>
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+
+<footer>Курс «Штучний інтелект і суспільство» · 10 клас</footer>
+</div>
+
+<script>
+let cameraMove='slow zoom-in';
+let sequence=[];
+const correctSequence=['start','predict','video'];
+
+function chooseStep(value,button){
+ if(sequence.length>=3)return;
+ if(sequence.includes(value))return;
+ sequence.push(value);
+ button.disabled=true;
+ button.style.opacity='.45';
+ const names={start:'Початковий кадр або опис',predict:'Аналіз і прогноз руху',video:'Готове відео'};
+ document.getElementById('sequenceResult').textContent=
+ 'Твоя послідовність: '+sequence.map(x=>names[x]).join(' → ');
+ if(sequence.length===3){
+  const ok=sequence.every((x,i)=>x===correctSequence[i]);
+  document.getElementById('sequenceResult').textContent+=
+  ok?' ✓ Правильно!':' ✗ Послідовність неправильна. Спробуй ще раз.';
+ }
+}
+function resetSequence(){
+ sequence=[];
+ document.querySelectorAll('#sequenceOptions button').forEach(b=>{
+  b.disabled=false;b.style.opacity='1';
+ });
+ document.getElementById('sequenceResult').textContent='Твоя послідовність: ще не розпочато.';
+}
+
+function setCamera(value,button){
+ cameraMove=value;
+ document.querySelectorAll('#cameraOptions button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+}
+function makeVideoPrompt(){
+ const o=document.getElementById('vObject').value.trim();
+ const a=document.getElementById('vAction').value.trim();
+ const s=document.getElementById('vStyle').value.trim();
+ if(!o||!a||!s){alert('Заповни всі поля відеопромпту.');return;}
+ document.getElementById('videoPrompt').textContent=
+ `${o}. ${a}. Camera movement: ${cameraMove}. Style and lighting: ${s}. Smooth natural motion, consistent scene.`;
+}
+function makeScenePlan(){
+ const image=document.getElementById('sceneImage').value.trim();
+ const move=document.getElementById('sceneMove').value.trim();
+ const motion=document.getElementById('sceneMotion').value.trim();
+ const goal=document.getElementById('sceneGoal').value;
+ if(!image||!move||!motion){alert('Заповни всі поля плану сцени.');return;}
+ document.getElementById('scenePlan').textContent=
+ `ПЛАН ВІДЕОСЦЕНИ\nЗображення: ${image}\nОб'єкт руху: ${move}\nОпис руху: ${motion}\nБажаний результат: ${goal}\nТривалість: приблизно 5 секунд.\nЗбережи основну композицію зображення та уникай зайвих змін сцени.`;
+}
+function makeVoicePlan(){
+ const text=document.getElementById('voiceText').value.trim();
+ const mood=document.getElementById('voiceMood').value;
+ if(!text){alert('Спочатку напиши текст.');return;}
+ document.getElementById('voicePlan').textContent=
+ `ЗАВДАННЯ ДЛЯ ОЗВУЧЕННЯ\nТекст: ${text}\nНастрій: ${mood}\nПобажання: природна вимова, чітка дикція, відповідні паузи та інтонація.`;
+}
+function countWords(){
+ const t=document.getElementById('scriptText').value.trim();
+ const count=t?t.split(/\s+/).length:0;
+ document.getElementById('wordCount').textContent=count+' слів';
+ document.getElementById('wordProgress').style.width=Math.min(count/80*100,100)+'%';
+ let hint='';
+ if(count===0)hint='Почни писати сценарій.';
+ else if(count<50)hint='Текст ще короткий. Додай кілька змістовних речень.';
+ else if(count<=80)hint='Чудово! Ти наближаєшся до потрібної тривалості.';
+ else hint='Текст уже довший за орієнтир. Подумай, що можна скоротити.';
+ document.getElementById('scriptHint').textContent=hint;
+}
+function makeScriptCard(){
+ const text=document.getElementById('scriptText').value.trim();
+ if(!text){alert('Напиши сценарій.');return;}
+ const character=document.getElementById('character').value;
+ const topic=document.getElementById('topic').value;
+ const count=text.split(/\s+/).length;
+ document.getElementById('scriptCard').textContent=
+ `ПАСПОРТ СЦЕНАРІЮ\nПерсонаж: ${character}\nТема: ${topic}\nКількість слів: ${count}\nОрієнтовна тривалість: ${Math.max(1,Math.round(count/130*60))} секунд\n\nТЕКСТ:\n${text}\n\nПримітка: художній авторський текст, не справжня цитата історичної особи.`;
+}
+function caseAnswer(n,answer,button){
+ const results=[
+  ['Правильно. Власний аватар можна створювати з дотриманням правил платформи.','Неправильно. Власний аватар не є автоматично забороненим.'],
+  ['Неправильно. Публікувати образ іншої людини без її згоди не можна.','Правильно. Потрібна чітка згода людини.'],
+  ['Неправильно. Не можна видавати вигадане відео за справжній історичний запис.','Правильно. Глядач має знати, що це ШІ-реконструкція.']
+ ];
+ document.getElementById('caseResult'+n).textContent=results[n][answer];
+ document.getElementById('caseResult'+n).style.color=
+ (n===0?answer===0:answer===1)?'#4ade80':'#fb7185';
+ button.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+function saveProject(){
+ const labels=[
+ 'Портрет персонажа','Авторський сценарій','План руху й озвучення',
+ 'Перевірка прав на матеріали','Позначення ШІ-реконструкції','Перевірка фінального відео'
+ ];
+ const done=labels.filter((x,i)=>document.getElementById('p'+(i+1)).checked);
+ const missing=labels.filter((x,i)=>!document.getElementById('p'+(i+1)).checked);
+ document.getElementById('projectReport').textContent=
+ `ЗВІТ ПРО ПРОЄКТ «ШЕВЧЕНКО-АВАТАР»\nВиконано: ${done.length} із 6\n\nВиконано:\n${done.length?done.map(x=>'✓ '+x).join('\n'):'Поки немає виконаних пунктів.'}\n\nЩе потрібно:\n${missing.length?missing.map(x=>'□ '+x).join('\n'):'Усі пункти виконано!'}\n\nМісце для посилання на роботу: __________________`;
+}
+function updateProject(){
+ const n=[1,2,3,4,5,6].filter(i=>document.getElementById('p'+i).checked).length;
+ document.getElementById('projectProgress').style.width=(n/6*100)+'%';
+ document.getElementById('projectStatus').textContent='Виконано: '+n+' із 6';
+}
+document.querySelectorAll('#projectChecks input').forEach(x=>x.addEventListener('change',updateProject));
+function copyText(id){
+ const text=document.getElementById(id).textContent;
+ if(!text||text.startsWith('Тут')){alert('Спочатку створи результат.');return;}
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>alert('Скопійовано!')).catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
+}
+function fallbackCopy(text){
+ const area=document.createElement('textarea');
+ area.value=text;document.body.appendChild(area);
+ area.select();
+ try{document.execCommand('copy');alert('Скопійовано!');}
+ catch(e){alert('Не вдалося скопіювати. Виділи текст вручну.');}
+ area.remove();
+}
+
+const questions=[
+ {q:'Як працює генерація відео за допомогою ШІ?',a:['Знімає кадри камерою сервера','Моделює послідовність кадрів і рух','Бере відео зі стоків','Зшиває картинки з інтернету'],c:1},
+ {q:'Що означає Image to Video?',a:['Перетворення відео на текст','Створення музики','Анімація статичного зображення','Видалення фону'],c:2},
+ {q:'Що таке Text to Speech?',a:['Перетворення тексту на мовлення','Клонування обличчя','Монтаж відео','Створення фотографії'],c:0},
+ {q:'Що таке Voice Cloning?',a:['Зміна гучності','Створення голосової моделі за зразком голосу','Видалення шуму','Переклад тексту'],c:1},
+ {q:'Що є важливим елементом відеопромпту?',a:['Лише колір фону','Розмір файлу','Рух камери та дія об’єкта','Назва комп’ютера'],c:2},
+ {q:'Що потрібно зробити перед створенням аватара іншої людини?',a:['Отримати її чітку згоду','Просто знайти її фото','Змінити ім’я файлу','Нічого'],c:0},
+ {q:'Як потрібно позначати вигадане відео з історичною особою?',a:['Як справжній історичний запис','Не потрібно позначати','Як художню ШІ-реконструкцію','Як документальний архів'],c:2}
+];
+let answers={};
+function renderQuiz(){
+ const root=document.getElementById('quiz');
+ root.innerHTML='';
+ questions.forEach((q,i)=>{
+  const box=document.createElement('div');box.className='quiz-question';
+  const title=document.createElement('b');title.textContent=(i+1)+'. '+q.q;box.appendChild(title);
+  q.a.forEach((a,j)=>{
+   const b=document.createElement('button');b.textContent=String.fromCharCode(65+j)+'. '+a;
+   b.onclick=()=>{
+    if(answers[i]!==undefined)return;
+    answers[i]=j;
+    b.style.outline='2px solid #38bdf8';
+   };
+   box.appendChild(b);
+  });
+  root.appendChild(box);
+ });
+}
+function finishQuiz(){
+ if(Object.keys(answers).length!==questions.length){
+  document.getElementById('quizResult').textContent='Дай відповідь на всі запитання.';
+  return;
+ }
+ let score=0;
+ document.querySelectorAll('#quiz .quiz-question').forEach((box,i)=>{
+  const buttons=box.querySelectorAll('button');
+  buttons.forEach((b,j)=>{
+   b.disabled=true;
+   if(j===questions[i].c)b.classList.add('correct');
+   if(j===answers[i]&&j!==questions[i].c)b.classList.add('wrong');
+  });
+  if(answers[i]===questions[i].c)score++;
+ });
+ document.getElementById('quizResult').textContent=
+ `Твій результат: ${score} із ${questions.length} правильних відповідей.\n`+
+ (score===questions.length?'Чудова робота! Ти впевнено орієнтуєшся в темі.':
+ score>=5?'Гарний результат! Переглянь питання, де помилився.':
+ 'Повернися до матеріалу та спробуй ще раз.');
+}
+renderQuiz();
+</script>
+</body>
+</html>
