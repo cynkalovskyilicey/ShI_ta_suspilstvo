@@ -1,1 +1,1073 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 10 | Цифрова синергія — ШІ та суспільство</title>
+
+<style>
+:root {
+    --bg:#071225;
+    --card:#102543;
+    --card2:#142e50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --yellow:#facc15;
+    --green:#34d399;
+    --red:#fb7185;
+    --text:#f1f5f9;
+    --muted:#a9bad0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+.container{max-width:1100px;margin:auto;padding:24px}
+.hero{
+    padding:42px 30px;
+    border:1px solid var(--border);
+    border-radius:22px;
+    background:linear-gradient(135deg,#102d52,#102543 60%,#123b58);
+    margin:20px 0 30px;
+}
+.eyebrow{
+    color:var(--cyan);
+    font-weight:bold;
+    letter-spacing:2px;
+    font-size:13px;
+    text-transform:uppercase;
+}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}
+h2{font-size:27px;margin:0 0 14px}
+h3{font-size:20px;margin:0 0 10px;color:var(--cyan)}
+p{margin:9px 0}
+.muted{color:var(--muted)}
+.section{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    margin:22px 0;
+}
+.section-number{
+    color:var(--yellow);
+    font-weight:bold;
+    font-size:13px;
+    letter-spacing:1px;
+    margin-bottom:7px;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+    margin:16px 0;
+}
+.tool-card{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+}
+.tool-card strong{color:var(--cyan);font-size:18px}
+.tool-icon{font-size:28px;margin-bottom:8px}
+.tag{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:20px;
+    background:#1e4169;
+    color:#bae6fd;
+    font-size:12px;
+    margin:3px 3px 3px 0;
+}
+.callout{
+    background:#132f4e;
+    border-left:4px solid var(--yellow);
+    border-radius:8px;
+    padding:15px 18px;
+    margin:16px 0;
+}
+.info{
+    background:#102f3e;
+    border-left:4px solid var(--cyan);
+    border-radius:8px;
+    padding:14px 17px;
+    margin:14px 0;
+}
+.warning{
+    background:#382638;
+    border-left:4px solid var(--red);
+    border-radius:8px;
+    padding:14px 17px;
+    margin:14px 0;
+}
+button,.btn{
+    border:0;
+    border-radius:9px;
+    background:var(--blue);
+    color:white;
+    font-weight:bold;
+    padding:11px 17px;
+    cursor:pointer;
+    font-size:14px;
+    display:inline-block;
+    text-decoration:none;
+    margin:5px 4px 5px 0;
+}
+button:hover,.btn:hover{filter:brightness(1.15)}
+button.secondary{background:#29476b}
+button.green{background:#047857}
+button.yellow{background:#a16207}
+input,textarea,select{
+    width:100%;
+    background:#071a31;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:11px 12px;
+    font:inherit;
+    margin:5px 0 12px;
+}
+textarea{min-height:90px;resize:vertical}
+label{display:block;color:#cbd5e1;font-size:14px;margin-top:8px}
+.result{
+    background:#071a31;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    margin-top:14px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+.steps{counter-reset:step}
+.step{
+    position:relative;
+    padding:4px 0 15px 43px;
+    min-height:45px;
+}
+.step:before{
+    counter-increment:step;
+    content:counter(step);
+    position:absolute;
+    left:0;top:0;
+    width:29px;height:29px;
+    border-radius:50%;
+    background:var(--blue);
+    display:grid;
+    place-items:center;
+    font-weight:bold;
+}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid var(--border);padding:10px;text-align:left}
+th{background:#18385e;color:var(--cyan)}
+td{background:#0c2039}
+.table-wrap{overflow-x:auto}
+.board{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(170px,1fr));
+    gap:10px;
+    margin:16px 0;
+}
+.column{
+    background:#0a1c32;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+    min-height:150px;
+}
+.column h4{margin:0 0 10px;color:var(--cyan)}
+.task{
+    background:#1a3658;
+    border-radius:8px;
+    padding:10px;
+    margin:7px 0;
+    font-size:14px;
+}
+.task small{display:block;color:var(--muted);margin-top:5px}
+.task select{font-size:12px;padding:6px;margin:7px 0 0}
+.progress{
+    height:10px;
+    background:#071a31;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0;
+}
+.progress-bar{
+    height:100%;
+    width:0;
+    background:var(--green);
+    transition:width .3s;
+}
+.quiz-question{
+    background:#0b1e36;
+    padding:15px;
+    border-radius:12px;
+    margin:13px 0;
+}
+.quiz-question label{
+    display:flex;
+    gap:9px;
+    align-items:flex-start;
+    padding:5px;
+    cursor:pointer;
+}
+.quiz-question input{width:auto;margin:4px 0}
+.correct{color:var(--green)}
+.incorrect{color:var(--red)}
+.home-link{
+    display:inline-block;
+    color:var(--cyan);
+    text-decoration:none;
+    font-weight:bold;
+    margin:12px 0;
+}
+.home-link:hover{text-decoration:underline}
+.footer{
+    text-align:center;
+    color:var(--muted);
+    padding:30px 10px;
+}
+@media(max-width:750px){
+    .container{padding:13px}
+    .hero,.section{padding:20px}
+    .board{grid-template-columns:1fr 1fr}
+}
+@media(max-width:450px){
+    .board{grid-template-columns:1fr}
+    h2{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+← На головну сторінку курсу
+</a>
+
+<header class="hero">
+    <div class="eyebrow">ШТУЧНИЙ ІНТЕЛЕКТ І СУСПІЛЬСТВО · УРОК 10</div>
+    <h1>Цифрова синергія</h1>
+    <h2>Будуємо інтелектуальний командний хаб із ШІ</h2>
+    <p class="muted">
+        Від окремих генерацій — до цілісного цифрового проєкту.
+        Навчимося організовувати ідеї, матеріали, завдання та результати.
+    </p>
+    <div style="margin-top:18px">
+        <span class="tag">Miro AI</span>
+        <span class="tag">Canva Bulk Create</span>
+        <span class="tag">Notion AI</span>
+        <span class="tag">Командна робота</span>
+        <span class="tag">Цифрове портфоліо</span>
+    </div>
+</header>
+
+<!-- 1 -->
+<section class="section">
+    <div class="section-number">01 · ВИКЛИК УРОКУ</div>
+    <h2>Картинка — це сировина. Цінність — у контексті</h2>
+    <p>
+        Ти вже вмієш створювати тексти, зображення, відео й аудіо.
+        Але окремі файли ще не є готовим проєктом.
+    </p>
+    <p>
+        Справжня цифрова робота починається тоді, коли всі матеріали
+        мають своє місце, завдання розподілені, а команда розуміє,
+        що вже зроблено і що потрібно виконати далі.
+    </p>
+
+    <div class="grid">
+        <div class="tool-card">
+            <div class="tool-icon">💡</div>
+            <strong>Ідеї</strong>
+            <p class="muted">Збираємо думки, пропозиції та рішення.</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-icon">🎨</div>
+            <strong>Матеріали</strong>
+            <p class="muted">Створюємо візуали, тексти, відео й аудіо.</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-icon">📋</div>
+            <strong>Організація</strong>
+            <p class="muted">Розподіляємо ролі, завдання та терміни.</p>
+        </div>
+        <div class="tool-card">
+            <div class="tool-icon">🌐</div>
+            <strong>Портфоліо</strong>
+            <p class="muted">Об'єднуємо результати в єдиний простір.</p>
+        </div>
+    </div>
+
+    <div class="callout">
+        <strong>Головне запитання:</strong>
+        Як перетворити набір окремих файлів на систему,
+        у якій легко працювати, знаходити потрібне та показувати результат?
+    </div>
+</section>
+
+<!-- 2 -->
+<section class="section">
+    <div class="section-number">02 · ІНСТРУМЕНТИ</div>
+    <h2>Три сервіси — три різні завдання</h2>
+    <p>Не потрібно використовувати всі інструменти одночасно. Важливо розуміти, для чого кожен із них потрібен.</p>
+
+    <div class="grid">
+        <div class="tool-card">
+            <div class="tool-icon">🧠</div>
+            <strong>Miro AI</strong>
+            <p>Цифрова дошка для спільного мислення.</p>
+            <ul>
+                <li>Брейншторми</li>
+                <li>Стікери та діаграми</li>
+                <li>Інтелект-карти</li>
+                <li>Спільне обговорення</li>
+            </ul>
+            <a class="btn" href="https://miro.com/" target="_blank" rel="noopener">Відкрити Miro ↗</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">🎨</div>
+            <strong>Canva Magic Studio</strong>
+            <p>Створення та оформлення візуального контенту.</p>
+            <ul>
+                <li>Bulk Create — масове створення</li>
+                <li>Brand Kit — єдиний стиль</li>
+                <li>Content Planner — планування публікацій</li>
+                <li>Magic Switch — зміна формату</li>
+            </ul>
+            <a class="btn" href="https://www.canva.com/" target="_blank" rel="noopener">Відкрити Canva ↗</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">📚</div>
+            <strong>Notion AI</strong>
+            <p>Організація знань і матеріалів проєкту.</p>
+            <ul>
+                <li>Сторінки та бази даних</li>
+                <li>Prompt Library</li>
+                <li>Project Tracker</li>
+                <li>Вбудовані матеріали</li>
+            </ul>
+            <a class="btn" href="https://www.notion.so/" target="_blank" rel="noopener">Відкрити Notion ↗</a>
+        </div>
+    </div>
+
+    <div class="info">
+        <strong>Стратегія:</strong> Miro — обговорюємо, Canva — оформлюємо,
+        Notion — організовуємо та зберігаємо.
+    </div>
+</section>
+
+<!-- 3 -->
+<section class="section">
+    <div class="section-number">03 · ІНТЕРАКТИВ</div>
+    <h2>Архітектор цифрового хабу</h2>
+    <p>
+        Уяви, що твоя команда створює проєкт «Школа майбутнього».
+        Потрібно вирішити, де зберігатиметься кожен тип матеріалів.
+        Обери інструмент для кожного завдання.
+    </p>
+
+    <div class="grid">
+        <div>
+            <label>Де команда обговорюватиме ідеї та створюватиме схеми?</label>
+            <select id="choice1">
+                <option value="">Обери інструмент</option>
+                <option value="Miro">Miro</option>
+                <option value="Canva">Canva</option>
+                <option value="Notion">Notion</option>
+            </select>
+        </div>
+        <div>
+            <label>Де створюватимуть плакати й картки?</label>
+            <select id="choice2">
+                <option value="">Обери інструмент</option>
+                <option value="Miro">Miro</option>
+                <option value="Canva">Canva</option>
+                <option value="Notion">Notion</option>
+            </select>
+        </div>
+        <div>
+            <label>Де зберігатимуться матеріали та план проєкту?</label>
+            <select id="choice3">
+                <option value="">Обери інструмент</option>
+                <option value="Miro">Miro</option>
+                <option value="Canva">Canva</option>
+                <option value="Notion">Notion</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="checkArchitecture()">Перевірити рішення</button>
+    <div id="architectureResult" class="result" style="display:none"></div>
+</section>
+
+<!-- 4 -->
+<section class="section">
+    <div class="section-number">04 · CANVA BULK CREATE</div>
+    <h2>Один шаблон — багато готових карток</h2>
+    <p>
+        Уяви, що потрібно створити 10 карток із цитатами.
+        Замість того щоб оформлювати кожну окремо, можна підготувати
+        таблицю даних і використати один шаблон Canva.
+    </p>
+
+    <div class="steps">
+        <div class="step"><strong>Підготуй дані.</strong> Створи таблицю з іменами авторів та цитатами.</div>
+        <div class="step"><strong>Створи шаблон.</strong> У Canva підготуй одну картку з полями для тексту й автора.</div>
+        <div class="step"><strong>Підключи дані.</strong> Відкрий Apps → Bulk Create та завантаж CSV.</div>
+        <div class="step"><strong>З'єднай поля.</strong> Прив'яжи текстові блоки до стовпців таблиці.</div>
+        <div class="step"><strong>Створи серію.</strong> Canva сформує окремі сторінки з різними даними.</div>
+    </div>
+
+    <div class="callout">
+        <strong>Brand Kit</strong> — набір фірмових елементів: логотип,
+        кольори та шрифти. Він допомагає зберігати єдиний стиль дизайнів.
+    </div>
+
+    <h3>Мінілабораторія: підготуй власні дані</h3>
+    <p class="muted">
+        Заповни таблицю. Можна використати власні короткі вислови,
+        перевірені цитати або гасла для шкільного проєкту.
+    </p>
+
+    <div class="table-wrap">
+        <table id="quoteTable">
+            <thead>
+                <tr><th>Автор</th><th>Текст картки</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input placeholder="Автор 1" aria-label="Автор 1"></td>
+                    <td><input placeholder="Текст картки 1" aria-label="Текст картки 1"></td>
+                </tr>
+                <tr>
+                    <td><input placeholder="Автор 2" aria-label="Автор 2"></td>
+                    <td><input placeholder="Текст картки 2" aria-label="Текст картки 2"></td>
+                </tr>
+                <tr>
+                    <td><input placeholder="Автор 3" aria-label="Автор 3"></td>
+                    <td><input placeholder="Текст картки 3" aria-label="Текст картки 3"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button class="secondary" onclick="addQuoteRow()">+ Додати рядок</button>
+    <button onclick="downloadCSV()">Завантажити CSV</button>
+    <div id="csvStatus" class="muted"></div>
+
+    <div class="info">
+        <strong>Важливо:</strong> якщо використовуєш цитати відомих людей,
+        перевір автора й точність тексту. Не приписуй людині вигадані слова.
+    </div>
+</section>
+
+<!-- 5 -->
+<section class="section">
+    <div class="section-number">05 · PROJECT TRACKER</div>
+    <h2>Керуй проєктом, а не хаосом</h2>
+    <p>
+        У командній роботі важливо бачити не лише список завдань,
+        а й те, на якому етапі перебуває кожне з них.
+    </p>
+
+    <div class="grid">
+        <div class="tool-card">
+            <strong>To Do</strong>
+            <p class="muted">Ще не розпочато.</p>
+        </div>
+        <div class="tool-card">
+            <strong>In Progress</strong>
+            <p class="muted">Завдання виконується.</p>
+        </div>
+        <div class="tool-card">
+            <strong>Review</strong>
+            <p class="muted">Перевіряємо якість і етику.</p>
+        </div>
+        <div class="tool-card">
+            <strong>Done</strong>
+            <p class="muted">Завдання завершено.</p>
+        </div>
+    </div>
+
+    <h3>Інтерактивна дошка завдань</h3>
+    <p class="muted">Додай завдання та змінюй його статус. Подивись, як змінюється стан проєкту.</p>
+
+    <label for="taskInput">Нове завдання</label>
+    <input id="taskInput" placeholder="Наприклад: підготувати обкладинку проєкту">
+
+    <label for="taskOwner">Відповідальний</label>
+    <input id="taskOwner" placeholder="Ім'я учасника">
+
+    <button onclick="addTask()">+ Додати завдання</button>
+
+    <div class="progress">
+        <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <div id="progressText" class="muted">Завершено: 0 із 0 завдань</div>
+
+    <div class="board">
+        <div class="column">
+            <h4>📌 To Do</h4>
+            <div id="todo"></div>
+        </div>
+        <div class="column">
+            <h4>⚙️ In Progress</h4>
+            <div id="progress"></div>
+        </div>
+        <div class="column">
+            <h4>🔍 Review</h4>
+            <div id="review"></div>
+        </div>
+        <div class="column">
+            <h4>✅ Done</h4>
+            <div id="done"></div>
+        </div>
+    </div>
+
+    <button class="secondary" onclick="resetBoard()">Очистити дошку</button>
+
+    <div class="info">
+        Спробуй створити щонайменше чотири завдання, призначити відповідальних
+        і перевести одне завдання через усі етапи до Done.
+    </div>
+</section>
+
+<!-- 6 -->
+<section class="section">
+    <div class="section-number">06 · NOTION HUB</div>
+    <h2>Збираємо цифровий хаб проєкту</h2>
+    <p>
+        Notion може стати головною сторінкою, де зібрані посилання,
+        матеріали, ролі команди, план роботи та результати.
+    </p>
+
+    <div class="grid">
+        <div class="tool-card">
+            <strong>🖼 Обкладинка</strong>
+            <p class="muted">Візуально представляє тему проєкту.</p>
+        </div>
+        <div class="tool-card">
+            <strong>🗂 Галерея</strong>
+            <p class="muted">Найкращі зображення, відео та роботи.</p>
+        </div>
+        <div class="tool-card">
+            <strong>🔗 Ресурси</strong>
+            <p class="muted">Посилання на презентації, дошки й файли.</p>
+        </div>
+        <div class="tool-card">
+            <strong>👥 Команда</strong>
+            <p class="muted">Учасники та їхні обов'язки.</p>
+        </div>
+    </div>
+
+    <h3>Конструктор структури хабу</h3>
+    <p class="muted">
+        Заповни поля — сторінка сформує план твого цифрового простору.
+        Це не готовий проєкт, а структура, яку потрібно реалізувати в Notion.
+    </p>
+
+    <label>Назва проєкту</label>
+    <input id="hubName" placeholder="Наприклад: Школа майбутнього">
+
+    <label>Коротка мета проєкту</label>
+    <textarea id="hubGoal" placeholder="Що ви створюєте та для кого?"></textarea>
+
+    <label>Учасники та їхні ролі</label>
+    <textarea id="hubTeam" placeholder="Олена — дизайн; Андрій — дослідження; Марія — презентація..."></textarea>
+
+    <label>Посилання на головні матеріали</label>
+    <textarea id="hubLinks" placeholder="Посилання на Canva, Miro, Google Drive тощо"></textarea>
+
+    <label>Що буде в галереї результатів?</label>
+    <textarea id="hubGallery" placeholder="3 зображення, відео, презентація, інфографіка..."></textarea>
+
+    <button onclick="buildHub()">Сформувати структуру хабу</button>
+    <button class="secondary" onclick="copyHub()">Копіювати структуру</button>
+
+    <div id="hubResult" class="result" style="display:none"></div>
+    <div id="hubStatus" class="muted"></div>
+</section>
+
+<!-- 7 -->
+<section class="section">
+    <div class="section-number">07 · ЕМБЕДІНГ</div>
+    <h2>Склеюємо все докупи</h2>
+    <p>
+        Ембедінг — це вбудовування матеріалу з іншого сервісу
+        безпосередньо в сторінку.
+    </p>
+
+    <div class="steps">
+        <div class="step"><strong>Canva + Notion.</strong> Вбудуй презентацію або дизайн, щоб переглядати його в робочому просторі.</div>
+        <div class="step"><strong>Miro + Notion.</strong> Додай спільну дошку з ідеями та схемами.</div>
+        <div class="step"><strong>Відео й аудіо.</strong> Додай посилання на створений медіаматеріал.</div>
+    </div>
+
+    <div class="callout">
+        <strong>Зверни увагу:</strong> вбудований контент не завжди автоматично
+        доступний усім. Перевір налаштування доступу до документа або посилання.
+        Іноді сервіс показує лише попередній перегляд.
+    </div>
+
+    <h3>Перевір себе: що має бути в хабі?</h3>
+    <div id="hubChecklist">
+        <label><input type="checkbox" class="check-item" style="width:auto"> Є зрозуміла назва та мета проєкту.</label>
+        <label><input type="checkbox" class="check-item" style="width:auto"> Є обкладинка та єдиний стиль.</label>
+        <label><input type="checkbox" class="check-item" style="width:auto"> Є галерея найкращих робіт.</label>
+        <label><input type="checkbox" class="check-item" style="width:auto"> Є посилання на презентацію та інші ресурси.</label>
+        <label><input type="checkbox" class="check-item" style="width:auto"> Вказані учасники та їхні ролі.</label>
+        <label><input type="checkbox" class="check-item" style="width:auto"> Є список завдань і стан їх виконання.</label>
+        <label><input type="checkbox" class="check-item" style="width:auto"> Перевірено доступ до всіх матеріалів.</label>
+    </div>
+    <div class="progress"><div id="checkProgress" class="progress-bar"></div></div>
+    <div id="checkText" class="muted">Виконано: 0 із 7 пунктів</div>
+</section>
+
+<!-- 8 -->
+<section class="section">
+    <div class="section-number">08 · ПРАКТИЧНА РОБОТА</div>
+    <h2>Фабрика контенту: 10 карток за один шаблон</h2>
+    <p><strong>Мета:</strong> зрозуміти, як автоматизувати повторювану роботу за допомогою даних і шаблонів.</p>
+
+    <div class="steps">
+        <div class="step">Підготуй таблицю з 10 перевіреними цитатами або власними гаслами.</div>
+        <div class="step">Збережи таблицю у форматі CSV за допомогою мінілабораторії на цій сторінці або Google Sheets.</div>
+        <div class="step">Створи одну картку в Canva: текст, автор, оформлення.</div>
+        <div class="step">Скористайся Bulk Create, щоб підставити дані в шаблон.</div>
+        <div class="step">Перевір усі картки: чи немає помилок, обрізаного тексту або неправильних авторів.</div>
+        <div class="step">Збережи результат у спільній папці проєкту.</div>
+    </div>
+
+    <div class="info">
+        <strong>Результат:</strong> серія карток в одному стилі,
+        створена з використанням одного шаблону та таблиці даних.
+    </div>
+</section>
+
+<!-- 9 -->
+<section class="section">
+    <div class="section-number">09 · ВЕЛИКИЙ ЧЕЛЕНДЖ</div>
+    <h2>Цифровий хаб проєкту</h2>
+    <p>
+        Створи головну сторінку в Notion для свого командного ШІ-проєкту.
+        Вона має бути зрозумілою навіть людині, яка вперше відкрила її.
+    </p>
+
+    <div class="callout">
+        <strong>Що потрібно створити:</strong>
+        повноцінний цифровий простір, який показує не лише фінальний результат,
+        а й організацію роботи команди.
+    </div>
+
+    <div class="steps">
+        <div class="step"><strong>Обкладинка.</strong> Створи тематичне зображення та використай його як обкладинку сторінки.</div>
+        <div class="step"><strong>Галерея.</strong> Додай три найкращі зображення та одне відео з попередніх уроків.</div>
+        <div class="step"><strong>Ресурси.</strong> Вбудуй презентацію Canva та посилання на спільну дошку Miro.</div>
+        <div class="step"><strong>Команда.</strong> Додай учасників і короткий опис обов'язків кожного.</div>
+        <div class="step"><strong>Prompt Library.</strong> Збережи найкращі промпти, які команда реально використовувала, разом із результатами.</div>
+        <div class="step"><strong>Project Tracker.</strong> Додай завдання та їхні статуси: To Do, In Progress, Review, Done.</div>
+        <div class="step"><strong>Перевірка.</strong> Відкрий хаб за посиланням і переконайся, що матеріали доступні.</div>
+    </div>
+
+    <h3>Критерії готовності</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Критерій</th><th>Що перевіряємо</th></tr></thead>
+            <tbody>
+                <tr><td>Структура</td><td>Усі матеріали мають зрозумілі розділи.</td></tr>
+                <tr><td>Візуальний стиль</td><td>Єдина кольорова гама й оформлення.</td></tr>
+                <tr><td>Командна робота</td><td>Зрозуміло, хто за що відповідає.</td></tr>
+                <tr><td>Організація</td><td>Є завдання та їхні статуси.</td></tr>
+                <tr><td>Доступність</td><td>Посилання відкриваються, права доступу налаштовані.</td></tr>
+                <tr><td>Портфоліо</td><td>Є найкращі результати роботи команди.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- 10 -->
+<section class="section">
+    <div class="section-number">10 · САМОПЕРЕВІРКА</div>
+    <h2>Квіз: перевір свої знання</h2>
+    <p class="muted">Обери одну правильну відповідь у кожному запитанні.</p>
+
+    <form id="quizForm">
+        <div class="quiz-question">
+            <strong>1. Яка функція Canva дозволяє створювати багато дизайнів із різними даними на основі одного шаблону?</strong>
+            <label><input type="radio" name="q1" value="a"> A. Magic Eraser</label>
+            <label><input type="radio" name="q1" value="b"> B. Bulk Create</label>
+            <label><input type="radio" name="q1" value="c"> C. Auto Background</label>
+            <label><input type="radio" name="q1" value="d"> D. Smart Resize</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>2. Що таке Brand Kit у Canva?</strong>
+            <label><input type="radio" name="q2" value="a"> A. Платний шаблон</label>
+            <label><input type="radio" name="q2" value="b"> B. Набір логотипа, кольорів і шрифтів для єдиного стилю</label>
+            <label><input type="radio" name="q2" value="c"> C. Підписка для дизайнерів</label>
+            <label><input type="radio" name="q2" value="d"> D. Сертифікат дизайнера</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>3. Який інструмент найкраще підходить для командного брейнштормінгу на цифровій дошці?</strong>
+            <label><input type="radio" name="q3" value="a"> A. PowerPoint</label>
+            <label><input type="radio" name="q3" value="b"> B. Miro</label>
+            <label><input type="radio" name="q3" value="c"> C. Spotify</label>
+            <label><input type="radio" name="q3" value="d"> D. YouTube</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>4. Для чого можна використовувати Notion AI?</strong>
+            <label><input type="radio" name="q4" value="a"> A. Тільки для виправлення граматики</label>
+            <label><input type="radio" name="q4" value="b"> B. Для роботи з текстом, узагальнення, аналізу та спілкування з ШІ</label>
+            <label><input type="radio" name="q4" value="c"> C. Тільки для створення таблиць</label>
+            <label><input type="radio" name="q4" value="d"> D. Тільки для відеомонтажу</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>5. Що означає ембедінг у контексті Notion?</strong>
+            <label><input type="radio" name="q5" value="a"> A. Шифрування файлів</label>
+            <label><input type="radio" name="q5" value="b"> B. Вбудовування контенту з інших сервісів у сторінку</label>
+            <label><input type="radio" name="q5" value="c"> C. Видалення старих матеріалів</label>
+            <label><input type="radio" name="q5" value="d"> D. Назва підписки</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>6. Навіщо потрібен Project Tracker?</strong>
+            <label><input type="radio" name="q6" value="a"> A. Щоб генерувати зображення</label>
+            <label><input type="radio" name="q6" value="b"> B. Щоб відстежувати завдання та етапи їх виконання</label>
+            <label><input type="radio" name="q6" value="c"> C. Щоб перекладати тексти</label>
+            <label><input type="radio" name="q6" value="d"> D. Щоб створювати музику</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>7. Що потрібно перевірити перед тим, як поділитися цифровим хабом?</strong>
+            <label><input type="radio" name="q7" value="a"> A. Лише колір обкладинки</label>
+            <label><input type="radio" name="q7" value="b"> B. Чи доступні матеріали та чи правильно налаштовані права доступу</label>
+            <label><input type="radio" name="q7" value="c"> C. Чи є в ньому якомога більше сторінок</label>
+            <label><input type="radio" name="q7" value="d"> D. Чи всі файли мають однакову назву</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Перевірити відповіді</button>
+        <button type="reset" class="secondary" onclick="resetQuiz()">Скинути</button>
+    </form>
+
+    <div id="quizResult" class="result" style="display:none"></div>
+</section>
+
+<!-- 11 -->
+<section class="section">
+    <div class="section-number">11 · РЕФЛЕКСІЯ</div>
+    <h2>Що змінилося у твоєму підході?</h2>
+    <p>Заверши три речення:</p>
+
+    <label>Раніше я зберігав результати роботи так...</label>
+    <textarea id="reflection1" placeholder="Напиши свою відповідь..."></textarea>
+
+    <label>Тепер я розумію, що цифровий хаб потрібен для...</label>
+    <textarea id="reflection2" placeholder="Напиши свою відповідь..."></textarea>
+
+    <label>У наступному проєкті я обов'язково використаю...</label>
+    <textarea id="reflection3" placeholder="Напиши свою відповідь..."></textarea>
+
+    <button onclick="downloadReflection()">Зберегти рефлексію</button>
+    <div id="reflectionStatus" class="muted"></div>
+</section>
+
+<div class="callout">
+    <strong>Пам'ятай:</strong> хороший цифровий проєкт — це не просто
+    красиві картинки й тексти. Це зрозуміла система, у якій матеріали
+    не губляться, команда працює узгоджено, а результат можна показати іншим.
+</div>
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+← На головну сторінку курсу
+</a>
+
+<footer class="footer">
+    <p>Ліцей імені Олександра Цинкаловського</p>
+    <p>Курс «Штучний інтелект і суспільство» · Урок 10</p>
+</footer>
+
+</div>
+
+<script>
+// АРХІТЕКТОР ХАБУ
+function checkArchitecture(){
+    const answers=[
+        document.getElementById('choice1').value,
+        document.getElementById('choice2').value,
+        document.getElementById('choice3').value
+    ];
+    const result=document.getElementById('architectureResult');
+    if(answers.some(x=>!x)){
+        result.style.display='block';
+        result.textContent='Заповни всі три поля, щоб перевірити рішення.';
+        return;
+    }
+    const correct=['Miro','Canva','Notion'];
+    let score=0;
+    let lines=[
+        'Обговорення та схеми: '+answers[0]+' — '+(answers[0]==='Miro'?'правильно':'краще обрати Miro')+'.',
+        'Дизайни та картки: '+answers[1]+' — '+(answers[1]==='Canva'?'правильно':'краще обрати Canva')+'.',
+        'Зберігання матеріалів: '+answers[2]+' — '+(answers[2]==='Notion'?'правильно':'краще обрати Notion')+'.'
+    ];
+    answers.forEach((a,i)=>{if(a===correct[i])score++});
+    result.style.display='block';
+    result.textContent='Твій результат: '+score+' із 3\n\n'+lines.join('\n');
+}
+
+// CSV ФАБРИКА
+function addQuoteRow(){
+    const tbody=document.querySelector('#quoteTable tbody');
+    const row=tbody.insertRow();
+    const index=tbody.rows.length;
+    row.innerHTML=
+        '<td><input placeholder="Автор '+index+'" aria-label="Автор '+index+'"></td>'+
+        '<td><input placeholder="Текст картки '+index+'" aria-label="Текст картки '+index+'"></td>';
+}
+function csvEscape(value){
+    return '"'+String(value).replace(/"/g,'""')+'"';
+}
+function downloadCSV(){
+    const rows=document.querySelectorAll('#quoteTable tbody tr');
+    const data=[['Автор','Цитата']];
+    rows.forEach(row=>{
+        const inputs=row.querySelectorAll('input');
+        const author=inputs[0].value.trim();
+        const quote=inputs[1].value.trim();
+        if(author&&quote)data.push([author,quote]);
+    });
+    if(data.length<2){
+        document.getElementById('csvStatus').textContent='Заповни хоча б один рядок.';
+        return;
+    }
+    const csv='\uFEFF'+data.map(row=>row.map(csvEscape).join(';')).join('\r\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='kartky_dani.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('csvStatus').textContent='CSV-файл створено. Збережи його у своїй робочій папці або Google Drive.';
+}
+
+// PROJECT TRACKER
+let tasks=[];
+let nextTaskId=1;
+const statusNames={
+    todo:'To Do',
+    progress:'In Progress',
+    review:'Review',
+    done:'Done'
+};
+function addTask(){
+    const input=document.getElementById('taskInput');
+    const owner=document.getElementById('taskOwner');
+    const title=input.value.trim();
+    if(!title){
+        input.focus();
+        return;
+    }
+    tasks.push({
+        id:nextTaskId++,
+        title:title,
+        owner:owner.value.trim()||'Не призначено',
+        status:'todo'
+    });
+    input.value='';
+    owner.value='';
+    renderBoard();
+}
+function changeTaskStatus(id,status){
+    const task=tasks.find(t=>t.id===id);
+    if(task){
+        task.status=status;
+        renderBoard();
+    }
+}
+function renderBoard(){
+    ['todo','progress','review','done'].forEach(status=>{
+        document.getElementById(status).innerHTML='';
+    });
+    tasks.forEach(task=>{
+        const card=document.createElement('div');
+        card.className='task';
+        const title=document.createElement('strong');
+        title.textContent=task.title;
+        const owner=document.createElement('small');
+        owner.textContent='Відповідальний: '+task.owner;
+        const select=document.createElement('select');
+        select.setAttribute('aria-label','Статус завдання');
+        Object.keys(statusNames).forEach(key=>{
+            const option=document.createElement('option');
+            option.value=key;
+            option.textContent=statusNames[key];
+            if(key===task.status)option.selected=true;
+            select.appendChild(option);
+        });
+        select.addEventListener('change',()=>changeTaskStatus(task.id,select.value));
+        card.append(title,owner,select);
+        document.getElementById(task.status).appendChild(card);
+    });
+    const total=tasks.length;
+    const completed=tasks.filter(t=>t.status==='done').length;
+    const percent=total?Math.round(completed/total*100):0;
+    document.getElementById('progressBar').style.width=percent+'%';
+    document.getElementById('progressText').textContent=
+        'Завершено: '+completed+' із '+total+' завдань ('+percent+'%)';
+}
+function resetBoard(){
+    if(!tasks.length)return;
+    if(confirm('Очистити всі завдання на дошці?')){
+        tasks=[];
+        renderBoard();
+    }
+}
+
+// NOTION HUB BUILDER
+let hubText='';
+function buildHub(){
+    const name=document.getElementById('hubName').value.trim();
+    const goal=document.getElementById('hubGoal').value.trim();
+    const team=document.getElementById('hubTeam').value.trim();
+    const links=document.getElementById('hubLinks').value.trim();
+    const gallery=document.getElementById('hubGallery').value.trim();
+    if(!name||!goal){
+        alert('Заповни назву та мету проєкту.');
+        return;
+    }
+    hubText=
+`# ${name}
+
+## 🎯 Мета проєкту
+${goal}
+
+## 👥 Команда та ролі
+${team||'Додати учасників та їхні обов’язки.'}
+
+## 🖼 Галерея результатів
+${gallery||'Додати найкращі зображення, відео та інші матеріали.'}
+
+## 🔗 Ресурси та посилання
+${links||'Додати посилання на Canva, Miro, Google Drive та інші матеріали.'}
+
+## 📋 Project Tracker
+- [ ] To Do
+- [ ] In Progress
+- [ ] Review
+- [ ] Done
+
+## 💡 Prompt Library
+Додати перевірені промпти та приклади результатів.
+
+## ✅ Фінальна перевірка
+- Перевірити посилання.
+- Перевірити доступ до матеріалів.
+- Переконатися, що всі розділи зрозумілі.
+`;
+    const result=document.getElementById('hubResult');
+    result.style.display='block';
+    result.textContent=hubText;
+    document.getElementById('hubStatus').textContent='Структуру сформовано. Скопіюй її та використай як план для сторінки Notion.';
+}
+async function copyHub(){
+    if(!hubText){
+        document.getElementById('hubStatus').textContent='Спочатку сформуй структуру хабу.';
+        return;
+    }
+    try{
+        await navigator.clipboard.writeText(hubText);
+        document.getElementById('hubStatus').textContent='Структуру скопійовано!';
+    }catch(e){
+        document.getElementById('hubStatus').textContent='Не вдалося скопіювати автоматично. Виділи текст у блоці та скопіюй вручну.';
+    }
+}
+
+// CHECKLIST
+function updateChecklist(){
+    const items=[...document.querySelectorAll('.check-item')];
+    const done=items.filter(item=>item.checked).length;
+    document.getElementById('checkProgress').style.width=(done/items.length*100)+'%';
+    document.getElementById('checkText').textContent='Виконано: '+done+' із '+items.length+' пунктів';
+}
+document.querySelectorAll('.check-item').forEach(item=>{
+    item.addEventListener('change',updateChecklist);
+});
+
+// QUIZ
+function checkQuiz(){
+    const answers={
+        q1:'b',q2:'b',q3:'b',q4:'b',q5:'b',q6:'b',q7:'b'
+    };
+    let score=0;
+    let unanswered=0;
+    Object.keys(answers).forEach(key=>{
+        const selected=document.querySelector('input[name="'+key+'"]:checked');
+        if(!selected)unanswered++;
+        else if(selected.value===answers[key])score++;
+    });
+    const result=document.getElementById('quizResult');
+    result.style.display='block';
+    if(unanswered){
+        result.textContent='Ти ще не відповів на всі запитання. Залишилося: '+unanswered+'.';
+        return;
+    }
+    let message='';
+    if(score===7)message='Чудово! Ти добре розумієш принципи цифрового хабу.';
+    else if(score>=5)message='Гарний результат! Переглянь запитання, у яких помилився.';
+    else message='Варто ще раз опрацювати матеріал уроку.';
+    result.textContent='Результат: '+score+' із 7 правильних відповідей.\n'+message;
+}
+function resetQuiz(){
+    document.getElementById('quizResult').style.display='none';
+}
+
+// REFLECTION
+function downloadReflection(){
+    const fields=[
+        document.getElementById('reflection1').value.trim(),
+        document.getElementById('reflection2').value.trim(),
+        document.getElementById('reflection3').value.trim()
+    ];
+    if(fields.every(x=>!x)){
+        document.getElementById('reflectionStatus').textContent='Спочатку заповни хоча б одне речення.';
+        return;
+    }
+    const content=
+`РЕФЛЕКСІЯ — УРОК 10
+Цифрова синергія
+
+Раніше я зберігав результати роботи так:
+${fields[0]||'—'}
+
+Тепер я розумію, що цифровий хаб потрібен для:
+${fields[1]||'—'}
+
+У наступному проєкті я обов'язково використаю:
+${fields[2]||'—'}
+`;
+    const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='refleksiya_urok_10.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('reflectionStatus').textContent='Файл рефлексії створено. Збережи його у Google Drive.';
+}
+</script>
+
+</body>
+</html>
