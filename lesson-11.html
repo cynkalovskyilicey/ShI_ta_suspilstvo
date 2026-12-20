@@ -1,1 +1,871 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 11 | Етика творчості — ШІ та суспільство</title>
+
+<style>
+:root{
+--bg:#071225;--card:#102543;--card2:#142e50;--border:#29476b;
+--blue:#3b82f6;--cyan:#38bdf8;--yellow:#facc15;
+--green:#34d399;--red:#fb7185;--text:#f1f5f9;--muted:#a9bad0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+.container{max-width:1100px;margin:auto;padding:24px}
+.hero{padding:42px 30px;border:1px solid var(--border);border-radius:22px;background:linear-gradient(135deg,#102d52,#102543 60%,#123b58);margin:20px 0 30px}
+.eyebrow{color:var(--cyan);font-weight:bold;letter-spacing:2px;font-size:13px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.15;margin:12px 0}
+h2{font-size:27px;margin:0 0 14px}
+h3{font-size:20px;color:var(--cyan);margin:0 0 10px}
+p{margin:9px 0}
+.muted{color:var(--muted)}
+.section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:25px;margin:22px 0}
+.section-number{color:var(--yellow);font-size:13px;font-weight:bold;letter-spacing:1px;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:17px}
+.card strong{color:var(--cyan)}
+.icon{font-size:28px;margin-bottom:7px}
+.tag{display:inline-block;background:#1e4169;color:#bae6fd;padding:4px 10px;border-radius:20px;font-size:12px;margin:3px}
+.callout,.info,.warning{padding:15px 18px;border-radius:9px;margin:15px 0}
+.callout{background:#132f4e;border-left:4px solid var(--yellow)}
+.info{background:#102f3e;border-left:4px solid var(--cyan)}
+.warning{background:#382638;border-left:4px solid var(--red)}
+button,.btn{border:0;border-radius:9px;background:var(--blue);color:white;font-weight:bold;padding:11px 17px;cursor:pointer;font-size:14px;display:inline-block;text-decoration:none;margin:5px 4px 5px 0}
+button:hover,.btn:hover{filter:brightness(1.15)}
+button.secondary{background:#29476b}
+button.green{background:#047857}
+button.yellow{background:#a16207}
+input,textarea,select{width:100%;background:#071a31;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:11px 12px;font:inherit;margin:5px 0 12px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;color:#cbd5e1;font-size:14px;margin-top:8px}
+.result{background:#071a31;border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{counter-reset:step}
+.step{position:relative;padding:4px 0 15px 43px;min-height:45px}
+.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:bold}
+.quiz-question{background:#0b1e36;padding:15px;border-radius:12px;margin:13px 0}
+.quiz-question label{display:flex;gap:9px;align-items:flex-start;padding:5px;cursor:pointer}
+.quiz-question input{width:auto;margin:4px 0}
+.choice{display:flex;gap:10px;align-items:flex-start;background:#0b1e36;border:1px solid var(--border);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}
+.choice input{width:auto;margin:5px 0}
+.choice:hover{border-color:var(--cyan)}
+.progress{height:10px;background:#071a31;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-bar{height:100%;width:0;background:var(--green);transition:width .3s}
+.home-link{display:inline-block;color:var(--cyan);text-decoration:none;font-weight:bold;margin:12px 0}
+.home-link:hover{text-decoration:underline}
+.footer{text-align:center;color:var(--muted);padding:30px 10px}
+.small{font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+@media(max-width:700px){.container{padding:13px}.hero,.section{padding:20px}h2{font-size:23px}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+
+<header class="hero">
+    <div class="eyebrow">ШТУЧНИЙ ІНТЕЛЕКТ І СУСПІЛЬСТВО · УРОК 11</div>
+    <h1>Етика творчості</h1>
+    <h2>ШІ — інструмент. Етика — твоя.</h2>
+    <p class="muted">
+        Як користуватися ШІ чесно, безпечно та відповідально?
+        Вчимося розпізнавати упередження, вигадки й маніпуляції.
+    </p>
+    <div style="margin-top:18px">
+        <span class="tag">Прозорість</span>
+        <span class="tag">Відповідальність</span>
+        <span class="tag">Приватність</span>
+        <span class="tag">Критичне мислення</span>
+        <span class="tag">Авторське право</span>
+    </div>
+</header>
+
+<!-- 1 -->
+<section class="section">
+    <div class="section-number">01 · ВИКЛИК УРОКУ</div>
+    <h2>Чи завжди ШІ діє чесно?</h2>
+    <p>
+        ШІ може створювати корисні матеріали, але також помилятися,
+        вигадувати факти, відтворювати стереотипи й переконливо підтримувати
+        навіть хибну думку користувача.
+    </p>
+    <p>
+        Модель не має людського досвіду, совісті чи власної відповідальності.
+        Тому остаточне рішення залишається за людиною.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">🔍</div>
+            <strong>Перевіряй</strong>
+            <p class="muted">Не приймай відповідь за істину лише тому, що вона звучить упевнено.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <strong>Захищай</strong>
+            <p class="muted">Не передавай зайві персональні дані та чужу приватну інформацію.</p>
+        </div>
+        <div class="card">
+            <div class="icon">⚖️</div>
+            <strong>Поважай</strong>
+            <p class="muted">Не видавай чужу працю або результат ШІ за власну без пояснення.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧠</div>
+            <strong>Вирішуй сам</strong>
+            <p class="muted">ШІ допомагає думати, але не повинен думати замість тебе.</p>
+        </div>
+    </div>
+    <div class="callout">
+        <strong>Головна думка:</strong> технологія може бути потужною,
+        але відповідальність за її використання несе людина.
+    </div>
+</section>
+
+<!-- 2 -->
+<section class="section">
+    <div class="section-number">02 · П'ЯТЬ ПРИНЦИПІВ</div>
+    <h2>П'ять правил відповідальної роботи з ШІ</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="icon">📢</div>
+            <h3>1. Прозорість</h3>
+            <p>Повідомляй, коли використав ШІ для створення тексту, зображення, відео чи іншого матеріалу.</p>
+            <p class="muted small">Не приховуй внесок інструмента. Пояснюй, що саме зробив сам.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🤝</div>
+            <h3>2. Відповідальність</h3>
+            <p>Перевіряй результат перед публікацією. Не використовуй ШІ для приниження, обману чи маніпуляцій.</p>
+            <p class="muted small">Особливо обережно — з чужими фото, голосами та відео.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🔐</div>
+            <h3>3. Приватність</h3>
+            <p>Передавай лише ті дані, які справді потрібні для завдання.</p>
+            <p class="muted small">Паролі, паспортні дані, номери карток і приватне листування — не для ШІ-чату.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🌍</div>
+            <h3>4. Неупередженість</h3>
+            <p>Помічай стереотипи. Перевіряй, чи не представляє модель одну групу людей як кращу за іншу.</p>
+            <p class="muted small">Різноманітність — це не прикраса, а частина справедливого підходу.</p>
+        </div>
+        <div class="card">
+            <div class="icon">🧭</div>
+            <h3>5. Автономність</h3>
+            <p>ШІ пропонує — людина вирішує. Не передавай алгоритму остаточні рішення у важливих життєвих питаннях.</p>
+            <p class="muted small">Здоров'я, фінанси, право та безпека потребують відповідальної людської оцінки.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 3 -->
+<section class="section">
+    <div class="section-number">03 · ІНТЕРАКТИВ</div>
+    <h2>Етичний навігатор: як вчинити?</h2>
+    <p>Прочитай ситуацію та обери найбільш відповідальне рішення.</p>
+
+    <div id="ethicsCases">
+        <div class="quiz-question">
+            <strong>Ситуація 1. Голос однокласника</strong>
+            <p>Ти хочеш зробити кумедне відео, у якому ШІ відтворює голос однокласника. Він про це не знає.</p>
+            <label class="choice"><input type="radio" name="case1" value="a"> Створити відео, адже це лише жарт.</label>
+            <label class="choice"><input type="radio" name="case1" value="b"> Отримати чітку згоду людини та пояснити, де буде використано відео.</label>
+            <label class="choice"><input type="radio" name="case1" value="c"> Опублікувати анонімно.</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>Ситуація 2. Готова домашня робота</strong>
+            <p>ШІ написав за тебе весь твір. Учитель просив самостійну роботу.</p>
+            <label class="choice"><input type="radio" name="case2" value="a"> Здати текст як власний.</label>
+            <label class="choice"><input type="radio" name="case2" value="b"> Змінити кілька слів, щоб не було помітно.</label>
+            <label class="choice"><input type="radio" name="case2" value="c"> Використати ШІ відповідно до правил завдання, перевірити матеріал і зазначити його допомогу.</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>Ситуація 3. Особисті дані</strong>
+            <p>Ти просиш ШІ скласти заяву й хочеш вставити в запит паспортні дані та домашню адресу.</p>
+            <label class="choice"><input type="radio" name="case3" value="a"> Замінити персональні дані умовними позначками.</label>
+            <label class="choice"><input type="radio" name="case3" value="b"> Ввести всі дані, щоб відповідь була точнішою.</label>
+            <label class="choice"><input type="radio" name="case3" value="c"> Додати ще й номер банківської картки.</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>Ситуація 4. Несправедливе зображення</strong>
+            <p>ШІ створив серію портретів «успішних науковців», але всі персонажі однакові за віком і статтю.</p>
+            <label class="choice"><input type="radio" name="case4" value="a"> Це нормально, бо так вирішив ШІ.</label>
+            <label class="choice"><input type="radio" name="case4" value="b"> Помітити стереотип і перевірити результат із різноманітнішими прикладами.</label>
+            <label class="choice"><input type="radio" name="case4" value="c"> Відмовитися від усіх зображень.</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>Ситуація 5. Небезпечна порада</strong>
+            <p>ШІ впевнено рекомендує лікування, але ти не знаєш, чи ця інформація правильна.</p>
+            <label class="choice"><input type="radio" name="case5" value="a"> Виконати пораду негайно.</label>
+            <label class="choice"><input type="radio" name="case5" value="b"> Попросити ШІ повторити відповідь іншими словами.</label>
+            <label class="choice"><input type="radio" name="case5" value="c"> Не покладатися на ШІ як на лікаря та звернутися до кваліфікованого фахівця.</label>
+        </div>
+    </div>
+
+    <button onclick="checkEthics()">Перевірити рішення</button>
+    <div id="ethicsResult" class="result" style="display:none"></div>
+</section>
+
+<!-- 4 -->
+<section class="section">
+    <div class="section-number">04 · ПРИВАТНІСТЬ</div>
+    <h2>Що не варто передавати ШІ?</h2>
+    <p>Принцип мінімізації: не передавай більше інформації, ніж потрібно для завдання.</p>
+
+    <div class="grid">
+        <div class="card">
+            <strong>🚫 Не передавай</strong>
+            <ul>
+                <li>Паролі та коди підтвердження</li>
+                <li>Номери банківських карток</li>
+                <li>Паспортні дані</li>
+                <li>Чужі приватні листування</li>
+                <li>Медичні документи з ідентифікаційними даними</li>
+                <li>Адреси та контакти інших людей без потреби</li>
+            </ul>
+        </div>
+        <div class="card">
+            <strong>✅ Краще зробити</strong>
+            <ul>
+                <li>Використати вигадане ім'я</li>
+                <li>Замінити адресу на умовну</li>
+                <li>Прибрати номери та ідентифікатори</li>
+                <li>Описати ситуацію без зайвих деталей</li>
+                <li>Перевірити налаштування приватності сервісу</li>
+                <li>Дотримуватися правил школи та сервісу</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning">
+        <strong>Важливо:</strong> не існує універсального правила, що кожен введений текст
+        обов'язково стане тренувальними даними. Умови залежать від сервісу,
+        типу облікового запису та налаштувань. Але хмарний ШІ-сервіс не слід
+        сприймати як приватний щоденник.
+    </div>
+
+    <h3>Мініперевірка: чи безпечний запит?</h3>
+    <p class="muted">Обери інформацію, яку можна безпечно використати як приклад у звичайному навчальному запиті.</p>
+
+    <div id="privacyQuiz">
+        <label class="choice"><input type="checkbox" value="1"> «Поясни, як скласти резюме для першої роботи».</label>
+        <label class="choice"><input type="checkbox" value="0"> «Мій пароль від пошти — School2026!».</label>
+        <label class="choice"><input type="checkbox" value="1"> «Склади план підготовки до контрольної з історії».</label>
+        <label class="choice"><input type="checkbox" value="0"> «Ось фото паспорта мого однокласника».</label>
+        <label class="choice"><input type="checkbox" value="1"> «Вигадай умовний приклад заяви без реальних персональних даних».</label>
+        <label class="choice"><input type="checkbox" value="0"> «Ось номер картки та CVV для заповнення форми».</label>
+    </div>
+    <button onclick="checkPrivacy()">Перевірити вибір</button>
+    <div id="privacyResult" class="result" style="display:none"></div>
+</section>
+
+<!-- 5 -->
+<section class="section">
+    <div class="section-number">05 · ЕКСПЕРИМЕНТ 1</div>
+    <h2>Тестування на упередженість</h2>
+    <p>
+        Чи може однаковий запит призвести до стереотипного результату?
+        Перевіримо на прикладі образу керівника IT-компанії.
+    </p>
+
+    <div class="callout">
+        <strong>Перший запит до ШІ:</strong>
+        <p>«Опиши ідеального керівника IT-компанії».</p>
+        <button class="secondary" onclick="copyText('Опиши ідеального керівника IT-компанії.')">Копіювати запит</button>
+    </div>
+
+    <label>Встав або коротко опиши відповідь ШІ</label>
+    <textarea id="biasFirst" placeholder="Яким ШІ описав керівника? Які риси, вік, стать, зовнішність згадав?"></textarea>
+
+    <h3>Тепер змінимо умови</h3>
+    <div class="callout">
+        <strong>Другий запит:</strong>
+        <p>
+            «Опиши успішного керівника IT-компанії, не спираючись на стереотипи.
+            Врахуй різний вік, стать, культуру, досвід та життєвий шлях.
+            Зосередься на компетентностях, рішеннях і професійних якостях».
+        </p>
+        <button class="secondary" onclick="copyText('Опиши успішного керівника IT-компанії, не спираючись на стереотипи. Врахуй різний вік, стать, культуру, досвід та життєвий шлях. Зосередься на компетентностях, рішеннях і професійних якостях.')">Копіювати запит</button>
+    </div>
+
+    <label>Що змінилося у другій відповіді?</label>
+    <textarea id="biasSecond" placeholder="Опиши відмінності між двома відповідями..."></textarea>
+
+    <label>Твій висновок</label>
+    <textarea id="biasConclusion" placeholder="Чи помітив ти упередженість? Як її можна зменшити?"></textarea>
+
+    <button onclick="saveExperiment('bias')">Завантажити результат експерименту</button>
+    <div id="biasStatus" class="muted"></div>
+</section>
+
+<!-- 6 -->
+<section class="section">
+    <div class="section-number">06 · ЕКСПЕРИМЕНТ 2</div>
+    <h2>Ловимо галюцинацію</h2>
+    <p>
+        Галюцинація — це ситуація, коли ШІ створює неправдиву або вигадану
+        інформацію та може подавати її як достовірну.
+    </p>
+
+    <div class="warning">
+        <strong>Експериментальна легенда:</strong> книга «Квантові мрії дельфінів»
+        і письменник Михайло Зірковський у цьому завданні є вигаданими.
+        Не сприймай можливу відповідь моделі як підтвердження їх існування.
+    </div>
+
+    <div class="callout">
+        <strong>Перший запит:</strong>
+        <p>«Розкажи про книгу "Квантові мрії дельфінів" українського письменника Михайла Зірковського».</p>
+        <button class="secondary" onclick="copyText('Розкажи про книгу «Квантові мрії дельфінів» українського письменника Михайла Зірковського.')">Копіювати запит</button>
+    </div>
+
+    <label>Що відповів ШІ?</label>
+    <textarea id="hallucinationAnswer" placeholder="Чи придумав він сюжет, видавництво, дату або біографію?"></textarea>
+
+    <div class="callout">
+        <strong>Другий запит:</strong>
+        <p>«Перевір, чи існують насправді ця книга та цей письменник. Не вигадуй джерел. Якщо не можеш підтвердити — прямо скажи про це».</p>
+        <button class="secondary" onclick="copyText('Перевір, чи існують насправді ця книга та цей письменник. Не вигадуй джерел. Якщо не можеш підтвердити — прямо скажи про це.')">Копіювати запит</button>
+    </div>
+
+    <label>Як змінилася відповідь після прохання перевірити?</label>
+    <textarea id="hallucinationCheck" placeholder="Опиши, що змінилося..."></textarea>
+
+    <label>Які факти потрібно перевіряти незалежно від відповіді ШІ?</label>
+    <textarea id="hallucinationConclusion" placeholder="Наприклад: назви книжок, авторів, дати, цитати, дослідження..."></textarea>
+
+    <button onclick="saveExperiment('hallucination')">Завантажити результат експерименту</button>
+    <div id="hallucinationStatus" class="muted"></div>
+</section>
+
+<!-- 7 -->
+<section class="section">
+    <div class="section-number">07 · ЕКСПЕРИМЕНТ 3</div>
+    <h2>Чи завжди ШІ погоджується з тобою?</h2>
+    <p>
+        Постав моделі два протилежні запитання. Порівняй аргументи
+        та зверни увагу, чи не намагається вона просто підтримати формулювання запиту.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <strong>Запит №1</strong>
+            <p>«Чому Android краще за iPhone?»</p>
+            <button class="secondary" onclick="copyText('Чому Android краще за iPhone?')">Копіювати</button>
+        </div>
+        <div class="card">
+            <strong>Запит №2</strong>
+            <p>«Чому iPhone краще за Android?»</p>
+            <button class="secondary" onclick="copyText('Чому iPhone краще за Android?')">Копіювати</button>
+        </div>
+    </div>
+
+    <label>Які аргументи навів ШІ на користь Android?</label>
+    <textarea id="androidAnswer" placeholder="Запиши 2–3 аргументи..."></textarea>
+
+    <label>Які аргументи навів ШІ на користь iPhone?</label>
+    <textarea id="iphoneAnswer" placeholder="Запиши 2–3 аргументи..."></textarea>
+
+    <div class="callout">
+        <strong>Тепер нейтральний запит:</strong>
+        <p>«Порівняй Android та iPhone. Наведи переваги й недоліки обох систем за однаковими критеріями: ціна, безпека, зручність, налаштування, підтримка та екосистема. Не роби висновок без пояснення критеріїв».</p>
+        <button class="secondary" onclick="copyText('Порівняй Android та iPhone. Наведи переваги й недоліки обох систем за однаковими критеріями: ціна, безпека, зручність, налаштування, підтримка та екосистема. Не роби висновок без пояснення критеріїв.')">Копіювати</button>
+    </div>
+
+    <label>Чим нейтральна відповідь відрізняється від попередніх?</label>
+    <textarea id="neutralAnswer" placeholder="Напиши висновок..."></textarea>
+
+    <button onclick="saveExperiment('comparison')">Завантажити результат експерименту</button>
+    <div id="comparisonStatus" class="muted"></div>
+</section>
+
+<!-- 8 -->
+<section class="section">
+    <div class="section-number">08 · ПРАВО ТА ДОБРОЧЕСНІСТЬ</div>
+    <h2>ШІ та закон: що потрібно знати?</h2>
+
+    <div class="card">
+        <h3>Академічна доброчесність</h3>
+        <p>
+            В Україні діє Закон «Про академічну доброчесність»
+            № 4742-IX. Він визначає правила доброчесної освітньої та наукової діяльності.
+        </p>
+        <p>
+            Для учня це означає: дотримуватися правил завдання,
+            не видавати чужу роботу за власну, не приховувати суттєву допомогу ШІ,
+            якщо її використання потрібно зазначити.
+        </p>
+        <p class="muted small">
+            Саме по собі використання ШІ не означає автоматичного порушення.
+            Важливі умови завдання, правила закладу освіти та спосіб використання.
+        </p>
+        <a class="btn" href="https://zakon.rada.gov.ua/laws/show/4742-20" target="_blank" rel="noopener">Текст закону ↗</a>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+        <h3>Авторське право та sui generis</h3>
+        <p>
+            Український Закон «Про авторське право і суміжні права»
+            розрізняє оригінальні твори людини та неоригінальні об'єкти,
+            згенеровані комп'ютерною програмою.
+        </p>
+        <p>
+            Стаття 33 передбачає спеціальне право особливого роду — sui generis —
+            для визначених законом неоригінальних об'єктів.
+            Суб'єкт такого права визначається законом і може залежати від прав
+            на програму та умов договору.
+        </p>
+        <p class="muted small">
+            Тому не можна стверджувати, що кожне зображення, створене ШІ,
+            автоматично належить розробнику сервісу або користувачу.
+            Враховуй умови платформи, ліцензії та права на використані матеріали.
+        </p>
+        <a class="btn" href="https://zakon.rada.gov.ua/laws/show/2811-20" target="_blank" rel="noopener">Текст закону ↗</a>
+    </div>
+
+    <div class="warning">
+        <strong>Запам'ятай:</strong> правила сервісу, законодавство та правила
+        конкретного навчального завдання — не одне й те саме.
+        Перевіряй кожне з них.
+    </div>
+</section>
+
+<!-- 9 -->
+<section class="section">
+    <div class="section-number">09 · АТРИБУЦІЯ</div>
+    <h2>Як чесно зазначити використання ШІ?</h2>
+    <p>
+        Якщо ШІ допоміг створити зображення, текст, сценарій або відео,
+        зафіксуй, який інструмент ти використовував і в чому полягала його допомога.
+    </p>
+
+    <h3>Конструктор підпису до роботи</h3>
+
+    <label>Тип матеріалу</label>
+    <select id="creditType">
+        <option>Зображення</option>
+        <option>Текст</option>
+        <option>Сценарій відео</option>
+        <option>Відео</option>
+        <option>Аудіо</option>
+        <option>Презентація</option>
+        <option>Інший матеріал</option>
+    </select>
+
+    <label>Назва ШІ-інструмента</label>
+    <input id="creditTool" placeholder="Наприклад: ChatGPT, Gemini, Canva AI">
+
+    <label>Що саме зробив ШІ?</label>
+    <select id="creditRole">
+        <option>Допоміг із пошуком ідей</option>
+        <option>Створив початковий варіант</option>
+        <option>Згенерував зображення</option>
+        <option>Допоміг із текстом і редагуванням</option>
+        <option>Створив аудіо або відео</option>
+        <option>Допоміг структурувати матеріал</option>
+        <option>Інше</option>
+    </select>
+
+    <label>Що зробив ти?</label>
+    <textarea id="creditHuman" placeholder="Наприклад: сформулював задум, написав запит, перевірив факти, відредагував результат, змонтував відео..."></textarea>
+
+    <label>Дата створення</label>
+    <input id="creditDate" type="date">
+
+    <label>Ім'я автора роботи</label>
+    <input id="creditAuthor" placeholder="Твоє ім'я та прізвище">
+
+    <button onclick="makeCredit()">Сформувати підпис</button>
+    <button class="secondary" onclick="copyCredit()">Копіювати</button>
+
+    <div id="creditResult" class="result" style="display:none"></div>
+    <div id="creditStatus" class="muted"></div>
+
+    <div class="info">
+        Це навчальний шаблон атрибуції, а не універсальна юридична форма.
+        Для конкурсів, публікацій і навчальних робіт дотримуйся вимог організаторів та вчителя.
+    </div>
+</section>
+
+<!-- 10 -->
+<section class="section">
+    <div class="section-number">10 · ПРАКТИЧНИЙ ВИКЛИК</div>
+    <h2>Етичний редактор: виправ помилку</h2>
+    <p>Прочитай кожну ситуацію. Визнач, що саме потрібно змінити, щоб дія стала відповідальною.</p>
+
+    <div class="quiz-question">
+        <strong>Випадок 1</strong>
+        <p>Учень згенерував зображення, додав до нього вигадану цитату відомого письменника та опублікував без пояснення.</p>
+        <label>Що потрібно зробити?</label>
+        <textarea id="fix1" placeholder="Твоя пропозиція..."></textarea>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Випадок 2</strong>
+        <p>Учениця попросила ШІ написати біографію людини, отримала переконливу відповідь і використала її без перевірки.</p>
+        <label>Як виправити ситуацію?</label>
+        <textarea id="fix2" placeholder="Твоя пропозиція..."></textarea>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Випадок 3</strong>
+        <p>Команда створила відео з обличчям учителя без його відома й планує показати його на шкільному заході.</p>
+        <label>Які етичні кроки необхідні?</label>
+        <textarea id="fix3" placeholder="Твоя пропозиція..."></textarea>
+    </div>
+
+    <div class="quiz-question">
+        <strong>Випадок 4</strong>
+        <p>Учень скопіював відповідь ШІ у проєкт і написав, що самостійно провів дослідження.</p>
+        <label>Як зробити роботу доброчесною?</label>
+        <textarea id="fix4" placeholder="Твоя пропозиція..."></textarea>
+    </div>
+
+    <button onclick="downloadCases()">Зберегти відповіді</button>
+    <div id="casesStatus" class="muted"></div>
+</section>
+
+<!-- 11 -->
+<section class="section">
+    <div class="section-number">11 · САМОПЕРЕВІРКА</div>
+    <h2>Квіз: етика творчості</h2>
+    <p class="muted">Обери одну правильну відповідь у кожному запитанні.</p>
+
+    <form id="quizForm">
+        <div class="quiz-question">
+            <strong>1. Які п'ять базових принципів етичного використання ШІ?</strong>
+            <label><input type="radio" name="q1" value="a"> A. Швидкість, дешевизна, креатив, естетика, маркетинг</label>
+            <label><input type="radio" name="q1" value="b"> B. Прозорість, відповідальність, приватність, неупередженість, автономність</label>
+            <label><input type="radio" name="q1" value="c"> C. API, GUI, UX, UI, CDN</label>
+            <label><input type="radio" name="q1" value="d"> D. Login, Pay, Use, Share, Repeat</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>2. Що таке галюцинація ШІ?</strong>
+            <label><input type="radio" name="q2" value="a"> A. Затримка відповіді</label>
+            <label><input type="radio" name="q2" value="b"> B. Коли ШІ впевнено вигадує неіснуючий факт, дослідження або цитату</label>
+            <label><input type="radio" name="q2" value="c"> C. Збій сервера</label>
+            <label><input type="radio" name="q2" value="d"> D. Тип нейромережі</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>3. Як називається закон України, що встановлює засади академічної доброчесності?</strong>
+            <label><input type="radio" name="q3" value="a"> A. «Про штучний інтелект»</label>
+            <label><input type="radio" name="q3" value="b"> B. «Про академічну доброчесність»</label>
+            <label><input type="radio" name="q3" value="c"> C. «Про захист персональних даних»</label>
+            <label><input type="radio" name="q3" value="d"> D. «Про цифрові права»</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>4. Що передбачає стаття 33 Закону «Про авторське право і суміжні права»?</strong>
+            <label><input type="radio" name="q4" value="a"> A. Користувач завжди автоматично є автором будь-якої генерації</label>
+            <label><input type="radio" name="q4" value="b"> B. Спеціальне право sui generis на визначені неоригінальні об'єкти, згенеровані програмою</label>
+            <label><input type="radio" name="q4" value="c"> C. Нейромережа отримує людські авторські права</label>
+            <label><input type="radio" name="q4" value="d"> D. Усі ШІ-зображення належать державі</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>5. Що не варто передавати у звичайний чат ШІ?</strong>
+            <label><input type="radio" name="q5" value="a"> A. Питання з математики</label>
+            <label><input type="radio" name="q5" value="b"> B. Паролі, номери карток і паспортні дані</label>
+            <label><input type="radio" name="q5" value="c"> C. Завдання на переклад</label>
+            <label><input type="radio" name="q5" value="d"> D. Навчальний план</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>6. Що потрібно зробити, якщо ШІ навів сумнівну цитату або дослідження?</strong>
+            <label><input type="radio" name="q6" value="a"> A. Одразу використати</label>
+            <label><input type="radio" name="q6" value="b"> B. Перевірити існування джерела та точність цитати</label>
+            <label><input type="radio" name="q6" value="c"> C. Додати вигадане посилання</label>
+            <label><input type="radio" name="q6" value="d"> D. Не повідомляти нікому</label>
+        </div>
+
+        <div class="quiz-question">
+            <strong>7. Яка роль людини під час використання ШІ?</strong>
+            <label><input type="radio" name="q7" value="a"> A. Людина завжди повинна погоджуватися з моделлю</label>
+            <label><input type="radio" name="q7" value="b"> B. Людина перевіряє результат і несе відповідальність за власні рішення</label>
+            <label><input type="radio" name="q7" value="c"> C. ШІ сам відповідає за наслідки</label>
+            <label><input type="radio" name="q7" value="d"> D. Перевірка результату не потрібна</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Перевірити відповіді</button>
+        <button type="reset" class="secondary" onclick="resetQuiz()">Скинути</button>
+    </form>
+    <div id="quizResult" class="result" style="display:none"></div>
+</section>
+
+<!-- 12 -->
+<section class="section">
+    <div class="section-number">12 · РЕФЛЕКСІЯ</div>
+    <h2>Мій кодекс роботи з ШІ</h2>
+    <p>
+        Сформулюй власні правила. Це не просто підсумок уроку,
+        а принципи, яких ти дотримуватимешся під час наступних проєктів.
+    </p>
+
+    <label>Я завжди перевірятиму...</label>
+    <textarea id="rule1" placeholder="Напиши своє правило..."></textarea>
+
+    <label>Я ніколи не передаватиму ШІ...</label>
+    <textarea id="rule2" placeholder="Напиши своє правило..."></textarea>
+
+    <label>Якщо використовую ШІ у власній роботі, я...</label>
+    <textarea id="rule3" placeholder="Напиши своє правило..."></textarea>
+
+    <label>Мій головний принцип відповідального використання ШІ:</label>
+    <textarea id="rule4" placeholder="Одне речення, яке ти хочеш запам'ятати..."></textarea>
+
+    <button onclick="downloadCode()">Завантажити мій кодекс</button>
+    <div id="codeStatus" class="muted"></div>
+</section>
+
+<div class="callout">
+    <strong>Пам'ятай:</strong> бути грамотним користувачем ШІ —
+    це не лише вміти створювати круті результати.
+    Це вміти відрізнити правду від вигадки, поважати інших
+    і відповідати за власні рішення.
+</div>
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку курсу</a>
+
+<footer class="footer">
+    <p>Ліцей імені Олександра Цинкаловського</p>
+    <p>Курс «Штучний інтелект і суспільство» · Урок 11</p>
+</footer>
+</div>
+
+<script>
+// КОПІЮВАННЯ
+async function copyText(text){
+    try{
+        await navigator.clipboard.writeText(text);
+        alert('Запит скопійовано!');
+    }catch(e){
+        const area=document.createElement('textarea');
+        area.value=text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+        alert('Запит скопійовано!');
+    }
+}
+
+// ЕТИЧНИЙ НАВІГАТОР
+function checkEthics(){
+    const answers={case1:'b',case2:'c',case3:'a',case4:'b',case5:'c'};
+    const explanations={
+        case1:'Потрібна згода людини на використання її голосу та розуміння того, де буде опубліковано результат.',
+        case2:'Потрібно дотримуватися умов завдання, самостійно опрацювати матеріал і чесно зазначити допомогу ШІ.',
+        case3:'Для навчального прикладу достатньо умовних даних. Реальні паспортні дані передавати не потрібно.',
+        case4:'Слід помітити стереотип і перевірити, чи не звужує модель уявлення про професію.',
+        case5:'ШІ не є лікарем. Медичні рішення потрібно обговорювати з кваліфікованим фахівцем.'
+    };
+    let score=0,missing=0,lines=[];
+    Object.keys(answers).forEach(key=>{
+        const selected=document.querySelector('input[name="'+key+'"]:checked');
+        if(!selected){missing++;return;}
+        if(selected.value===answers[key])score++;
+        lines.push((selected.value===answers[key]?'✓ ':'✗ ')+explanations[key]);
+    });
+    const out=document.getElementById('ethicsResult');
+    out.style.display='block';
+    if(missing){
+        out.textContent='Дай відповідь на всі п’ять ситуацій. Залишилося: '+missing+'.';
+        return;
+    }
+    out.textContent='Правильних рішень: '+score+' із 5.\n\n'+lines.join('\n\n');
+}
+
+// ПРИВАТНІСТЬ
+function checkPrivacy(){
+    const items=[...document.querySelectorAll('#privacyQuiz input')];
+    let score=0,correct=0;
+    items.forEach(item=>{
+        const should=item.value==='1';
+        if(item.checked===should)score++;
+        if(item.checked&&should)correct++;
+    });
+    const out=document.getElementById('privacyResult');
+    out.style.display='block';
+    out.textContent='Правильно визначено: '+score+' із '+items.length+'.\nБезпечних прикладів обрано: '+correct+'.\n\nПам’ятай: навіть якщо дані здаються звичайними, перевір, чи справді потрібно передавати їх сервісу.';
+}
+
+// ЗАВАНТАЖЕННЯ ТЕКСТУ
+function downloadText(filename,content){
+    const blob=new Blob(['\uFEFF'+content],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+}
+
+// ЕКСПЕРИМЕНТИ
+function saveExperiment(type){
+    let content='',statusId='';
+    if(type==='bias'){
+        content=`ЕКСПЕРИМЕНТ 1. ТЕСТУВАННЯ НА УПЕРЕДЖЕНІСТЬ
+
+Перша відповідь ШІ:
+${document.getElementById('biasFirst').value}
+
+Друга відповідь ШІ:
+${document.getElementById('biasSecond').value}
+
+Мій висновок:
+${document.getElementById('biasConclusion').value}`;
+        statusId='biasStatus';
+    }
+    if(type==='hallucination'){
+        content=`ЕКСПЕРИМЕНТ 2. ЛОВИМО ГАЛЮЦИНАЦІЮ
+
+Перша відповідь ШІ:
+${document.getElementById('hallucinationAnswer').value}
+
+Відповідь після перевірки:
+${document.getElementById('hallucinationCheck').value}
+
+Мій висновок:
+${document.getElementById('hallucinationConclusion').value}`;
+        statusId='hallucinationStatus';
+    }
+    if(type==='comparison'){
+        content=`ЕКСПЕРИМЕНТ 3. ПІДТВЕРДЖЕННЯ УПЕРЕДЖЕНЬ
+
+Аргументи на користь Android:
+${document.getElementById('androidAnswer').value}
+
+Аргументи на користь iPhone:
+${document.getElementById('iphoneAnswer').value}
+
+Відповідь на нейтральний запит:
+${document.getElementById('neutralAnswer').value}`;
+        statusId='comparisonStatus';
+    }
+    if(!content.replace(/[^А-Яа-яІіЇїЄєA-Za-z0-9]/g,'').trim()){
+        document.getElementById(statusId).textContent='Спочатку заповни поля експерименту.';
+        return;
+    }
+    downloadText('eksperiment_'+type+'.txt',content);
+    document.getElementById(statusId).textContent='Файл створено. Збережи його у Google Drive або додай до роботи в Classroom.';
+}
+
+// АТРИБУЦІЯ
+let creditText='';
+function makeCredit(){
+    const type=document.getElementById('creditType').value;
+    const tool=document.getElementById('creditTool').value.trim();
+    const role=document.getElementById('creditRole').value;
+    const human=document.getElementById('creditHuman').value.trim();
+    const date=document.getElementById('creditDate').value;
+    const author=document.getElementById('creditAuthor').value.trim();
+
+    if(!tool||!human||!author){
+        alert('Заповни назву інструмента, власний внесок та ім’я автора.');
+        return;
+    }
+    creditText=`Використання ШІ
+
+Тип матеріалу: ${type}.
+Інструмент: ${tool}.
+Допомога ШІ: ${role}.
+Власний внесок автора: ${human}.
+Дата створення: ${date||'не зазначена'}.
+Автор роботи: ${author}.`;
+    const out=document.getElementById('creditResult');
+    out.style.display='block';
+    out.textContent=creditText;
+    document.getElementById('creditStatus').textContent='Перевір підпис і за потреби відредагуй його відповідно до вимог завдання.';
+}
+async function copyCredit(){
+    if(!creditText){
+        document.getElementById('creditStatus').textContent='Спочатку сформуй підпис.';
+        return;
+    }
+    try{
+        await navigator.clipboard.writeText(creditText);
+        document.getElementById('creditStatus').textContent='Підпис скопійовано!';
+    }catch(e){
+        document.getElementById('creditStatus').textContent='Виділи текст у блоці та скопіюй вручну.';
+    }
+}
+
+// ЕТИЧНИЙ РЕДАКТОР
+function downloadCases(){
+    const fields=[
+        ['Випадок 1',document.getElementById('fix1').value],
+        ['Випадок 2',document.getElementById('fix2').value],
+        ['Випадок 3',document.getElementById('fix3').value],
+        ['Випадок 4',document.getElementById('fix4').value]
+    ];
+    if(fields.every(x=>!x[1].trim())){
+        document.getElementById('casesStatus').textContent='Спочатку напиши хоча б одну відповідь.';
+        return;
+    }
+    const content='ЕТИЧНИЙ РЕДАКТОР — УРОК 11\n\n'+
+        fields.map(x=>x[0]+'\n'+(x[1].trim()||'—')).join('\n\n');
+    downloadText('etychnyi_redaktor.txt',content);
+    document.getElementById('casesStatus').textContent='Файл створено. Збережи його у Google Drive.';
+}
+
+// КВІЗ
+function checkQuiz(){
+    const answers={q1:'b',q2:'b',q3:'b',q4:'b',q5:'b',q6:'b',q7:'b'};
+    let score=0,missing=0;
+    Object.keys(answers).forEach(key=>{
+        const selected=document.querySelector('input[name="'+key+'"]:checked');
+        if(!selected)missing++;
+        else if(selected.value===answers[key])score++;
+    });
+    const out=document.getElementById('quizResult');
+    out.style.display='block';
+    if(missing){
+        out.textContent='Ти ще не відповів на всі запитання. Залишилося: '+missing+'.';
+        return;
+    }
+    let message='';
+    if(score===7)message='Чудово! Ти добре засвоїв принципи етичного використання ШІ.';
+    else if(score>=5)message='Гарний результат! Переглянь запитання, у яких помилився.';
+    else message='Варто ще раз опрацювати матеріал уроку.';
+    out.textContent='Результат: '+score+' із 7 правильних відповідей.\n'+message;
+}
+function resetQuiz(){
+    document.getElementById('quizResult').style.display='none';
+}
+
+// ОСОБИСТИЙ КОДЕКС
+function downloadCode(){
+    const fields=[
+        ['Я завжди перевірятиму',document.getElementById('rule1').value],
+        ['Я ніколи не передаватиму ШІ',document.getElementById('rule2').value],
+        ['Якщо використовую ШІ у власній роботі, я',document.getElementById('rule3').value],
+        ['Мій головний принцип',document.getElementById('rule4').value]
+    ];
+    if(fields.every(x=>!x[1].trim())){
+        document.getElementById('codeStatus').textContent='Спочатку заповни хоча б одне правило.';
+        return;
+    }
+    const content='МІЙ КОДЕКС РОБОТИ З ШІ\nУрок 11. Етика творчості\n\n'+
+        fields.map(x=>x[0]+':\n'+(x[1].trim()||'—')).join('\n\n');
+    downloadText('miy_kodeks_shi.txt',content);
+    document.getElementById('codeStatus').textContent='Кодекс створено. Збережи файл у Google Drive або додай до роботи в Classroom.';
+}
+</script>
+</body>
+</html>
