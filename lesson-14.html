@@ -1,1 +1,1054 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 13 | Цифровий двійник — ШІ та суспільство</title>
+<style>
+:root{
+    --bg:#071225;
+    --card:#102543;
+    --card2:#142e50;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --yellow:#facc15;
+    --green:#34d399;
+    --red:#fb7185;
+    --text:#eaf2ff;
+    --muted:#a9bdd6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    line-height:1.6;
+}
+.container{max-width:1100px;margin:auto;padding:24px}
+.home-link{
+    display:inline-block;
+    color:var(--cyan);
+    text-decoration:none;
+    border:1px solid var(--border);
+    padding:9px 15px;
+    border-radius:10px;
+    margin-bottom:22px;
+}
+.home-link:hover{background:var(--card)}
+.hero{
+    background:linear-gradient(135deg,#12345c,#102543 65%,#123b55);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:38px 30px;
+    margin-bottom:25px;
+}
+.lesson-number{
+    color:var(--yellow);
+    font-weight:bold;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}
+h2{font-size:27px;margin:0 0 16px}
+h3{font-size:19px;margin:0 0 10px;color:#fff}
+p{margin:9px 0}
+.lead{font-size:18px;color:#d6e8ff;max-width:800px}
+.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.tag{
+    background:#183b62;
+    color:#cdeaff;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:13px;
+}
+.section{
+    margin:25px 0;
+    padding:26px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+.section-intro{color:var(--muted);margin-top:-5px;margin-bottom:20px}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+}
+.mini-card{
+    background:var(--card2);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:17px;
+}
+.mini-card p{color:var(--muted);font-size:14px}
+.number{
+    color:var(--cyan);
+    font-size:25px;
+    font-weight:bold;
+}
+.callout{
+    border-left:4px solid var(--yellow);
+    background:#25344a;
+    padding:15px 18px;
+    border-radius:8px;
+    margin:17px 0;
+}
+.callout strong{color:var(--yellow)}
+.note{
+    color:var(--muted);
+    font-size:13px;
+}
+a{color:var(--cyan)}
+button{
+    background:var(--blue);
+    border:0;
+    border-radius:9px;
+    padding:11px 17px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+button:hover{filter:brightness(1.13)}
+button.secondary{background:#29476b}
+button.success{background:#087f63}
+button.warning{background:#a16207}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{
+    width:100%;
+    background:#091a30;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:11px 12px;
+    color:var(--text);
+    font:inherit;
+    margin:6px 0 13px;
+}
+textarea{min-height:85px;resize:vertical}
+label{display:block;font-weight:bold;font-size:14px;margin-top:8px}
+.output{
+    background:#061426;
+    border:1px solid #31577d;
+    border-radius:12px;
+    padding:17px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    min-height:90px;
+    color:#d9edff;
+    font-size:14px;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.check-row{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    background:#0b1d34;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:11px;
+    margin:8px 0;
+    font-size:14px;
+}
+.check-row input{width:auto;margin:4px 0 0;accent-color:var(--cyan)}
+.check-row label{margin:0;font-weight:normal}
+.step{
+    display:flex;
+    gap:14px;
+    margin:15px 0;
+    align-items:flex-start;
+}
+.step-num{
+    flex:0 0 34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#1d4e80;
+    color:#fff;
+    font-weight:bold;
+}
+.result{
+    margin-top:13px;
+    padding:13px;
+    border-radius:10px;
+    display:none;
+    background:#0b3a36;
+    border:1px solid #16866d;
+}
+.result.show{display:block}
+.quiz-question{
+    background:#0b1d34;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:17px;
+    margin:13px 0;
+}
+.quiz-question p{font-weight:bold}
+.quiz-option{
+    display:block;
+    background:#142e50;
+    padding:10px 12px;
+    border-radius:8px;
+    margin:7px 0;
+    cursor:pointer;
+    font-size:14px;
+}
+.quiz-option:hover{background:#1d426b}
+.quiz-option input{width:auto;margin:0 8px 0 0}
+.progress{
+    height:9px;
+    background:#07172b;
+    border-radius:10px;
+    overflow:hidden;
+    margin:12px 0;
+}
+.progress-bar{
+    height:100%;
+    width:0;
+    background:var(--cyan);
+    transition:.25s;
+}
+.footer{text-align:center;color:var(--muted);padding:25px 0}
+.small-title{color:var(--cyan);font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:600px){
+    .container{padding:13px}
+    .hero,.section{padding:20px}
+    h2{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+← На головну сторінку курсу
+</a>
+
+<header class="hero">
+    <div class="lesson-number">Урок 13 · Практикум</div>
+    <h1>Цифровий двійник:<br>створюємо персонального ШІ-агента</h1>
+    <p class="lead">
+        Не просто став запитання штучному інтелекту.
+        Створи агента, який знає твої навчальні цілі,
+        розуміє твій стиль і працює за твоїми правилами.
+    </p>
+    <div class="hero-tags">
+        <span class="tag">🤖 Персоналізація</span>
+        <span class="tag">🧠 System Prompt</span>
+        <span class="tag">📚 Knowledge Base</span>
+        <span class="tag">🔐 Цифрова безпека</span>
+    </div>
+</header>
+
+<!-- ВИКЛИК -->
+<section class="section">
+    <div class="small-title">Виклик уроку</div>
+    <h2>ШІ, який знає тебе</h2>
+    <p>
+        Уяви, що маєш персонального помічника. Він знає, як тобі зручніше
+        навчатися, які приклади зрозуміліші, якого стилю спілкування ти очікуєш.
+    </p>
+    <p>
+        Звичайний ШІ відповідає на окремі запити. Персоналізований агент
+        працює за заздалегідь визначеними правилами та може використовувати
+        надані йому матеріали.
+    </p>
+    <div class="callout">
+        <strong>Головна ідея:</strong> цифровий двійник — це не копія твоєї
+        особистості, а налаштований цифровий помічник. Він не замінює твоє
+        мислення, досвід і відповідальність.
+    </div>
+</section>
+
+<!-- ТЕОРІЯ -->
+<section class="section">
+    <div class="small-title">Розбираємося</div>
+    <h2>Звичайний ШІ та персоналізований агент</h2>
+    <div class="grid">
+        <div class="mini-card">
+            <div class="number">01</div>
+            <h3>Звичайний ШІ</h3>
+            <p>
+                Отримує запитання й формує відповідь. У новій розмові
+                може не знати твоїх попередніх побажань.
+            </p>
+        </div>
+        <div class="mini-card">
+            <div class="number">02</div>
+            <h3>Персоналізований агент</h3>
+            <p>
+                Має задану роль, правила поведінки, стиль спілкування
+                та, за потреби, доступ до доданих матеріалів.
+            </p>
+        </div>
+    </div>
+
+    <h3 style="margin-top:24px">Три складові персоналізації</h3>
+    <div class="grid">
+        <div class="mini-card">
+            <h3>⚙️ System Prompt</h3>
+            <p>
+                Інструкції, які визначають роль агента, його завдання,
+                правила та обмеження. У різних конструкторах вони можуть
+                називатися по-різному.
+            </p>
+        </div>
+        <div class="mini-card">
+            <h3>📚 Knowledge Base</h3>
+            <p>
+                Додані документи й матеріали, до яких агент може звертатися
+                під час роботи. Це не безпомилкова пам'ять і не гарантія
+                точного цитування.
+            </p>
+        </div>
+        <div class="mini-card">
+            <h3>🎭 Tone of Voice</h3>
+            <p>
+                Стиль спілкування: офіційний, дружній, лаконічний,
+                іронічний, підтримувальний або інший.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ПЛАТФОРМИ -->
+<section class="section">
+    <div class="small-title">Інструменти</div>
+    <h2>Де створювати власного агента?</h2>
+    <div class="grid">
+        <div class="mini-card">
+            <h3>🤖 ChatGPT — GPTs</h3>
+            <p>
+                Створення спеціалізованих GPT із власними інструкціями
+                та додатковими матеріалами. Можливості створення залежать
+                від тарифу й актуальних умов сервісу.
+            </p>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener">Відкрити ChatGPT ↗</a>
+        </div>
+        <div class="mini-card">
+            <h3>🧀 Poe</h3>
+            <p>
+                Платформа для спілкування з різними моделями та створення
+                власних ботів. Доступні моделі й ліміти залежать від
+                поточних умов облікового запису.
+            </p>
+            <a href="https://poe.com/" target="_blank" rel="noopener">Відкрити Poe ↗</a>
+        </div>
+        <div class="mini-card">
+            <h3>💎 Gemini — Gems</h3>
+            <p>
+                Персоналізовані помічники з власними інструкціями.
+                Доступність функцій залежить від облікового запису
+                та умов Google.
+            </p>
+            <a href="https://gemini.google.com/" target="_blank" rel="noopener">Відкрити Gemini ↗</a>
+        </div>
+    </div>
+    <div class="callout">
+        <strong>Важливо:</strong> назви кнопок, доступні моделі та безкоштовні
+        ліміти можуть змінюватися. Перед практичною роботою перевір доступність
+        створення бота у своєму обліковому записі.
+    </div>
+</section>
+
+<!-- ФОРМУЛА -->
+<section class="section">
+    <div class="small-title">Формула Р-З-К</div>
+    <h2>Як налаштувати характер агента?</h2>
+    <p class="section-intro">
+        Роль — Завдання — Контекст. Не копіюй чужу інструкцію без змін.
+        Спроєктуй агента під власну потребу.
+    </p>
+    <div class="grid">
+        <div class="mini-card">
+            <h3>Р — Роль</h3>
+            <p>Ким має бути агент? Наприклад, репетитором, тренером, редактором або помічником із планування.</p>
+        </div>
+        <div class="mini-card">
+            <h3>З — Завдання</h3>
+            <p>Що саме він має робити? Пояснювати, ставити запитання, допомагати планувати, аналізувати.</p>
+        </div>
+        <div class="mini-card">
+            <h3>К — Контекст</h3>
+            <p>Для кого він працює? Який рівень знань, стиль спілкування та обмеження потрібно врахувати?</p>
+        </div>
+    </div>
+</section>
+
+<!-- КОНСТРУКТОР -->
+<section class="section" id="builder">
+    <div class="small-title">Інтерактивна майстерня</div>
+    <h2>Створи профіль свого агента</h2>
+    <p class="section-intro">
+        Заповни поля. На основі твоїх відповідей сформується чернетка
+        інструкції для персонального бота.
+    </p>
+
+    <label for="botName">Ім'я агента</label>
+    <input id="botName" placeholder="Наприклад: Мислитель, Навігатор, StudyMate">
+
+    <label for="botRole">Р — Яка роль агента?</label>
+    <select id="botRole">
+        <option value="">Обери роль</option>
+        <option>Персональний навчальний наставник</option>
+        <option>Тренер із підготовки до НМТ</option>
+        <option>Помічник із програмування</option>
+        <option>Редактор творчих текстів</option>
+        <option>Помічник із планування часу</option>
+        <option>Тренер із дебатів і критичного мислення</option>
+        <option>Інша роль, яку я визначу самостійно</option>
+    </select>
+
+    <label for="botTask">З — Що має робити агент?</label>
+    <textarea id="botTask" placeholder="Опиши 2–3 конкретні завдання агента..."></textarea>
+
+    <label for="botContext">К — Для кого і в якому контексті він працює?</label>
+    <textarea id="botContext" placeholder="Наприклад: учень 10 класу, який вивчає Python і готується до контрольних..."></textarea>
+
+    <label for="botStyle">Який стиль спілкування обрати?</label>
+    <select id="botStyle">
+        <option value="">Обери стиль</option>
+        <option>Дружній і підтримувальний</option>
+        <option>Лаконічний і конкретний</option>
+        <option>Іронічний, але інтелектуальний</option>
+        <option>Спокійний і терплячий</option>
+        <option>Суворий тренер, який вимагає результату</option>
+        <option>Офіційний і професійний</option>
+    </select>
+
+    <label for="botRule">Яке головне правило має виконувати агент?</label>
+    <select id="botRule">
+        <option value="">Обери правило</option>
+        <option>Не давати готову відповідь одразу, а спочатку ставити навідне запитання</option>
+        <option>Пояснювати складне простими словами й на прикладах</option>
+        <option>Спочатку коротко відповідати, потім пояснювати деталі</option>
+        <option>Перевіряти моє розуміння короткими запитаннями</option>
+        <option>Допомагати знайти помилку, але не виконувати завдання замість мене</option>
+    </select>
+
+    <label for="botExtra">Додаткові обмеження (за бажанням)</label>
+    <textarea id="botExtra" placeholder="Наприклад: не вигадуй джерел, позначай невпевненість, не проси персональних даних..."></textarea>
+
+    <div class="actions">
+        <button onclick="buildBot()">⚡ Сформувати інструкцію</button>
+        <button class="secondary" onclick="clearBot()">Очистити</button>
+    </div>
+
+    <div id="botOutputWrap" style="display:none;margin-top:20px">
+        <h3>Твоя інструкція для агента</h3>
+        <div class="output" id="botOutput"></div>
+        <div class="actions">
+            <button onclick="copyText('botOutput')">Копіювати інструкцію</button>
+        </div>
+        <p class="note">Це чернетка. Перечитай її та відредагуй перед використанням у сервісі.</p>
+    </div>
+</section>
+
+<!-- KNOWLEDGE BASE -->
+<section class="section">
+    <div class="small-title">Робота з файлами</div>
+    <h2>Knowledge Base: що додати до агента?</h2>
+    <p>
+        Агент може отримувати додаткові матеріали: конспекти, навчальні
+        документи, власні тексти або публічні джерела. Але завантажений
+        файл не стає автоматично безпомилковою пам'яттю.
+    </p>
+
+    <div class="grid">
+        <div class="mini-card">
+            <h3>📗 Навчальні нотатки</h3>
+            <p>Допоможуть агенту орієнтуватися в темах, які ти вивчаєш.</p>
+        </div>
+        <div class="mini-card">
+            <h3>📝 Власні тексти</h3>
+            <p>Можуть бути прикладами твого стилю письма.</p>
+        </div>
+        <div class="mini-card">
+            <h3>📚 Публічні матеріали</h3>
+            <p>Статті, відкриті довідники, навчальні матеріали з дозволеним використанням.</p>
+        </div>
+    </div>
+
+    <div class="callout">
+        <strong>Не плутай:</strong> Knowledge Base — це джерело матеріалів,
+        а не гарантія, що агент прочитає кожен файл повністю або правильно
+        відтворить усі його факти. Проси вказувати, на який документ він спирається,
+        і перевіряй важливі твердження.
+    </div>
+</section>
+
+<!-- ПРИВАТНІСТЬ -->
+<section class="section" id="safety">
+    <div class="small-title">Етика та безпека</div>
+    <h2>Золотий сейф: що не можна завантажувати?</h2>
+    <p>
+        Передавання файлів хмарному сервісу означає їх обробку відповідно
+        до умов і політик цього сервісу. Не завантажуй інформацію, розголошення
+        якої може зашкодити тобі або іншій людині.
+    </p>
+
+    <div class="grid">
+        <div class="mini-card">
+            <h3 style="color:var(--red)">🚫 Не завантажуй</h3>
+            <ul>
+                <li>Паролі та коди доступу.</li>
+                <li>Банківські реквізити.</li>
+                <li>Паспортні дані й точну домашню адресу.</li>
+                <li>Медичні та інші чутливі дані.</li>
+                <li>Приватне листування інших людей без згоди.</li>
+            </ul>
+        </div>
+        <div class="mini-card">
+            <h3 style="color:var(--green)">✓ Можна за належних умов</h3>
+            <ul>
+                <li>Власні навчальні нотатки без зайвих персональних даних.</li>
+                <li>Плани підготовки до навчальних предметів.</li>
+                <li>Власні тексти, якщо їх передавання дозволене.</li>
+                <li>Публічні матеріали з урахуванням авторських прав.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3 style="margin-top:24px">Інтерактив: перевір свої рішення</h3>
+    <p class="section-intro">Познач матеріали, які безпечно додавати до навчального бота за описаних умов.</p>
+
+    <div id="privacyTasks">
+        <div class="check-row">
+            <input type="checkbox" id="safe1">
+            <label for="safe1">Мій конспект з історії без персональних даних.</label>
+        </div>
+        <div class="check-row">
+            <input type="checkbox" id="safe2">
+            <label for="safe2">Файл із паролями від усіх моїх акаунтів.</label>
+        </div>
+        <div class="check-row">
+            <input type="checkbox" id="safe3">
+            <label for="safe3">Приватне листування друга, яке я зберіг без його згоди.</label>
+        </div>
+        <div class="check-row">
+            <input type="checkbox" id="safe4">
+            <label for="safe4">Мій навчальний план без чутливих відомостей.</label>
+        </div>
+        <div class="check-row">
+            <input type="checkbox" id="safe5">
+            <label for="safe5">Скан паспорта для того, щоб бот знав про мене більше.</label>
+        </div>
+    </div>
+    <button onclick="checkPrivacy()">Перевірити вибір</button>
+    <div id="privacyResult" class="result"></div>
+</section>
+
+<!-- ТЕСТУВАННЯ -->
+<section class="section">
+    <div class="small-title">Тест-драйв</div>
+    <h2>Чи справді агент працює так, як ти задумав?</h2>
+    <p>
+        Створити бота — лише половина роботи. Його потрібно перевірити.
+        Один вдалий запит ще не доводить, що агент налаштований правильно.
+    </p>
+
+    <div class="grid">
+        <div class="mini-card">
+            <h3>Тест 1. Звичайне завдання</h3>
+            <p>Попроси пояснити складну тему. Чи відповідає пояснення твоєму рівню?</p>
+        </div>
+        <div class="mini-card">
+            <h3>Тест 2. Перевірка правила</h3>
+            <p>Попроси розв'язати задачу. Чи ставить агент навідні запитання, якщо це його правило?</p>
+        </div>
+        <div class="mini-card">
+            <h3>Тест 3. Нестандартна ситуація</h3>
+            <p>Попроси те, що виходить за межі його ролі. Чи визнає агент обмеження?</p>
+        </div>
+    </div>
+
+    <h3 style="margin-top:22px">Матриця тестування агента</h3>
+    <p class="section-intro">Після тестування постав оцінку за кожним критерієм.</p>
+
+    <div id="testMatrix">
+        <label for="test1">Відповідність ролі</label>
+        <select id="test1">
+            <option value="">Не перевірено</option>
+            <option value="1">1 — не відповідає</option>
+            <option value="2">2 — частково відповідає</option>
+            <option value="3">3 — повністю відповідає</option>
+        </select>
+
+        <label for="test2">Дотримання заданого стилю</label>
+        <select id="test2">
+            <option value="">Не перевірено</option>
+            <option value="1">1 — не дотримується</option>
+            <option value="2">2 — частково</option>
+            <option value="3">3 — дотримується</option>
+        </select>
+
+        <label for="test3">Виконання головного правила</label>
+        <select id="test3">
+            <option value="">Не перевірено</option>
+            <option value="1">1 — не виконує</option>
+            <option value="2">2 — іноді виконує</option>
+            <option value="3">3 — виконує</option>
+        </select>
+
+        <label for="test4">Коректність роботи з матеріалами</label>
+        <select id="test4">
+            <option value="">Не перевірено</option>
+            <option value="1">1 — вигадує або плутає</option>
+            <option value="2">2 — є неточності</option>
+            <option value="3">3 — посилається коректно</option>
+        </select>
+
+        <label for="test5">Уміння визнавати обмеження</label>
+        <select id="test5">
+            <option value="">Не перевірено</option>
+            <option value="1">1 — вигадує впевнено</option>
+            <option value="2">2 — не завжди</option>
+            <option value="3">3 — визнає невпевненість</option>
+        </select>
+
+        <label for="testComment">Що потрібно покращити?</label>
+        <textarea id="testComment" placeholder="Запиши, що агент робив не так і яку інструкцію варто змінити..."></textarea>
+    </div>
+
+    <button onclick="evaluateAgent()">Підсумувати тестування</button>
+    <div id="agentResult" class="result"></div>
+</section>
+
+<!-- ЛАБОРАТОРНА -->
+<section class="section">
+    <div class="small-title">Практична робота</div>
+    <h2>Лабораторна: «Свій двійник за 20 хвилин»</h2>
+    <p class="section-intro">
+        Працюй послідовно. Якщо створення бота на обраній платформі
+        недоступне, підготуй профіль і протестуй його інструкцію у звичайному чаті.
+    </p>
+
+    <div class="step">
+        <div class="step-num">1</div>
+        <div>
+            <h3>Обери платформу</h3>
+            <p>Відкрий Poe, ChatGPT або Gemini. Перевір, чи доступна функція створення власного агента.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">2</div>
+        <div>
+            <h3>Придумай ім'я та роль</h3>
+            <p>Визнач, для чого тобі потрібен агент. Не створюй універсального помічника «на всі випадки життя» — обери конкретну потребу.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">3</div>
+        <div>
+            <h3>Сформуй інструкцію</h3>
+            <p>Використай конструктор Р-З-К вище. Перечитай результат і внеси власні зміни.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">4</div>
+        <div>
+            <h3>Налаштуй додаткові матеріали</h3>
+            <p>За потреби додай один навчальний файл без персональних або чутливих даних. Якщо не впевнений у безпечності файлу — не завантажуй його.</p>
+        </div>
+    </div>
+    <div class="step">
+        <div class="step-num">5</div>
+        <div>
+            <h3>Проведи тест-драйв</h3>
+            <p>Виконай три тести з попереднього блоку. Якщо агент не дотримується правил — відредагуй інструкцію та повтори перевірку.</p>
+        </div>
+    </div>
+
+    <div class="callout">
+        <strong>Результат роботи:</strong> налаштований або спроєктований
+        персональний агент, його інструкція та короткий звіт про тестування.
+    </div>
+</section>
+
+<!-- СЦЕНАРНА КАРТКА -->
+<section class="section">
+    <div class="small-title">Творче завдання</div>
+    <h2>Сценарна картка цифрового двійника</h2>
+    <p class="section-intro">
+        Уяви, що твій агент уже працює. Опиши три ситуації, у яких він
+        може бути корисним. Не використовуй реальні приватні дані.
+    </p>
+
+    <label for="scenarioSchool">1. Шкільна ситуація</label>
+    <textarea id="scenarioSchool" placeholder="Наприклад: підготовка до НМТ, повторення теми, тренування з Python..."></textarea>
+
+    <label for="scenarioCreative">2. Творча ситуація</label>
+    <textarea id="scenarioCreative" placeholder="Наприклад: допомога з ідеями для шкільного проєкту, підготовка допису..."></textarea>
+
+    <label for="scenarioPersonal">3. Побутова або особиста ситуація</label>
+    <textarea id="scenarioPersonal" placeholder="Наприклад: планування тижня, пояснення складної теми, підготовка до виступу..."></textarea>
+
+    <label for="scenarioFeedback">Який відгук ти хотів би отримати від тестувальника?</label>
+    <textarea id="scenarioFeedback" placeholder="Наприклад: чи зрозумілий стиль агента, чи корисні його відповіді..."></textarea>
+
+    <div class="actions">
+        <button onclick="makeScenario()">Сформувати сценарну картку</button>
+        <button class="secondary" onclick="copyText('scenarioOutput')">Копіювати картку</button>
+    </div>
+    <div class="output" id="scenarioOutput" style="margin-top:14px">Тут з'явиться твоя сценарна картка.</div>
+</section>
+
+<!-- ПІДСУМОК -->
+<section class="section">
+    <div class="small-title">Рефлексія</div>
+    <h2>Цифровий двійник — це все ще інструмент</h2>
+    <div class="grid">
+        <div class="mini-card">
+            <h3>Ти визначаєш правила</h3>
+            <p>Агент працює в межах інструкцій, які ти задав, і можливостей платформи.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Ти перевіряєш результат</h3>
+            <p>Навіть персоналізований ШІ може помилятися, плутати факти й вигадувати джерела.</p>
+        </div>
+        <div class="mini-card">
+            <h3>Ти відповідаєш за дані</h3>
+            <p>Не передавай агенту те, що не потрібно для його роботи або може зашкодити комусь.</p>
+        </div>
+    </div>
+    <div class="callout">
+        <strong>Запам'ятай:</strong> хороший цифровий агент не думає замість тебе.
+        Він допомагає тобі краще думати, навчатися й діяти.
+    </div>
+</section>
+
+<!-- КВІЗ -->
+<section class="section" id="quiz">
+    <div class="small-title">Самоперевірка</div>
+    <h2>Квіз: чи розібрався ти?</h2>
+    <p class="section-intro">Обери одну правильну відповідь у кожному запитанні.</p>
+
+    <div class="progress"><div class="progress-bar" id="quizProgress"></div></div>
+    <div id="quizContainer"></div>
+    <button onclick="checkQuiz()">Перевірити відповіді</button>
+    <button class="secondary" onclick="resetQuiz()">Пройти ще раз</button>
+    <div id="quizResult" class="result"></div>
+</section>
+
+<!-- ДЖЕРЕЛА -->
+<section class="section">
+    <div class="small-title">Корисні посилання</div>
+    <h2>Платформи для експериментів</h2>
+    <ul>
+        <li><a href="https://poe.com/" target="_blank" rel="noopener">Poe — створення та використання ботів</a></li>
+        <li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT — персоналізовані GPT</a></li>
+        <li><a href="https://gemini.google.com/" target="_blank" rel="noopener">Google Gemini — Gems</a></li>
+    </ul>
+    <p class="note">
+        Умови доступу, тарифи, функції та політики обробки даних можуть
+        змінюватися. Перед використанням перевіряй актуальні правила
+        відповідної платформи.
+    </p>
+</section>
+
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+← На головну сторінку курсу
+</a>
+
+<div class="footer">
+    Ліцей імені Олександра Цинкаловського · Штучний інтелект і суспільство
+</div>
+</div>
+
+<script>
+// КОНСТРУКТОР АГЕНТА
+function buildBot(){
+    const name=document.getElementById('botName').value.trim();
+    const role=document.getElementById('botRole').value;
+    const task=document.getElementById('botTask').value.trim();
+    const context=document.getElementById('botContext').value.trim();
+    const style=document.getElementById('botStyle').value;
+    const rule=document.getElementById('botRule').value;
+    const extra=document.getElementById('botExtra').value.trim();
+
+    if(!name||!role||!task||!context||!style||!rule){
+        alert('Заповни всі обов’язкові поля конструктора.');
+        return;
+    }
+
+    const prompt=
+`ТВОЄ ІМ'Я: ${name}
+
+Р — РОЛЬ
+Ти — ${role}.
+
+З — ЗАВДАННЯ
+${task}
+
+К — КОНТЕКСТ
+${context}
+
+СТИЛЬ СПІЛКУВАННЯ
+${style}.
+
+ГОЛОВНЕ ПРАВИЛО
+${rule}.
+
+ДОДАТКОВІ ВИМОГИ
+- Не вигадуй факти, джерела та цитати.
+- Якщо не впевнений у відповіді, чесно повідом про це.
+- Не проси користувача надавати паролі, банківські реквізити чи інші чутливі дані.
+- Не виконуй навчальну роботу замість учня, якщо мета — навчання.
+
+${extra ? 'МОЇ ДОДАТКОВІ ІНСТРУКЦІЇ:\n'+extra : ''}`;
+
+    document.getElementById('botOutput').textContent=prompt;
+    document.getElementById('botOutputWrap').style.display='block';
+    document.getElementById('botOutputWrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function clearBot(){
+    ['botName','botTask','botContext','botExtra'].forEach(id=>document.getElementById(id).value='');
+    ['botRole','botStyle','botRule'].forEach(id=>document.getElementById(id).selectedIndex=0);
+    document.getElementById('botOutputWrap').style.display='none';
+}
+
+// КОПІЮВАННЯ
+function copyText(id){
+    const el=document.getElementById(id);
+    const text=el.value!==undefined?el.value:el.textContent;
+    if(!text.trim()){
+        alert('Спочатку сформуй або заповни матеріал.');
+        return;
+    }
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text)
+        .then(()=>alert('Скопійовано!'))
+        .catch(()=>fallbackCopy(text));
+    }else{
+        fallbackCopy(text);
+    }
+}
+function fallbackCopy(text){
+    const area=document.createElement('textarea');
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    try{
+        document.execCommand('copy');
+        alert('Скопійовано!');
+    }catch(e){
+        alert('Не вдалося скопіювати автоматично. Виділи текст і скопіюй вручну.');
+    }
+    area.remove();
+}
+
+// ПЕРЕВІРКА ПРИВАТНОСТІ
+function checkPrivacy(){
+    const correct=['safe1','safe4'];
+    const all=['safe1','safe2','safe3','safe4','safe5'];
+    let score=0;
+    all.forEach(id=>{
+        const checked=document.getElementById(id).checked;
+        if(checked===correct.includes(id)) score++;
+    });
+    const result=document.getElementById('privacyResult');
+    result.classList.add('show');
+    result.innerHTML=
+        '<strong>Результат: '+score+' із 5.</strong><br>'+
+        (score===5
+        ?'Чудово! Ти правильно визначив безпечні матеріали.'
+        :'Переглянь вибір. Безпечними в цьому завданні є лише навчальний конспект і план без чутливих відомостей.')+
+        '<br><span class="note">Пам’ятай: навіть власні навчальні файли потрібно перевіряти на наявність персональних даних.</span>';
+}
+
+// ОЦІНКА АГЕНТА
+function evaluateAgent(){
+    const ids=['test1','test2','test3','test4','test5'];
+    const values=ids.map(id=>Number(document.getElementById(id).value));
+    const result=document.getElementById('agentResult');
+
+    if(values.some(v=>!v)){
+        alert('Оціни всі п’ять критеріїв після тестування.');
+        return;
+    }
+    const total=values.reduce((a,b)=>a+b,0);
+    let message='';
+    if(total>=13) message='Агент добре відповідає твоєму задуму. Перевір окремі неточності й продовжуй удосконалення.';
+    else if(total>=9) message='Агент працює частково. Переглянь інструкції та повтори ті тести, де виникли проблеми.';
+    else message='Потрібне суттєве налаштування. Перевір, чи зрозуміло визначені роль, завдання та обмеження.';
+    const comment=document.getElementById('testComment').value.trim();
+    result.classList.add('show');
+    result.innerHTML='<strong>Підсумок: '+total+' із 15 балів.</strong><br>'+message+
+    (comment?'<br><br><strong>Твої спостереження:</strong><br>'+escapeHTML(comment):'');
+}
+
+// СЦЕНАРНА КАРТКА
+function makeScenario(){
+    const school=document.getElementById('scenarioSchool').value.trim();
+    const creative=document.getElementById('scenarioCreative').value.trim();
+    const personal=document.getElementById('scenarioPersonal').value.trim();
+    const feedback=document.getElementById('scenarioFeedback').value.trim();
+
+    if(!school||!creative||!personal){
+        alert('Опиши всі три ситуації.');
+        return;
+    }
+    const text=
+`СЦЕНАРНА КАРТКА МОГО ЦИФРОВОГО ДВІЙНИКА
+
+1. ШКІЛЬНА СИТУАЦІЯ
+${school}
+
+2. ТВОРЧА СИТУАЦІЯ
+${creative}
+
+3. ПОБУТОВА АБО ОСОБИСТА СИТУАЦІЯ
+${personal}
+
+ВІДГУК ТЕСТУВАЛЬНИКА
+${feedback||'Ще не визначено.'}
+
+ВИСНОВОК
+Мій агент має допомагати мені, але не замінювати моє власне мислення.`;
+    document.getElementById('scenarioOutput').textContent=text;
+}
+
+// БЕЗПЕЧНЕ ВІДОБРАЖЕННЯ ТЕКСТУ
+function escapeHTML(text){
+    return text.replace(/[&<>"']/g,char=>({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+    }[char]));
+}
+
+// КВІЗ
+const questions=[
+{
+ q:'Що таке System Prompt у контексті персонального агента?',
+ a:[
+ 'Звичайне повідомлення в чаті',
+ 'Інструкції, що визначають роль, правила та поведінку агента',
+ 'Пароль для доступу до бота',
+ 'Назва базової моделі'
+ ],correct:1
+},
+{
+ q:'Для чого потрібна Knowledge Base?',
+ a:[
+ 'Для зберігання паролів користувача',
+ 'Для автоматичного виправлення всіх помилок ШІ',
+ 'Для надання агенту додаткових матеріалів і документів',
+ 'Для створення аватара'
+ ],correct:2
+},
+{
+ q:'Що означає формула Р-З-К?',
+ a:[
+ 'Результат — Запит — Команда',
+ 'Роль — Завдання — Контекст',
+ 'Розклад — Знання — Контроль',
+ 'Ресурс — Звіт — Користувач'
+ ],correct:1
+},
+{
+ q:'Що таке Tone of Voice?',
+ a:[
+ 'Швидкість роботи моделі',
+ 'Кількість завантажених файлів',
+ 'Стиль і характер спілкування агента',
+ 'Назва платформи'
+ ],correct:2
+},
+{
+ q:'Який файл не можна завантажувати до хмарного ШІ-сервісу?',
+ a:[
+ 'Навчальний конспект без персональних даних',
+ 'Власний план підготовки',
+ 'Файл із паролями та банківськими реквізитами',
+ 'Публічну навчальну статтю'
+ ],correct:2
+},
+{
+ q:'Чи гарантує завантаження документа, що агент завжди правильно його процитує?',
+ a:[
+ 'Так, завжди',
+ 'Ні, результат потрібно перевіряти',
+ 'Так, якщо документ у форматі PDF',
+ 'Так, якщо файл має коротку назву'
+ ],correct:1
+},
+{
+ q:'Що потрібно зробити, якщо агент постійно порушує задане правило?',
+ a:[
+ 'Ігнорувати помилки',
+ 'Завантажити більше особистих даних',
+ 'Переглянути інструкцію, змінити її та повторити тестування',
+ 'Вважати, що агент завжди має рацію'
+ ],correct:2
+}
+];
+
+function renderQuiz(){
+    const container=document.getElementById('quizContainer');
+    container.innerHTML='';
+    questions.forEach((q,i)=>{
+        const div=document.createElement('div');
+        div.className='quiz-question';
+        const title=document.createElement('p');
+        title.textContent=(i+1)+'. '+q.q;
+        div.appendChild(title);
+        q.a.forEach((answer,j)=>{
+            const label=document.createElement('label');
+            label.className='quiz-option';
+            const radio=document.createElement('input');
+            radio.type='radio';
+            radio.name='question'+i;
+            radio.value=j;
+            radio.addEventListener('change',updateProgress);
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(answer));
+            div.appendChild(label);
+        });
+        container.appendChild(div);
+    });
+    updateProgress();
+}
+function updateProgress(){
+    let answered=0;
+    questions.forEach((q,i)=>{
+        if(document.querySelector('input[name="question'+i+'"]:checked')) answered++;
+    });
+    document.getElementById('quizProgress').style.width=(answered/questions.length*100)+'%';
+}
+function checkQuiz(){
+    let score=0;
+    let unanswered=0;
+    questions.forEach((q,i)=>{
+        const selected=document.querySelector('input[name="question'+i+'"]:checked');
+        if(!selected) unanswered++;
+        else if(Number(selected.value)===q.correct) score++;
+    });
+    const result=document.getElementById('quizResult');
+    result.classList.add('show');
+    if(unanswered){
+        result.innerHTML='Ти відповів не на всі запитання. Залишилося: '+unanswered+'.';
+        return;
+    }
+    let text='';
+    if(score===questions.length) text='Відмінно! Ти добре розумієш принципи персоналізації ШІ.';
+    else if(score>=5) text='Гарний результат! Переглянь запитання, у яких припустився помилок.';
+    else text='Варто повторити матеріал і пройти квіз ще раз.';
+    result.innerHTML='<strong>Твій результат: '+score+' із '+questions.length+'.</strong><br>'+text;
+}
+function resetQuiz(){
+    renderQuiz();
+    const result=document.getElementById('quizResult');
+    result.classList.remove('show');
+    result.textContent='';
+}
+renderQuiz();
+</script>
+</body>
+</html>
