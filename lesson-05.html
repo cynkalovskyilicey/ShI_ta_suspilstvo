@@ -232,8 +232,7 @@ footer .home-link{margin-top:10px}
         Навчися пояснювати складне простими словами, розвивати сюжети,
         знаходити нестандартні рішення та використовувати ШІ як партнера.
     </p>
-    <a class="home-link"
-       href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+    <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
        ← На головну сторінку курсу
     </a>
 </div>
@@ -340,7 +339,7 @@ footer .home-link{margin-top:10px}
             <option>Кухня та приготування страви</option>
             <option>Командна гра у футбол</option>
             <option>Місто та його транспорт</option>
-            <option>Власна аналогія (запишу нижче)</option>
+            <option value="custom">Власна аналогія (запишу нижче)</option>
         </select>
 
         <label for="eliCustom">Власна аналогія або додаткове уточнення</label>
@@ -409,9 +408,7 @@ footer .home-link{margin-top:10px}
 
     <div class="card">
         <h3>Конструктор творчого процесу</h3>
-        <p class="muted">
-            Сформуй запит для одного з чотирьох етапів.
-        </p>
+        <p class="muted">Сформуй запит для одного з чотирьох етапів.</p>
 
         <label for="stage">Оберіть етап</label>
         <select id="stage">
@@ -555,9 +552,7 @@ footer .home-link{margin-top:10px}
             <li>Довжина та стиль тексту.</li>
             <li>Улюблені казкові елементи.</li>
         </ul>
-        <p class="highlight">
-            Спочатку контекст — потім творчий результат.
-        </p>
+        <p class="highlight">Спочатку контекст — потім творчий результат.</p>
     </div>
 
     <div class="card">
@@ -604,13 +599,8 @@ footer .home-link{margin-top:10px}
 
     <div class="card">
         <h3>Порівняй результати</h3>
-        <p>
-            Спробуй один і той самий задум у двох різних ШІ.
-            Наприклад, ChatGPT та Claude.
-        </p>
-        <p>
-            Порівняй:
-        </p>
+        <p>Спробуй один і той самий задум у двох різних ШІ. Наприклад, ChatGPT та Claude.</p>
+        <p>Порівняй:</p>
         <ul>
             <li>Наскільки цікаво розвинена ідея?</li>
             <li>Чи природно звучить текст?</li>
@@ -707,9 +697,7 @@ footer .home-link{margin-top:10px}
 
     <div class="card">
         <h3>Конструктор R-C-T-F</h3>
-        <p class="muted">
-            Заповни чотири складові майбутнього промпту.
-        </p>
+        <p class="muted">Заповни чотири складові майбутнього промпту.</p>
 
         <label for="rRole">R — Role (Роль)</label>
         <input id="rRole" value="Ти — терплячий персональний репетитор.">
@@ -854,9 +842,7 @@ footer .home-link{margin-top:10px}
 <!-- QUIZ -->
 <section id="quiz">
     <h2 class="section-title">09. Квізи на самоперевірку</h2>
-    <p class="section-desc">
-        Перевір, чи засвоїв ти основні ідеї уроку.
-    </p>
+    <p class="section-desc">Перевір, чи засвоїв ти основні ідеї уроку.</p>
 
     <div class="card">
         <div class="progress-wrap">
@@ -934,8 +920,7 @@ footer .home-link{margin-top:10px}
 <footer>
 <div class="container">
     <p>Курс «Штучний інтелект і суспільство» · Ліцей імені Олександра Цинкаловського</p>
-    <a class="home-link"
-       href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">
+    <a class="home-link" href="/index.html">
        ← На головну сторінку курсу
     </a>
 </div>
@@ -945,9 +930,18 @@ footer .home-link{margin-top:10px}
 // КОПІЮВАННЯ
 function copyElement(id){
     const element=document.getElementById(id);
-    const text=element.innerText;
 
-    if(!text.trim()) return;
+    if(!element){
+        alert("Не вдалося знайти текст для копіювання.");
+        return;
+    }
+
+    const text=element.innerText.trim();
+
+    if(!text){
+        alert("Немає тексту для копіювання.");
+        return;
+    }
 
     if(navigator.clipboard && window.isSecureContext){
         navigator.clipboard.writeText(text).then(()=>{
@@ -963,23 +957,54 @@ function copyElement(id){
 function fallbackCopy(text){
     const area=document.createElement("textarea");
     area.value=text;
+    area.setAttribute("readonly","");
+    area.style.position="fixed";
+    area.style.left="-9999px";
+
     document.body.appendChild(area);
     area.select();
-    document.execCommand("copy");
+
+    let copied=false;
+
+    try{
+        copied=document.execCommand("copy");
+    }catch(error){
+        copied=false;
+    }
+
     area.remove();
-    alert("Скопійовано!");
+
+    if(copied){
+        alert("Скопійовано!");
+    }else{
+        alert("Не вдалося скопіювати автоматично. Виділи текст і скопіюй його вручну.");
+    }
 }
 
 // ELI5
 function makeEliPrompt(){
     const topic=document.getElementById("eliTopic").value.trim();
-    const analogy=document.getElementById("eliAnalogy").value;
+    const analogyValue=document.getElementById("eliAnalogy").value;
     const custom=document.getElementById("eliCustom").value.trim();
     const level=document.getElementById("eliLevel").value;
 
     if(!topic){
         alert("Вкажи тему для пояснення.");
         return;
+    }
+
+    let analogy=analogyValue;
+
+    if(analogyValue==="custom"){
+        if(!custom){
+            alert("Ти обрав(ла) власну аналогію. Запиши її в поле нижче.");
+            document.getElementById("eliCustom").focus();
+            return;
+        }
+
+        analogy=custom;
+    }else if(custom){
+        analogy += ". Додаткове уточнення: "+custom;
     }
 
     document.getElementById("eliOutput").innerText=
@@ -989,7 +1014,6 @@ function makeEliPrompt(){
 Використай техніку ELI5 (Explain Like I'm 5).
 Аудиторія: ${level}.
 Аналогія: ${analogy}.
-${custom ? "Додаткове уточнення: "+custom : ""}
 
 Вимоги:
 1. Поясни тему простою та зрозумілою мовою.
@@ -1326,6 +1350,7 @@ function checkQuiz(){
     }
 
     let message="";
+    let resultClass="feedback good";
 
     if(score===5){
         message="Чудово! Усі відповіді правильні!";
@@ -1335,9 +1360,10 @@ function checkQuiz(){
         message="Непоганий результат. Варто повторити матеріал.";
     }else{
         message="Повернися до матеріалу уроку та спробуй ще раз.";
+        resultClass="feedback bad";
     }
 
-    result.className="feedback good";
+    result.className=resultClass;
     result.innerText=`Твій результат: ${score} із 5.\n${message}`;
 }
 
