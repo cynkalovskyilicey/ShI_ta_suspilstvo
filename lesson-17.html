@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Безпечний світ ШІ — Мій маніфест майбутнього</title>
+<style>
+:root{
+  --bg:#071426;--panel:#10233c;--panel2:#142b48;--line:#29415e;
+  --text:#edf5ff;--muted:#a8bbd2;--blue:#48a5ff;--cyan:#55d5e8;
+  --green:#45d6a0;--yellow:#ffd166;--red:#ff7777;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.top{background:linear-gradient(120deg,#0b2850,#104b75);border-bottom:1px solid #315477;padding:22px}
+.top-inner{max-width:1120px;margin:auto}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:13px;letter-spacing:2.5px;color:#9fd8ff;font-weight:bold}
+.home-link{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #7eb9e9;border-radius:9px;color:#fff;text-decoration:none;background:#174b78;font-size:13px;font-weight:bold}
+.home-link:hover{background:#2675ad}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.12;margin:16px 0 8px}
+.subtitle{color:#c6d9ef;margin:0;max-width:780px}
+.layout{max-width:1120px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:250px 1fr;gap:20px}
+.sidebar,.main{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.sidebar{padding:16px;height:max-content;position:sticky;top:12px}
+.main{padding:clamp(18px,3vw,31px);min-width:0}
+.progress-title{display:flex;justify-content:space-between;gap:10px}
+.progress{height:8px;background:#263d58;border-radius:20px;overflow:hidden;margin:10px 0 18px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.3s}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button{text-align:left;color:var(--muted);background:transparent;border:1px solid transparent;padding:10px;border-radius:9px}
+.nav button:hover,.nav button.active{background:var(--panel2);border-color:#3c6b96;color:white}
+.nav button.done{color:var(--green)}
+.nav small{display:block;color:#8da6c0;font-size:11px}
+.tag{display:inline-block;padding:4px 10px;border-radius:20px;background:#173c60;color:#9dd5ff;font-size:12px;font-weight:bold}
+h2{font-size:clamp(23px,3vw,29px);line-height:1.25;margin:12px 0}
+h3{font-size:18px;margin:20px 0 8px}
+p{color:#d1deed}
+.muted{color:var(--muted)}
+.field{margin:17px 0}
+label{display:block;font-weight:bold;margin-bottom:7px;color:#dcecff}
+input,textarea,select{width:100%;background:#08192d;color:white;border:1px solid #385573;border-radius:9px;padding:12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:100px;resize:vertical}
+textarea.short{min-height:68px}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.task,.case{background:#142d4a;border:1px solid #345574;border-radius:12px;padding:16px;margin:15px 0}
+.task strong{color:#9ed4ff}
+.case{background:#0b1d32;border-color:#314c69}
+.case h3{margin:0 0 7px}
+.note{border-left:3px solid var(--cyan);padding:11px 14px;background:#102c45;border-radius:5px;margin:15px 0}
+.note.warning{border-color:var(--yellow)}
+.note.success{border-color:var(--green)}
+.prompt{white-space:pre-wrap;background:#07182b;border:1px solid #315477;border-radius:10px;padding:14px;color:#d8ecff;font-size:14px}
+.btn{border:0;border-radius:9px;padding:11px 16px;background:#267fc9;color:white;font-weight:bold}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{background:#29435f;color:#e6f2ff}
+.btn.green{background:#168b68}
+.btn.yellow{background:#a66d18}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.actions .btn{flex:1}
+.step{display:none}
+.step.active{display:block;animation:appear .25s ease}
+@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.choice{border:1px solid #45617e;background:#0b1d32;color:#dbeaff;border-radius:8px;padding:8px 12px}
+.choice.selected{border-color:var(--cyan);background:#17415a;color:white}
+.option{display:flex;gap:10px;align-items:flex-start;padding:11px;background:#0b1d32;border:1px solid #314c69;border-radius:9px;margin:8px 0;color:#d7e6f7}
+.option input{width:auto;margin-top:5px;flex:0 0 auto}
+.option label{margin:0;font-weight:normal;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.report{background:#f4f7fb;color:#152438;padding:28px;border-radius:10px;line-height:1.55}
+.report h2,.report h3{color:#173b61}
+.report p,.report li{color:#25384d}
+.report pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#25384d}
+.report section{margin:18px 0}
+.report .cover{border-bottom:3px solid #267fc9;padding-bottom:16px;margin-bottom:22px}
+.report .quote{background:#e8f2fc;border-left:4px solid #267fc9;padding:13px 16px}
+.hidden{display:none!important}
+.footer{max-width:1120px;margin:0 auto;padding:10px 16px 35px;color:#8da4bd;font-size:12px}
+.footer a{color:#9ed4ff;text-decoration:none}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.sidebar{position:static}.nav{display:grid;grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.main{padding:18px}}
+@media print{
+ body{background:white;color:#172b40}
+ .top,.sidebar,.footer,.no-print{display:none!important}
+ .layout{display:block;margin:0;padding:0;max-width:none}
+ .main{border:0;padding:0;background:white}
+ #reportView{display:block!important}
+ .report{padding:0;background:white}
+ .report h2,.report h3{break-after:avoid}
+ .report section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="top-inner">
+  <div class="top-row">
+   <div class="brand">ШТУЧНИЙ ІНТЕЛЕКТ · ЕТИКА · МАЙБУТНЄ</div>
+   <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну сторінку</a>
+  </div>
+  <h1>БЕЗПЕЧНИЙ СВІТ ШІ</h1>
+  <p class="subtitle">Мініпроєкт: яким має бути світ, у якому людина та штучний інтелект співіснують відповідально?</p>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar no-print">
+ <div class="progress-title"><strong>Мій прогрес</strong><span id="progressText">0%</span></div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="nav" id="navigation">
+  <button class="active" data-step="0">01. Паспорт <small>Мій проєкт</small></button>
+  <button data-step="1">02. Мій світ із ШІ <small>Щоденне життя</small></button>
+  <button data-step="2">03. Людина чи алгоритм? <small>Межі рішень</small></button>
+  <button data-step="3">04. Ціна зручності <small>Етичні дилеми</small></button>
+  <button data-step="4">05. Правила співіснування <small>Мій кодекс</small></button>
+  <button data-step="5">06. ШІ у 2035 році <small>Майбутнє</small></button>
+  <button data-step="6">07. Відеозвернення <small>Мій маніфест</small></button>
+ </div>
+ <div class="note" style="font-size:12px"><strong>Пам'ятай!</strong><br>Тут немає однієї правильної відповіді. Важливо аргументувати власну позицію.</div>
+ <button class="btn secondary" style="width:100%" onclick="resetWork()">Очистити роботу</button>
+ <a class="home-link" style="width:100%;justify-content:center;margin-top:10px" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← Повернутися до курсу</a>
+</aside>
+
+<main class="main">
+<div id="workArea">
+<section class="step active" data-section="0">
+ <span class="tag">ЕТАП 1 · ПАСПОРТ ПРОЄКТУ</span>
+ <h2>Створи свій безпечний світ ШІ</h2>
+ <p>У цьому мініпроєкті ти не просто вивчатимеш можливості штучного інтелекту. Ти визначиш, які рішення варто довіряти технологіям, де потрібен людський контроль і яким має бути відповідальне майбутнє.</p>
+ <div class="field"><label>Прізвище та ім'я</label><input data-save="name" placeholder="Введи своє ім'я та прізвище"></div>
+ <div class="field"><label>Клас</label><input data-save="class" placeholder="Наприклад, 10-Т/П"></div>
+ <div class="field"><label>Яким ШІ користуєшся найчастіше?</label><select data-save="ai"><option value="">Обери сервіс</option><option>ChatGPT</option><option>Gemini</option><option>Copilot</option><option>Інший сервіс</option><option>Поки не користуюся регулярно</option></select></div>
+ <div class="field"><label>Що для тебе означає «безпечний світ ШІ»? Сформулюй початкову думку.</label><textarea data-save="startingThought" placeholder="На мою думку, безпечний світ ШІ — це..."></textarea></div>
+ <div class="note">Не потрібно вводити паролі, домашню адресу, номер телефону чи інші особисті дані. Для роботи достатньо навчальних прикладів і власних міркувань.</div>
+</section>
+
+<section class="step" data-section="1">
+ <span class="tag">ЕТАП 2 · МІЙ СВІТ ІЗ ШІ</span>
+ <h2>Де штучний інтелект уже поруч?</h2>
+ <p>ШІ впливає не лише на навчання. Він може бути частиною пошуку інформації, розваг, покупок, творчості та спілкування. Подумай, де саме ти зустрічаєш такі технології.</p>
+ <div class="field"><label>1. У яких сферах твого життя ШІ може бути корисним? Наведи щонайменше три приклади.</label><textarea data-save="aiAreas" placeholder="Наприклад: навчання — пояснення складної теми; творчість — пошук ідей..."></textarea></div>
+ <div class="field"><label>2. Яку користь ти отримуєш або міг би отримати?</label><textarea data-save="aiBenefits" placeholder="ШІ може допомогти мені..."></textarea></div>
+ <div class="field"><label>3. Яку навичку людини важливо не втратити через постійне використання ШІ?</label><textarea class="short" data-save="humanSkill" placeholder="Наприклад, самостійно мислити, перевіряти інформацію..."></textarea></div>
+ <div class="task"><strong>Міні-виклик</strong><p>Уяви, що на один тиждень усі генеративні ШІ-сервіси стали недоступними. Що у твоєму навчанні або повсякденному житті змінилося б найбільше?</p>
+ <textarea data-save="withoutAI" placeholder="Без ШІ мені було б..."></textarea></div>
+</section>
+
+<section class="step" data-section="2">
+ <span class="tag">ЕТАП 3 · ЛЮДИНА ЧИ АЛГОРИТМ?</span>
+ <h2>Де проходить межа?</h2>
+ <p>Не кожне завдання варто повністю передавати алгоритму. Для кожної ситуації обери найбільш відповідний варіант і поясни хоча б два свої рішення.</p>
+ <div class="case"><strong>Ситуація А.</strong> ШІ пропонує учневі кілька тем для дослідницького проєкту.</div>
+ <div class="choice-row" data-choice="decisionA">
+  <button class="choice" data-value="Можна доручити ШІ">Можна доручити ШІ</button>
+  <button class="choice" data-value="Лише з контролем людини">Лише з контролем людини</button>
+  <button class="choice" data-value="Рішення має прийняти людина">Рішення має прийняти людина</button>
+ </div>
+ <div class="case"><strong>Ситуація Б.</strong> Алгоритм автоматично вирішує, кого прийняти на роботу, не пояснюючи причин.</div>
+ <div class="choice-row" data-choice="decisionB">
+  <button class="choice" data-value="Можна доручити ШІ">Можна доручити ШІ</button>
+  <button class="choice" data-value="Лише з контролем людини">Лише з контролем людини</button>
+  <button class="choice" data-value="Рішення має прийняти людина">Рішення має прийняти людина</button>
+ </div>
+ <div class="case"><strong>Ситуація В.</strong> ШІ допомагає лікарю аналізувати результати обстеження, але остаточне рішення ухвалює фахівець.</div>
+ <div class="choice-row" data-choice="decisionC">
+  <button class="choice" data-value="Можна доручити ШІ">Можна доручити ШІ</button>
+  <button class="choice" data-value="Лише з контролем людини">Лише з контролем людини</button>
+  <button class="choice" data-value="Рішення має прийняти людина">Рішення має прийняти людина</button>
+ </div>
+ <div class="case"><strong>Ситуація Г.</strong> Учень просить ШІ написати всю роботу замість нього та здає її як власну.</div>
+ <div class="choice-row" data-choice="decisionD">
+  <button class="choice" data-value="Можна доручити ШІ">Можна доручити ШІ</button>
+  <button class="choice" data-value="Лише з контролем людини">Лише з контролем людини</button>
+  <button class="choice" data-value="Рішення має прийняти людина">Рішення має прийняти людина</button>
+ </div>
+ <div class="field"><label>Поясни два свої вибори. Чому саме така межа відповідальності?</label><textarea data-save="decisionReason" placeholder="Я обрав(ла) такі варіанти, тому що..."></textarea></div>
+ <div class="note warning">Пам'ятай: ШІ може допомагати аналізувати й пропонувати, але відповідальність за важливі рішення не можна бездумно перекладати на алгоритм.</div>
+</section>
+
+<section class="step" data-section="3">
+ <span class="tag">ЕТАП 4 · ЦІНА ЗРУЧНОСТІ</span>
+ <h2>Етичні дилеми без готових відповідей</h2>
+ <p>Технології роблять життя зручнішим, але іноді створюють складні питання. Обери позицію та аргументуй її.</p>
+ <div class="case"><h3>Дилема 1. Оцінювання</h3><p>Школа хоче використовувати ШІ для автоматичного оцінювання творчих робіт. Алгоритм швидкий, але не завжди розуміє задум автора.</p></div>
+ <div class="field"><label>Яке рішення ти підтримуєш?</label><select data-save="dilemma1"><option value="">Обери позицію</option><option>Дозволити повністю автоматичне оцінювання</option><option>Використовувати ШІ лише як помічника вчителя</option><option>Не використовувати ШІ для оцінювання творчих робіт</option><option>Інше рішення</option></select></div>
+ <div class="field"><label>Чому? Які переваги та ризики ти бачиш?</label><textarea data-save="dilemma1Reason" placeholder="Я вважаю, що..."></textarea></div>
+ <div class="case"><h3>Дилема 2. Інформаційна стрічка</h3><p>Алгоритм рекомендує людині лише ті новини та відео, які їй подобаються. З часом вона майже не бачить інших поглядів.</p></div>
+ <div class="field"><label>Що може бути небезпечним у такій ситуації?</label><textarea data-save="dilemma2Risk" placeholder="Можливі наслідки..."></textarea></div>
+ <div class="field"><label>Що ти запропонував(ла) б змінити?</label><textarea data-save="dilemma2Solution" placeholder="Моє рішення..."></textarea></div>
+ <div class="case"><h3>Дилема 3. Зручність і приватність</h3><p>Безкоштовний сервіс пропонує персоналізовані поради, але для цього просить надати дуже багато даних про користувача.</p></div>
+ <div class="field"><label>Чи погодився(лася) б ти? За яких умов?</label><textarea data-save="dilemma3" placeholder="Моя позиція та аргументи..."></textarea></div>
+ <div class="note">Оцінюється не збіг із думкою вчителя, а логічність аргументів, уміння бачити різні сторони проблеми та пропонувати обґрунтоване рішення.</div>
+</section>
+
+<section class="step" data-section="4">
+ <span class="tag">ЕТАП 5 · ПРАВИЛА СПІВІСНУВАННЯ</span>
+ <h2>Створи кодекс відповідального ШІ</h2>
+ <p>Уяви, що ти входиш до учнівської групи, яка розробляє правила використання ШІ у школі. Запропонуй правила, які будуть зрозумілими, справедливими та корисними.</p>
+ <div class="field"><label>1. Правило чесного використання</label><textarea class="short" data-save="ruleHonesty" placeholder="Як учень має повідомляти про використання ШІ?"></textarea></div>
+ <div class="field"><label>2. Правило перевірки інформації</label><textarea class="short" data-save="ruleCheck" placeholder="Як перевіряти важливі відповіді ШІ?"></textarea></div>
+ <div class="field"><label>3. Правило людської відповідальності</label><textarea class="short" data-save="ruleHuman" placeholder="Які рішення не можна бездумно передавати алгоритму?"></textarea></div>
+ <div class="field"><label>4. Правило поваги до інших</label><textarea class="short" data-save="ruleRespect" placeholder="Як не використовувати ШІ для обману, приниження чи маніпуляцій?"></textarea></div>
+ <div class="field"><label>5. Правило прозорості</label><textarea class="short" data-save="ruleTransparency" placeholder="Коли потрібно повідомляти, що матеріал створено або змінено за допомогою ШІ?"></textarea></div>
+ <div class="field"><label>6. Додаткове правило, яке ти вважаєш важливим</label><textarea class="short" data-save="ruleExtra" placeholder="Моє правило..."></textarea></div>
+ <div class="field"><label>Кому насамперед адресований твій кодекс?</label><select data-save="codeAudience"><option value="">Обери аудиторію</option><option>Учням мого класу</option><option>Усій школі</option><option>Усім користувачам ШІ</option><option>Розробникам ШІ-сервісів</option></select></div>
+</section>
+
+<section class="step" data-section="5">
+ <span class="tag">ЕТАП 6 · ШІ У 2035 РОЦІ</span>
+ <h2>Два сценарії майбутнього</h2>
+ <p>Уяви, що настав 2035 рік. Штучний інтелект став значно потужнішим і присутній у багатьох сферах життя. Яким може бути це майбутнє?</p>
+ <div class="two">
+  <div class="case"><h3 style="color:#75e0b8">Оптимістичний сценарій</h3><p>ШІ допомагає людям навчатися, лікувати хвороби, розв'язувати складні проблеми та створювати нові можливості.</p></div>
+  <div class="case"><h3 style="color:#ffd166">Ризикований сценарій</h3><p>Люди надмірно покладаються на алгоритми, втрачають контроль над рішеннями або стикаються з нерівністю та маніпуляціями.</p></div>
+ </div>
+ <div class="field"><label>1. Опиши позитивний сценарій: що хорошого може змінитися до 2035 року?</label><textarea data-save="futurePositive" placeholder="У 2035 році ШІ може..."></textarea></div>
+ <div class="field"><label>2. Опиши ризикований сценарій: що може піти не так?</label><textarea data-save="futureRisk" placeholder="Небезпека виникне, якщо..."></textarea></div>
+ <div class="field"><label>3. Назви три умови, які допоможуть зробити майбутнє безпечнішим</label><textarea data-save="futureConditions" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea></div>
+ <div class="field"><label>4. Яку роль у цьому майбутньому відіграватиме людина?</label><textarea data-save="humanRole" placeholder="Людина повинна..."></textarea></div>
+</section>
+
+<section class="step" data-section="6">
+ <span class="tag">ФІНАЛ · МОЄ ВІДЕОЗВЕРНЕННЯ</span>
+ <h2>Моє послання про безпечний світ ШІ</h2>
+ <p>Ти дослідив(ла) можливості, межі та ризики штучного інтелекту, сформував(ла) власні правила й уявив(ла) майбутнє. Тепер звернися до інших користувачів ШІ.</p>
+ <div class="task">
+  <strong>Завдання</strong>
+  <p>Запиши відеозвернення тривалістю <b>45–90 секунд</b> на тему «Яким я хочу бачити безпечний світ штучного інтелекту?»</p>
+  <p>У відео розкрий чотири думки:</p>
+  <ol>
+   <li>Де ШІ вже допомагає мені?</li>
+   <li>Чому людина не повинна повністю перекладати відповідальність на ШІ?</li>
+   <li>Яким має бути співіснування людини та ШІ в майбутньому?</li>
+   <li>Яке головне правило я хочу передати іншим користувачам?</li>
+  </ol>
+ </div>
+ <div class="note warning"><strong>Важливо:</strong> говори своїми словами, не читай увесь текст із документа. Можна користуватися коротким планом. Не потрібно показувати особисті документи, адресу чи інші приватні дані.</div>
+ <div class="field"><label>1. Мій план відеозвернення (3–5 тез)</label><textarea data-save="videoPlan" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea></div>
+ <div class="field"><label>2. Моє головне послання глядачам</label><textarea data-save="videoMessage" placeholder="Я хочу, щоб кожен користувач ШІ пам'ятав..."></textarea></div>
+ <div class="field"><label>3. Посилання на відео (Google Диск, Canva або інший доступний сервіс)</label><input data-save="videoUrl" type="url" placeholder="Встав посилання на відео, якщо вже завантажив(ла) його"></div>
+ <div class="field"><label>4. Назва мого відеозвернення</label><input data-save="videoTitle" placeholder="Наприклад: Людина має залишатися головною"></div>
+ <div class="note success"><strong>Фініш!</strong><br>Переглянь усі відповіді, за потреби доповни їх і сформуй підсумковий документ. Якщо відео ще не завантажене, можеш додати посилання пізніше — воно збережеться в цьому браузері.</div>
+</section>
+</div>
+
+<section id="reportView" class="hidden">
+ <div class="no-print">
+  <span class="tag">ПІДСУМКОВИЙ ПРОДУКТ</span>
+  <h2>Твій проєкт готовий</h2>
+  <p>Переглянь документ. Для створення PDF натисни «Зберегти PDF» і вибери відповідний пункт у вікні друку.</p>
+  <div class="actions">
+   <button class="btn green" onclick="copyReport()">Скопіювати текст</button>
+   <button class="btn" onclick="window.print()">Зберегти PDF / Друк</button>
+   <button class="btn secondary" onclick="downloadTxt()">Завантажити TXT</button>
+  </div>
+ </div>
+ <div class="report" id="reportContent"></div>
+ <div class="actions no-print">
+  <button class="btn secondary" onclick="showStep(6)">← Повернутися до відеозвернення</button>
+  <a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">На головну сторінку курсу</a>
+ </div>
+</section>
+
+<div class="actions no-print" id="stepActions">
+ <button class="btn secondary" id="prevBtn" onclick="moveStep(-1)">← Назад</button>
+ <button class="btn" id="nextBtn" onclick="moveStep(1)">Зберегти та далі →</button>
+</div>
+</main>
+</div>
+<div class="footer">Навчальний матеріал · Курс «Штучний інтелект і суспільство» · 10 клас · <a href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">Головна сторінка курсу</a></div>
+
+<script>
+"use strict";
+const KEY="safe_ai_world_lesson_v1";
+let data={};
+let current=0;
+const sections=[...document.querySelectorAll(".step")];
+const nav=[...document.querySelectorAll("#navigation button")];
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function load(){
+ try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){data={}}
+ document.querySelectorAll("[data-save]").forEach(el=>{
+  const k=el.dataset.save;
+  if(data[k]!==undefined)el.value=data[k];
+  el.addEventListener("input",()=>{data[k]=el.value;save();updateProgress()});
+  el.addEventListener("change",()=>{data[k]=el.value;save();updateProgress()});
+ });
+ document.querySelectorAll("[data-choice]").forEach(group=>{
+  const key=group.dataset.choice;
+  group.querySelectorAll(".choice").forEach(btn=>{
+   if(data[key]===btn.dataset.value)btn.classList.add("selected");
+   btn.addEventListener("click",()=>{
+    group.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+    btn.classList.add("selected");data[key]=btn.dataset.value;save();updateProgress();
+   });
+  });
+ });
+ updateProgress();
+}
+const sectionKeys=[
+ ["name","class","startingThought"],
+ ["aiAreas","aiBenefits","humanSkill","withoutAI"],
+ ["decisionA","decisionB","decisionC","decisionD","decisionReason"],
+ ["dilemma1","dilemma1Reason","dilemma2Risk","dilemma2Solution","dilemma3"],
+ ["ruleHonesty","ruleCheck","ruleHuman","ruleRespect","ruleTransparency","ruleExtra","codeAudience"],
+ ["futurePositive","futureRisk","futureConditions","humanRole"],
+ ["videoPlan","videoMessage","videoTitle"]
+];
+function updateProgress(){
+ let done=0;
+ sections.forEach((s,i)=>{
+  const keys=sectionKeys[i];
+  const filled=keys.filter(k=>String(data[k]||"").trim().length>0).length;
+  if(filled>=Math.max(1,Math.ceil(keys.length*.45)))done++;
+  nav[i].classList.toggle("done",filled>=Math.max(1,Math.ceil(keys.length*.45)));
+ });
+ const pct=Math.round(done/sections.length*100);
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("progressText").textContent=pct+"%";
+}
+function showStep(n){
+ current=Math.max(0,Math.min(sections.length-1,n));
+ document.getElementById("reportView").classList.add("hidden");
+ document.getElementById("workArea").classList.remove("hidden");
+ sections.forEach((s,i)=>s.classList.toggle("active",i===current));
+ nav.forEach((b,i)=>b.classList.toggle("active",i===current));
+ document.getElementById("prevBtn").disabled=current===0;
+ document.getElementById("nextBtn").textContent=current===sections.length-1?"Сформувати підсумковий документ →":"Зберегти та далі →";
+ document.getElementById("stepActions").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function moveStep(dir){if(dir===1&&current===sections.length-1){generateReport();return}showStep(current+dir)}
+nav.forEach(b=>b.addEventListener("click",()=>showStep(Number(b.dataset.step))));
+function get(k){return String(data[k]||"").trim()}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function block(title,key){
+ return `<section><h3>${esc(title)}</h3><pre>${esc(get(key)||"Не заповнено")}</pre></section>`;
+}
+function generateReport(){
+ document.querySelectorAll("[data-save]").forEach(el=>data[el.dataset.save]=el.value);
+ save();
+ const decisions=[
+  ["Ситуація А",get("decisionA")],["Ситуація Б",get("decisionB")],
+  ["Ситуація В",get("decisionC")],["Ситуація Г",get("decisionD")]
+ ].map(([a,b])=>`<li><strong>${a}:</strong> ${esc(b||"Не обрано")}</li>`).join("");
+ const report=`
+ <div class="cover">
+  <p><strong>ІНДИВІДУАЛЬНИЙ МІНІПРОЄКТ · 10 КЛАС</strong></p>
+  <h2>БЕЗПЕЧНИЙ СВІТ ШІ</h2>
+  <p><strong>Учень:</strong> ${esc(get("name")||"Не вказано")}<br>
+  <strong>Клас:</strong> ${esc(get("class")||"Не вказано")}<br>
+  <strong>Найчастіше використовую:</strong> ${esc(get("ai")||"Не вказано")}</p>
+  <p><strong>Моя початкова думка:</strong></p><pre>${esc(get("startingThought")||"Не заповнено")}</pre>
+ </div>
+ <h2>1. Мій світ із ШІ</h2>
+ ${block("Сфери використання ШІ","aiAreas")}
+ ${block("Можлива користь","aiBenefits")}
+ ${block("Навичка, яку важливо зберегти","humanSkill")}
+ ${block("Що змінилося б без ШІ","withoutAI")}
+ <hr><h2>2. Людина чи алгоритм?</h2>
+ <section><h3>Мої рішення</h3><ul>${decisions}</ul></section>
+ ${block("Пояснення моєї позиції","decisionReason")}
+ <hr><h2>3. Ціна зручності: етичні дилеми</h2>
+ ${block("Дилема 1. Моє рішення","dilemma1")}
+ ${block("Аргументи щодо оцінювання","dilemma1Reason")}
+ ${block("Дилема 2. Ризики інформаційної стрічки","dilemma2Risk")}
+ ${block("Моє рішення","dilemma2Solution")}
+ ${block("Дилема 3. Приватність і зручність","dilemma3")}
+ <hr><h2>4. Кодекс відповідального використання ШІ</h2>
+ ${block("1. Чесне використання","ruleHonesty")}
+ ${block("2. Перевірка інформації","ruleCheck")}
+ ${block("3. Людська відповідальність","ruleHuman")}
+ ${block("4. Повага до інших","ruleRespect")}
+ ${block("5. Прозорість","ruleTransparency")}
+ ${block("6. Додаткове правило","ruleExtra")}
+ ${block("Для кого створено кодекс","codeAudience")}
+ <hr><h2>5. ШІ у 2035 році</h2>
+ ${block("Оптимістичний сценарій","futurePositive")}
+ ${block("Ризикований сценарій","futureRisk")}
+ ${block("Умови безпечного майбутнього","futureConditions")}
+ ${block("Роль людини","humanRole")}
+ <hr><h2>6. Моє відеозвернення</h2>
+ ${block("План відеозвернення","videoPlan")}
+ ${block("Головне послання","videoMessage")}
+ ${block("Назва відео","videoTitle")}
+ <section><h3>Посилання на відео</h3><pre>${esc(get("videoUrl")||"Посилання ще не додано")}</pre></section>
+ <section class="quote"><h3>Мій маніфест</h3><p>${esc(get("videoMessage")||get("startingThought")||"Моє послання про відповідальне використання ШІ.")}</p></section>
+ <hr><p><strong>Дата формування:</strong> ${new Date().toLocaleDateString("uk-UA")}</p>
+ <p><em>Курс «Штучний інтелект і суспільство».</em></p>`;
+ document.getElementById("reportContent").innerHTML=report;
+ document.getElementById("workArea").classList.add("hidden");
+ document.getElementById("reportView").classList.remove("hidden");
+ document.getElementById("stepActions").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function reportText(){return document.getElementById("reportContent").innerText}
+function copyValue(t){
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(t).then(()=>alert("Скопійовано!")).catch(()=>fallbackCopy(t));
+ }else fallbackCopy(t);
+}
+function fallbackCopy(t){
+ const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
+ try{document.execCommand("copy");alert("Скопійовано!")}catch(e){alert("Не вдалося скопіювати. Виділи текст вручну.")}
+ a.remove();
+}
+function copyReport(){copyValue(reportText())}
+function downloadTxt(){
+ const blob=new Blob(["\ufeff"+reportText()],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="Bezpechnyi_svit_SHI_"+(get("name").replace(/\s+/g,"_")||"uchень")+".txt";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function resetWork(){
+ if(!confirm("Очистити всі відповіді та почати проєкт спочатку?"))return;
+ localStorage.removeItem(KEY);data={};
+ document.querySelectorAll("[data-save]").forEach(el=>el.value="");
+ document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+ showStep(0);updateProgress();
+}
+load();
+</script>
+</body>
+</html>
