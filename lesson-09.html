@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -57,6 +58,7 @@ button,.btn{
  cursor:pointer;font-weight:bold;
 }
 button:hover,.btn:hover{filter:brightness(1.15)}
+button:disabled{cursor:not-allowed;opacity:.55;filter:none}
 button.secondary{background:#29476b}
 button.green{background:#15803d}
 button.yellow{background:#a16207}
@@ -117,6 +119,7 @@ footer{text-align:center;color:var(--muted);padding:25px}
 .checkrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
 .checkrow input{width:auto;margin-top:5px}
 .checkrow label{font-weight:normal;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){
  .container{padding:12px}
  section{padding:16px}
@@ -455,6 +458,8 @@ footer{text-align:center;color:var(--muted);padding:25px}
 </div>
 
 <script>
+"use strict";
+
 let cameraMove='slow zoom-in';
 let sequence=[];
 const correctSequence=['start','predict','video'];
@@ -462,169 +467,405 @@ const correctSequence=['start','predict','video'];
 function chooseStep(value,button){
  if(sequence.length>=3)return;
  if(sequence.includes(value))return;
+
  sequence.push(value);
  button.disabled=true;
  button.style.opacity='.45';
- const names={start:'Початковий кадр або опис',predict:'Аналіз і прогноз руху',video:'Готове відео'};
+
+ const names={
+  start:'Початковий кадр або опис',
+  predict:'Аналіз і прогноз руху',
+  video:'Готове відео'
+ };
+
  document.getElementById('sequenceResult').textContent=
  'Твоя послідовність: '+sequence.map(x=>names[x]).join(' → ');
+
  if(sequence.length===3){
   const ok=sequence.every((x,i)=>x===correctSequence[i]);
   document.getElementById('sequenceResult').textContent+=
-  ok?' ✓ Правильно!':' ✗ Послідовність неправильна. Спробуй ще раз.';
+  ok?' ✓ Правильно!':' ✗ Послідовність неправильна. Скинь і спробуй ще раз.';
  }
 }
+
 function resetSequence(){
  sequence=[];
  document.querySelectorAll('#sequenceOptions button').forEach(b=>{
-  b.disabled=false;b.style.opacity='1';
+  b.disabled=false;
+  b.style.opacity='1';
  });
- document.getElementById('sequenceResult').textContent='Твоя послідовність: ще не розпочато.';
+ document.getElementById('sequenceResult').textContent=
+ 'Твоя послідовність: ще не розпочато.';
 }
 
 function setCamera(value,button){
  cameraMove=value;
- document.querySelectorAll('#cameraOptions button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('#cameraOptions button').forEach(b=>{
+  b.classList.remove('active');
+ });
  button.classList.add('active');
 }
+
 function makeVideoPrompt(){
  const o=document.getElementById('vObject').value.trim();
  const a=document.getElementById('vAction').value.trim();
  const s=document.getElementById('vStyle').value.trim();
- if(!o||!a||!s){alert('Заповни всі поля відеопромпту.');return;}
- document.getElementById('videoPrompt').textContent=
+ const result=document.getElementById('videoPrompt');
+
+ if(!o||!a||!s){
+  result.textContent='Заповни всі поля, щоб сформувати відеопромпт.';
+  alert('Заповни всі поля відеопромпту.');
+  return;
+ }
+
+ result.textContent=
  `${o}. ${a}. Camera movement: ${cameraMove}. Style and lighting: ${s}. Smooth natural motion, consistent scene.`;
 }
+
 function makeScenePlan(){
  const image=document.getElementById('sceneImage').value.trim();
  const move=document.getElementById('sceneMove').value.trim();
  const motion=document.getElementById('sceneMotion').value.trim();
  const goal=document.getElementById('sceneGoal').value;
- if(!image||!move||!motion){alert('Заповни всі поля плану сцени.');return;}
- document.getElementById('scenePlan').textContent=
+ const result=document.getElementById('scenePlan');
+
+ if(!image||!move||!motion){
+  result.textContent='Заповни всі поля, щоб сформувати план сцени.';
+  alert('Заповни всі поля плану сцени.');
+  return;
+ }
+
+ result.textContent=
  `ПЛАН ВІДЕОСЦЕНИ\nЗображення: ${image}\nОб'єкт руху: ${move}\nОпис руху: ${motion}\nБажаний результат: ${goal}\nТривалість: приблизно 5 секунд.\nЗбережи основну композицію зображення та уникай зайвих змін сцени.`;
 }
+
 function makeVoicePlan(){
  const text=document.getElementById('voiceText').value.trim();
  const mood=document.getElementById('voiceMood').value;
- if(!text){alert('Спочатку напиши текст.');return;}
- document.getElementById('voicePlan').textContent=
+ const result=document.getElementById('voicePlan');
+
+ if(!text){
+  result.textContent='Напиши текст, щоб підготувати завдання для озвучення.';
+  alert('Спочатку напиши текст.');
+  return;
+ }
+
+ result.textContent=
  `ЗАВДАННЯ ДЛЯ ОЗВУЧЕННЯ\nТекст: ${text}\nНастрій: ${mood}\nПобажання: природна вимова, чітка дикція, відповідні паузи та інтонація.`;
 }
+
 function countWords(){
  const t=document.getElementById('scriptText').value.trim();
  const count=t?t.split(/\s+/).length:0;
+
  document.getElementById('wordCount').textContent=count+' слів';
- document.getElementById('wordProgress').style.width=Math.min(count/80*100,100)+'%';
+ document.getElementById('wordProgress').style.width=
+ Math.min(count/80*100,100)+'%';
+
  let hint='';
+
  if(count===0)hint='Почни писати сценарій.';
  else if(count<50)hint='Текст ще короткий. Додай кілька змістовних речень.';
  else if(count<=80)hint='Чудово! Ти наближаєшся до потрібної тривалості.';
  else hint='Текст уже довший за орієнтир. Подумай, що можна скоротити.';
+
  document.getElementById('scriptHint').textContent=hint;
 }
+
 function makeScriptCard(){
  const text=document.getElementById('scriptText').value.trim();
- if(!text){alert('Напиши сценарій.');return;}
+ const result=document.getElementById('scriptCard');
+
+ if(!text){
+  result.textContent='Спочатку напиши сценарій.';
+  alert('Напиши сценарій.');
+  return;
+ }
+
  const character=document.getElementById('character').value;
  const topic=document.getElementById('topic').value;
  const count=text.split(/\s+/).length;
- document.getElementById('scriptCard').textContent=
+
+ result.textContent=
  `ПАСПОРТ СЦЕНАРІЮ\nПерсонаж: ${character}\nТема: ${topic}\nКількість слів: ${count}\nОрієнтовна тривалість: ${Math.max(1,Math.round(count/130*60))} секунд\n\nТЕКСТ:\n${text}\n\nПримітка: художній авторський текст, не справжня цитата історичної особи.`;
 }
+
+const caseAnswers=[
+ [
+  'Правильно. Власний аватар можна створювати з дотриманням правил платформи.',
+  'Неправильно. Власний аватар не є автоматично забороненим.'
+ ],
+ [
+  'Неправильно. Публікувати образ іншої людини без її згоди не можна.',
+  'Правильно. Потрібна чітка згода людини.'
+ ],
+ [
+  'Неправильно. Не можна видавати вигадане відео за справжній історичний запис.',
+  'Правильно. Глядач має знати, що це ШІ-реконструкція.'
+ ]
+];
+
+const caseCorrect=[0,1,1];
+const caseCompleted=[false,false,false];
+
 function caseAnswer(n,answer,button){
- const results=[
-  ['Правильно. Власний аватар можна створювати з дотриманням правил платформи.','Неправильно. Власний аватар не є автоматично забороненим.'],
-  ['Неправильно. Публікувати образ іншої людини без її згоди не можна.','Правильно. Потрібна чітка згода людини.'],
-  ['Неправильно. Не можна видавати вигадане відео за справжній історичний запис.','Правильно. Глядач має знати, що це ШІ-реконструкція.']
- ];
- document.getElementById('caseResult'+n).textContent=results[n][answer];
- document.getElementById('caseResult'+n).style.color=
- (n===0?answer===0:answer===1)?'#4ade80':'#fb7185';
- button.parentElement.querySelectorAll('button').forEach(b=>b.disabled=true);
+ if(caseCompleted[n])return;
+
+ caseCompleted[n]=true;
+
+ const result=document.getElementById('caseResult'+n);
+ result.textContent=caseAnswers[n][answer];
+ result.style.color=
+ answer===caseCorrect[n]?'#4ade80':'#fb7185';
+
+ button.parentElement.querySelectorAll('button').forEach((b,index)=>{
+  b.disabled=true;
+  if(index===caseCorrect[n])b.style.outline='2px solid #4ade80';
+  if(index===answer&&answer!==caseCorrect[n]){
+   b.style.outline='2px solid #fb7185';
+  }
+ });
 }
+
 function saveProject(){
  const labels=[
- 'Портрет персонажа','Авторський сценарій','План руху й озвучення',
- 'Перевірка прав на матеріали','Позначення ШІ-реконструкції','Перевірка фінального відео'
+  'Портрет персонажа',
+  'Авторський сценарій',
+  'План руху й озвучення',
+  'Перевірка прав на матеріали',
+  'Позначення ШІ-реконструкції',
+  'Перевірка фінального відео'
  ];
- const done=labels.filter((x,i)=>document.getElementById('p'+(i+1)).checked);
- const missing=labels.filter((x,i)=>!document.getElementById('p'+(i+1)).checked);
+
+ const done=labels.filter((x,i)=>
+  document.getElementById('p'+(i+1)).checked
+ );
+
+ const missing=labels.filter((x,i)=>
+  !document.getElementById('p'+(i+1)).checked
+ );
+
  document.getElementById('projectReport').textContent=
  `ЗВІТ ПРО ПРОЄКТ «ШЕВЧЕНКО-АВАТАР»\nВиконано: ${done.length} із 6\n\nВиконано:\n${done.length?done.map(x=>'✓ '+x).join('\n'):'Поки немає виконаних пунктів.'}\n\nЩе потрібно:\n${missing.length?missing.map(x=>'□ '+x).join('\n'):'Усі пункти виконано!'}\n\nМісце для посилання на роботу: __________________`;
 }
+
 function updateProject(){
- const n=[1,2,3,4,5,6].filter(i=>document.getElementById('p'+i).checked).length;
- document.getElementById('projectProgress').style.width=(n/6*100)+'%';
- document.getElementById('projectStatus').textContent='Виконано: '+n+' із 6';
+ const n=[1,2,3,4,5,6].filter(i=>
+  document.getElementById('p'+i).checked
+ ).length;
+
+ document.getElementById('projectProgress').style.width=
+ (n/6*100)+'%';
+
+ document.getElementById('projectStatus').textContent=
+ 'Виконано: '+n+' із 6';
 }
-document.querySelectorAll('#projectChecks input').forEach(x=>x.addEventListener('change',updateProject));
-function copyText(id){
- const text=document.getElementById(id).textContent;
- if(!text||text.startsWith('Тут')){alert('Спочатку створи результат.');return;}
+
+document.querySelectorAll('#projectChecks input').forEach(x=>{
+ x.addEventListener('change',updateProject);
+});
+
+/* Надійне копіювання з перевіркою результату */
+async function copyText(id){
+ const element=document.getElementById(id);
+ const text=element.textContent.trim();
+
+ if(!text||text.startsWith('Тут з')||text.startsWith('Тут буде')){
+  alert('Спочатку створи результат.');
+  return;
+ }
+
  if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(text).then(()=>alert('Скопійовано!')).catch(()=>fallbackCopy(text));
- }else fallbackCopy(text);
+  try{
+   await navigator.clipboard.writeText(text);
+   alert('Скопійовано!');
+   return;
+  }catch(error){
+   // Якщо Clipboard API недоступний, пробуємо резервний спосіб.
+  }
+ }
+
+ fallbackCopy(text);
 }
+
 function fallbackCopy(text){
  const area=document.createElement('textarea');
- area.value=text;document.body.appendChild(area);
- area.select();
- try{document.execCommand('copy');alert('Скопійовано!');}
- catch(e){alert('Не вдалося скопіювати. Виділи текст вручну.');}
- area.remove();
+ area.value=text;
+ area.setAttribute('readonly','');
+ area.style.position='fixed';
+ area.style.left='-9999px';
+ area.style.top='0';
+
+ document.body.appendChild(area);
+
+ let copied=false;
+
+ try{
+  area.focus();
+  area.select();
+  area.setSelectionRange(0,area.value.length);
+  copied=document.execCommand('copy');
+ }catch(error){
+  copied=false;
+ }finally{
+  area.remove();
+ }
+
+ if(copied){
+  alert('Скопійовано!');
+ }else{
+  alert('Не вдалося скопіювати автоматично. Виділи текст результату та скопіюй його вручну.');
+ }
 }
 
 const questions=[
- {q:'Як працює генерація відео за допомогою ШІ?',a:['Знімає кадри камерою сервера','Моделює послідовність кадрів і рух','Бере відео зі стоків','Зшиває картинки з інтернету'],c:1},
- {q:'Що означає Image to Video?',a:['Перетворення відео на текст','Створення музики','Анімація статичного зображення','Видалення фону'],c:2},
- {q:'Що таке Text to Speech?',a:['Перетворення тексту на мовлення','Клонування обличчя','Монтаж відео','Створення фотографії'],c:0},
- {q:'Що таке Voice Cloning?',a:['Зміна гучності','Створення голосової моделі за зразком голосу','Видалення шуму','Переклад тексту'],c:1},
- {q:'Що є важливим елементом відеопромпту?',a:['Лише колір фону','Розмір файлу','Рух камери та дія об’єкта','Назва комп’ютера'],c:2},
- {q:'Що потрібно зробити перед створенням аватара іншої людини?',a:['Отримати її чітку згоду','Просто знайти її фото','Змінити ім’я файлу','Нічого'],c:0},
- {q:'Як потрібно позначати вигадане відео з історичною особою?',a:['Як справжній історичний запис','Не потрібно позначати','Як художню ШІ-реконструкцію','Як документальний архів'],c:2}
+ {
+  q:'Як працює генерація відео за допомогою ШІ?',
+  a:[
+   'Знімає кадри камерою сервера',
+   'Моделює послідовність кадрів і рух',
+   'Бере відео зі стоків',
+   'Зшиває картинки з інтернету'
+  ],
+  c:1
+ },
+ {
+  q:'Що означає Image to Video?',
+  a:[
+   'Перетворення відео на текст',
+   'Створення музики',
+   'Анімація статичного зображення',
+   'Видалення фону'
+  ],
+  c:2
+ },
+ {
+  q:'Що таке Text to Speech?',
+  a:[
+   'Перетворення тексту на мовлення',
+   'Клонування обличчя',
+   'Монтаж відео',
+   'Створення фотографії'
+  ],
+  c:0
+ },
+ {
+  q:'Що таке Voice Cloning?',
+  a:[
+   'Зміна гучності',
+   'Створення голосової моделі за зразком голосу',
+   'Видалення шуму',
+   'Переклад тексту'
+  ],
+  c:1
+ },
+ {
+  q:'Що є важливим елементом відеопромпту?',
+  a:[
+   'Лише колір фону',
+   'Розмір файлу',
+   'Рух камери та дія об’єкта',
+   'Назва комп’ютера'
+  ],
+  c:2
+ },
+ {
+  q:'Що потрібно зробити перед створенням аватара іншої людини?',
+  a:[
+   'Отримати її чітку згоду',
+   'Просто знайти її фото',
+   'Змінити ім’я файлу',
+   'Нічого'
+  ],
+  c:0
+ },
+ {
+  q:'Як потрібно позначати вигадане відео з історичною особою?',
+  a:[
+   'Як справжній історичний запис',
+   'Не потрібно позначати',
+   'Як художню ШІ-реконструкцію',
+   'Як документальний архів'
+  ],
+  c:2
+ }
 ];
+
 let answers={};
+let quizFinished=false;
+
 function renderQuiz(){
  const root=document.getElementById('quiz');
  root.innerHTML='';
+
  questions.forEach((q,i)=>{
-  const box=document.createElement('div');box.className='quiz-question';
-  const title=document.createElement('b');title.textContent=(i+1)+'. '+q.q;box.appendChild(title);
+  const box=document.createElement('div');
+  box.className='quiz-question';
+
+  const title=document.createElement('b');
+  title.textContent=(i+1)+'. '+q.q;
+  box.appendChild(title);
+
   q.a.forEach((a,j)=>{
-   const b=document.createElement('button');b.textContent=String.fromCharCode(65+j)+'. '+a;
+   const b=document.createElement('button');
+   b.type='button';
+   b.textContent=String.fromCharCode(65+j)+'. '+a;
+
    b.onclick=()=>{
-    if(answers[i]!==undefined)return;
+    if(answers[i]!==undefined||quizFinished)return;
+
     answers[i]=j;
     b.style.outline='2px solid #38bdf8';
    };
+
    box.appendChild(b);
   });
+
   root.appendChild(box);
  });
 }
+
 function finishQuiz(){
+ if(quizFinished)return;
+
  if(Object.keys(answers).length!==questions.length){
-  document.getElementById('quizResult').textContent='Дай відповідь на всі запитання.';
+  document.getElementById('quizResult').textContent=
+  'Дай відповідь на всі запитання.';
   return;
  }
+
  let score=0;
+
  document.querySelectorAll('#quiz .quiz-question').forEach((box,i)=>{
   const buttons=box.querySelectorAll('button');
+
   buttons.forEach((b,j)=>{
    b.disabled=true;
+
    if(j===questions[i].c)b.classList.add('correct');
-   if(j===answers[i]&&j!==questions[i].c)b.classList.add('wrong');
+
+   if(j===answers[i]&&j!==questions[i].c){
+    b.classList.add('wrong');
+   }
   });
+
   if(answers[i]===questions[i].c)score++;
  });
+
+ quizFinished=true;
+
  document.getElementById('quizResult').textContent=
  `Твій результат: ${score} із ${questions.length} правильних відповідей.\n`+
- (score===questions.length?'Чудова робота! Ти впевнено орієнтуєшся в темі.':
- score>=5?'Гарний результат! Переглянь питання, де помилився.':
- 'Повернися до матеріалу та спробуй ще раз.');
+ (score===questions.length
+  ?'Чудова робота! Ти впевнено орієнтуєшся в темі.'
+  :score>=5
+   ?'Гарний результат! Переглянь питання, де помилився.'
+   :'Повернися до матеріалу та спробуй ще раз.');
 }
+
 renderQuiz();
+updateProject();
+countWords();
 </script>
 </body>
 </html>
