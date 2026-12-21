@@ -463,7 +463,7 @@ td{background:#0c2039}
 
     <button class="secondary" onclick="addQuoteRow()">+ Додати рядок</button>
     <button onclick="downloadCSV()">Завантажити CSV</button>
-    <div id="csvStatus" class="muted"></div>
+    <div id="csvStatus" class="muted" role="status" aria-live="polite"></div>
 
     <div class="info">
         <strong>Важливо:</strong> якщо використовуєш цитати відомих людей,
@@ -595,7 +595,7 @@ td{background:#0c2039}
     <button class="secondary" onclick="copyHub()">Копіювати структуру</button>
 
     <div id="hubResult" class="result" style="display:none"></div>
-    <div id="hubStatus" class="muted"></div>
+    <div id="hubStatus" class="muted" role="status" aria-live="polite"></div>
 </section>
 
 <!-- 7 -->
@@ -762,7 +762,7 @@ td{background:#0c2039}
         <button type="reset" class="secondary" onclick="resetQuiz()">Скинути</button>
     </form>
 
-    <div id="quizResult" class="result" style="display:none"></div>
+    <div id="quizResult" class="result" style="display:none" role="status" aria-live="polite"></div>
 </section>
 
 <!-- 11 -->
@@ -781,7 +781,7 @@ td{background:#0c2039}
     <textarea id="reflection3" placeholder="Напиши свою відповідь..."></textarea>
 
     <button onclick="downloadReflection()">Зберегти рефлексію</button>
-    <div id="reflectionStatus" class="muted"></div>
+    <div id="reflectionStatus" class="muted" role="status" aria-live="polite"></div>
 </section>
 
 <div class="callout">
@@ -802,6 +802,23 @@ td{background:#0c2039}
 </div>
 
 <script>
+// ДОПОМІЖНІ ФУНКЦІЇ
+function downloadBlob(content, filename, mimeType){
+    const blob=new Blob([content],{type:mimeType});
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+
+    link.href=url;
+    link.download=filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // Не відкликаємо URL одразу після click:
+    // браузеру потрібен час для початку завантаження.
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
 // АРХІТЕКТОР ХАБУ
 function checkArchitecture(){
     const answers=[
@@ -810,19 +827,26 @@ function checkArchitecture(){
         document.getElementById('choice3').value
     ];
     const result=document.getElementById('architectureResult');
+
     if(answers.some(x=>!x)){
         result.style.display='block';
         result.textContent='Заповни всі три поля, щоб перевірити рішення.';
         return;
     }
+
     const correct=['Miro','Canva','Notion'];
     let score=0;
-    let lines=[
+
+    const lines=[
         'Обговорення та схеми: '+answers[0]+' — '+(answers[0]==='Miro'?'правильно':'краще обрати Miro')+'.',
         'Дизайни та картки: '+answers[1]+' — '+(answers[1]==='Canva'?'правильно':'краще обрати Canva')+'.',
         'Зберігання матеріалів: '+answers[2]+' — '+(answers[2]==='Notion'?'правильно':'краще обрати Notion')+'.'
     ];
-    answers.forEach((a,i)=>{if(a===correct[i])score++});
+
+    answers.forEach((answer,index)=>{
+        if(answer===correct[index])score++;
+    });
+
     result.style.display='block';
     result.textContent='Твій результат: '+score+' із 3\n\n'+lines.join('\n');
 }
@@ -832,104 +856,153 @@ function addQuoteRow(){
     const tbody=document.querySelector('#quoteTable tbody');
     const row=tbody.insertRow();
     const index=tbody.rows.length;
-    row.innerHTML=
-        '<td><input placeholder="Автор '+index+'" aria-label="Автор '+index+'"></td>'+
-        '<td><input placeholder="Текст картки '+index+'" aria-label="Текст картки '+index+'"></td>';
+
+    const authorCell=row.insertCell();
+    const quoteCell=row.insertCell();
+
+    const authorInput=document.createElement('input');
+    authorInput.placeholder='Автор '+index;
+    authorInput.setAttribute('aria-label','Автор '+index);
+
+    const quoteInput=document.createElement('input');
+    quoteInput.placeholder='Текст картки '+index;
+    quoteInput.setAttribute('aria-label','Текст картки '+index);
+
+    authorCell.appendChild(authorInput);
+    quoteCell.appendChild(quoteInput);
 }
+
 function csvEscape(value){
     return '"'+String(value).replace(/"/g,'""')+'"';
 }
+
 function downloadCSV(){
     const rows=document.querySelectorAll('#quoteTable tbody tr');
     const data=[['Автор','Цитата']];
+    let skipped=0;
+
     rows.forEach(row=>{
         const inputs=row.querySelectorAll('input');
         const author=inputs[0].value.trim();
         const quote=inputs[1].value.trim();
-        if(author&&quote)data.push([author,quote]);
+
+        if(author&&quote){
+            data.push([author,quote]);
+        }else if(author||quote){
+            skipped++;
+        }
     });
+
+    const status=document.getElementById('csvStatus');
+
     if(data.length<2){
-        document.getElementById('csvStatus').textContent='Заповни хоча б один рядок.';
+        status.textContent='Заповни хоча б один рядок повністю: вкажи автора й текст картки.';
         return;
     }
-    const csv='\uFEFF'+data.map(row=>row.map(csvEscape).join(';')).join('\r\n');
-    const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download='kartky_dani.csv';
-    a.click();
-    URL.revokeObjectURL(url);
-    document.getElementById('csvStatus').textContent='CSV-файл створено. Збережи його у своїй робочій папці або Google Drive.';
+
+    // Кодування UTF-8 із BOM для коректного відкриття кирилиці.
+    const csv='\uFEFF'+data
+        .map(row=>row.map(csvEscape).join(';'))
+        .join('\r\n');
+
+    downloadBlob(csv,'kartky_dani.csv','text/csv;charset=utf-8;');
+
+    status.textContent='CSV-файл створено. Записів: '+(data.length-1)+'. '+
+        (skipped?'Неповних рядків пропущено: '+skipped+'. ':'')+
+        'Збережи його у своїй робочій папці або Google Drive.';
 }
 
 // PROJECT TRACKER
 let tasks=[];
 let nextTaskId=1;
+
 const statusNames={
     todo:'To Do',
     progress:'In Progress',
     review:'Review',
     done:'Done'
 };
+
 function addTask(){
     const input=document.getElementById('taskInput');
     const owner=document.getElementById('taskOwner');
     const title=input.value.trim();
+
     if(!title){
         input.focus();
         return;
     }
+
     tasks.push({
         id:nextTaskId++,
         title:title,
         owner:owner.value.trim()||'Не призначено',
         status:'todo'
     });
+
     input.value='';
     owner.value='';
     renderBoard();
+    input.focus();
 }
+
 function changeTaskStatus(id,status){
     const task=tasks.find(t=>t.id===id);
-    if(task){
+
+    if(task&&Object.prototype.hasOwnProperty.call(statusNames,status)){
         task.status=status;
         renderBoard();
     }
 }
+
 function renderBoard(){
     ['todo','progress','review','done'].forEach(status=>{
         document.getElementById(status).innerHTML='';
     });
+
     tasks.forEach(task=>{
         const card=document.createElement('div');
         card.className='task';
+
         const title=document.createElement('strong');
         title.textContent=task.title;
+
         const owner=document.createElement('small');
         owner.textContent='Відповідальний: '+task.owner;
+
         const select=document.createElement('select');
         select.setAttribute('aria-label','Статус завдання');
+
         Object.keys(statusNames).forEach(key=>{
             const option=document.createElement('option');
             option.value=key;
             option.textContent=statusNames[key];
+
             if(key===task.status)option.selected=true;
+
             select.appendChild(option);
         });
-        select.addEventListener('change',()=>changeTaskStatus(task.id,select.value));
+
+        select.addEventListener('change',()=>{
+            changeTaskStatus(task.id,select.value);
+        });
+
         card.append(title,owner,select);
         document.getElementById(task.status).appendChild(card);
     });
+
     const total=tasks.length;
     const completed=tasks.filter(t=>t.status==='done').length;
     const percent=total?Math.round(completed/total*100):0;
+
     document.getElementById('progressBar').style.width=percent+'%';
     document.getElementById('progressText').textContent=
         'Завершено: '+completed+' із '+total+' завдань ('+percent+'%)';
 }
+
 function resetBoard(){
     if(!tasks.length)return;
+
     if(confirm('Очистити всі завдання на дошці?')){
         tasks=[];
         renderBoard();
@@ -938,16 +1011,24 @@ function resetBoard(){
 
 // NOTION HUB BUILDER
 let hubText='';
+
 function buildHub(){
     const name=document.getElementById('hubName').value.trim();
     const goal=document.getElementById('hubGoal').value.trim();
     const team=document.getElementById('hubTeam').value.trim();
     const links=document.getElementById('hubLinks').value.trim();
     const gallery=document.getElementById('hubGallery').value.trim();
+
+    const status=document.getElementById('hubStatus');
+    const result=document.getElementById('hubResult');
+
     if(!name||!goal){
-        alert('Заповни назву та мету проєкту.');
+        hubText='';
+        result.style.display='none';
+        status.textContent='Заповни назву та мету проєкту.';
         return;
     }
+
     hubText=
 `# ${name}
 
@@ -977,21 +1058,58 @@ ${links||'Додати посилання на Canva, Miro, Google Drive та і
 - Перевірити доступ до матеріалів.
 - Переконатися, що всі розділи зрозумілі.
 `;
-    const result=document.getElementById('hubResult');
+
     result.style.display='block';
     result.textContent=hubText;
-    document.getElementById('hubStatus').textContent='Структуру сформовано. Скопіюй її та використай як план для сторінки Notion.';
+    status.textContent='Структуру сформовано. Скопіюй її та використай як план для сторінки Notion.';
 }
+
 async function copyHub(){
+    const status=document.getElementById('hubStatus');
+
     if(!hubText){
-        document.getElementById('hubStatus').textContent='Спочатку сформуй структуру хабу.';
+        status.textContent='Спочатку сформуй структуру хабу.';
         return;
     }
+
+    // Основний спосіб — Clipboard API.
     try{
-        await navigator.clipboard.writeText(hubText);
-        document.getElementById('hubStatus').textContent='Структуру скопійовано!';
-    }catch(e){
-        document.getElementById('hubStatus').textContent='Не вдалося скопіювати автоматично. Виділи текст у блоці та скопіюй вручну.';
+        if(navigator.clipboard&&window.isSecureContext){
+            await navigator.clipboard.writeText(hubText);
+            status.textContent='Структуру скопійовано!';
+            return;
+        }
+    }catch(error){
+        // Якщо основний спосіб недоступний, пробуємо резервний.
+    }
+
+    // Резервне копіювання для браузерів,
+    // у яких Clipboard API недоступний.
+    let temporary=null;
+
+    try{
+        temporary=document.createElement('textarea');
+        temporary.value=hubText;
+        temporary.setAttribute('readonly','');
+        temporary.style.position='fixed';
+        temporary.style.opacity='0';
+        temporary.style.left='-9999px';
+
+        document.body.appendChild(temporary);
+        temporary.select();
+        temporary.setSelectionRange(0,temporary.value.length);
+
+        const copied=document.execCommand('copy');
+
+        if(copied){
+            status.textContent='Структуру скопійовано!';
+        }else{
+            status.textContent='Не вдалося скопіювати автоматично. Виділи текст у блоці та скопіюй вручну.';
+        }
+    }catch(error){
+        status.textContent='Не вдалося скопіювати автоматично. Виділи текст у блоці та скопіюй вручну.';
+    }finally{
+        if(temporary)temporary.remove();
     }
 }
 
@@ -999,9 +1117,14 @@ async function copyHub(){
 function updateChecklist(){
     const items=[...document.querySelectorAll('.check-item')];
     const done=items.filter(item=>item.checked).length;
-    document.getElementById('checkProgress').style.width=(done/items.length*100)+'%';
-    document.getElementById('checkText').textContent='Виконано: '+done+' із '+items.length+' пунктів';
+    const total=items.length;
+    const percent=total?done/total*100:0;
+
+    document.getElementById('checkProgress').style.width=percent+'%';
+    document.getElementById('checkText').textContent=
+        'Виконано: '+done+' із '+total+' пунктів';
 }
+
 document.querySelectorAll('.check-item').forEach(item=>{
     item.addEventListener('change',updateChecklist);
 });
@@ -1009,27 +1132,49 @@ document.querySelectorAll('.check-item').forEach(item=>{
 // QUIZ
 function checkQuiz(){
     const answers={
-        q1:'b',q2:'b',q3:'b',q4:'b',q5:'b',q6:'b',q7:'b'
+        q1:'b',
+        q2:'b',
+        q3:'b',
+        q4:'b',
+        q5:'b',
+        q6:'b',
+        q7:'b'
     };
+
     let score=0;
     let unanswered=0;
+
     Object.keys(answers).forEach(key=>{
         const selected=document.querySelector('input[name="'+key+'"]:checked');
-        if(!selected)unanswered++;
-        else if(selected.value===answers[key])score++;
+
+        if(!selected){
+            unanswered++;
+        }else if(selected.value===answers[key]){
+            score++;
+        }
     });
+
     const result=document.getElementById('quizResult');
     result.style.display='block';
+
     if(unanswered){
         result.textContent='Ти ще не відповів на всі запитання. Залишилося: '+unanswered+'.';
         return;
     }
+
     let message='';
-    if(score===7)message='Чудово! Ти добре розумієш принципи цифрового хабу.';
-    else if(score>=5)message='Гарний результат! Переглянь запитання, у яких помилився.';
-    else message='Варто ще раз опрацювати матеріал уроку.';
+
+    if(score===7){
+        message='Чудово! Ти добре розумієш принципи цифрового хабу.';
+    }else if(score>=5){
+        message='Гарний результат! Переглянь запитання, у яких помилився.';
+    }else{
+        message='Варто ще раз опрацювати матеріал уроку.';
+    }
+
     result.textContent='Результат: '+score+' із 7 правильних відповідей.\n'+message;
 }
+
 function resetQuiz(){
     document.getElementById('quizResult').style.display='none';
 }
@@ -1041,10 +1186,14 @@ function downloadReflection(){
         document.getElementById('reflection2').value.trim(),
         document.getElementById('reflection3').value.trim()
     ];
+
+    const status=document.getElementById('reflectionStatus');
+
     if(fields.every(x=>!x)){
-        document.getElementById('reflectionStatus').textContent='Спочатку заповни хоча б одне речення.';
+        status.textContent='Спочатку заповни хоча б одне речення.';
         return;
     }
+
     const content=
 `РЕФЛЕКСІЯ — УРОК 10
 Цифрова синергія
@@ -1058,15 +1207,19 @@ ${fields[1]||'—'}
 У наступному проєкті я обов'язково використаю:
 ${fields[2]||'—'}
 `;
-    const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download='refleksiya_urok_10.txt';
-    a.click();
-    URL.revokeObjectURL(url);
-    document.getElementById('reflectionStatus').textContent='Файл рефлексії створено. Збережи його у Google Drive.';
+
+    downloadBlob(
+        '\uFEFF'+content,
+        'refleksiya_urok_10.txt',
+        'text/plain;charset=utf-8'
+    );
+
+    status.textContent='Файл рефлексії створено. Збережи його у Google Drive.';
 }
+
+// ПОЧАТКОВЕ ОНОВЛЕННЯ ІНТЕРАКТИВІВ
+renderBoard();
+updateChecklist();
 </script>
 
 </body>
