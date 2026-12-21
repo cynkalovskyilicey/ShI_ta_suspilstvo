@@ -75,7 +75,7 @@ button:hover{transform:translateY(-2px)}
 .secondary{background:#1d4268;border:1px solid #426184;color:white}
 .success{background:#166044;color:white}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
-.feedback{background:#142e50;border-radius:10px;padding:14px 17px;margin-top:15px;color:var(--muted);font-size:16px}
+.feedback{background:#142e50;border-radius:10px;padding:14px 17px;margin-top:15px;color:var(--muted);font-size:16px;white-space:pre-wrap}
 .feedback strong{color:var(--green)}
 .case{background:#0b2038;border:1px solid var(--border);border-radius:15px;padding:21px;margin:15px 0}
 .case h3{color:var(--cyan);margin:0 0 8px}
@@ -105,7 +105,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 
 <header>
 <div class="container topline">
-<a class="back" href="index.html">← До головної</a>
+<a class="back" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← До головної</a>
 <div class="label">ШТУЧНИЙ ІНТЕЛЕКТ І СУСПІЛЬСТВО</div>
 </div>
 </header>
@@ -140,7 +140,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 
 <div class="card">
 <h3 style="color:var(--cyan);font-size:23px;margin-top:0">Як працює GAN?</h3>
-<p><span class="term">GAN (Generative Adversarial Networks)</span> — генеративні змагальні мережі. Це підхід, у якому дві нейромережі змагаються між собою.</p>
+<p><span class="term">GAN (Generative Adversarial Networks)</span> — генеративні змагальні мережі. Це один із підходів до створення синтетичного контенту, у якому дві нейромережі змагаються між собою.</p>
 <div class="grid">
 <div class="item">
 <h3>🎨 Generator</h3>
@@ -154,6 +154,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 <div class="highlight">
 <strong>Уяви:</strong> один робот малює підробку, інший намагається її викрити. У процесі навчання обидва вдосконалюються.
 </div>
+<p style="color:var(--muted);font-size:16px;margin-bottom:0">Важливо: GAN — не єдиний спосіб створення дипфейків. Сучасні синтетичні зображення та відео можуть створюватися й іншими моделями, зокрема дифузійними.</p>
 </div>
 
 <h3 style="font-size:23px;color:var(--yellow)">Цифровий детектор: на що звернути увагу?</h3>
@@ -168,7 +169,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 <div class="sign">🎥 <strong>Загальна картина</strong><br>Звертай увагу на дивні зміни між кадрами.</div>
 </div>
 <div class="warning">
-<strong>Важливо!</strong> Окрема ознака ще не доводить, що відео підроблене. Сучасні дипфейки можуть бути дуже якісними. Перевіряй також джерело та оригінал.
+<strong>Важливо!</strong> Це лише можливі підказки, а не надійний тест. Окрема ознака не доводить, що відео підроблене, а відсутність таких ознак не гарантує справжності. Перевіряй автора, першоджерело, дату, контекст і підтвердження з незалежних надійних джерел.
 </div>
 </section>
 
@@ -188,8 +189,8 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 </div>
 <div class="sift">
 <div class="sift-letter">F</div>
-<h3>FIND BETTER</h3>
-<p>Знайди інші надійні джерела з тією самою інформацією.</p>
+<h3>FIND BETTER COVERAGE</h3>
+<p>Знайди якісніше висвітлення: перевір, як цю тему пояснюють надійні й незалежні джерела.</p>
 </div>
 <div class="sift">
 <div class="sift-letter">T</div>
@@ -199,7 +200,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 </div>
 
 <div class="highlight">
-<strong>Запам'ятай:</strong> не кількість сайтів важлива, а незалежність і надійність джерел.
+<strong>Запам'ятай:</strong> не кількість сайтів важлива, а незалежність і надійність джерел. Десять сайтів можуть повторювати одну й ту саму неперевірену інформацію.
 </div>
 
 <h3 style="font-size:23px;color:var(--cyan)">Перевір відповідь самого ШІ</h3>
@@ -225,44 +226,31 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 
 <section id="tools">
 <h2 class="section-title">03. Інструменти цифрового детектива</h2>
-<p class="section-subtitle">Сервіси, які допомагають перевіряти інформацію, фото та сайти.</p>
+<p class="section-subtitle">П'ять основних сервісів, із яких можна почати перевірку інформації та зображень.</p>
 <div class="tool-grid">
 <div class="tool">
 <h3>StopFake</h3>
-<p>Перевірка дезінформації, зокрема про Україну.<br><a href="https://www.stopfake.org/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
+<p>Перевірка дезінформації, зокрема пов'язаної з Україною.<br><a href="https://www.stopfake.org/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
 </div>
 <div class="tool">
 <h3>VoxCheck</h3>
-<p>Перевірка публічних заяв і політичних тверджень.<br><a href="https://voxukraine.org/voxcheck" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
+<p>Український фактчекінговий проєкт: перевірка публічних заяв, тверджень і суспільно важливої інформації.<br><a href="https://voxukraine.org/voxcheck" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
 </div>
 <div class="tool">
-<h3>Google Fact Check</h3>
-<p>Пошук фактчекінгових матеріалів.<br><a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
-</div>
-<div class="tool">
-<h3>Snopes</h3>
-<p>Перевірка популярних міжнародних чуток і тверджень.<br><a href="https://www.snopes.com/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
+<h3>Google Fact Check Explorer</h3>
+<p>Пошук фактчекінгових матеріалів за темою або твердженням.<br><a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
 </div>
 <div class="tool">
 <h3>Google Lens</h3>
-<p>Пошук за зображенням і пошук схожих фото.<br><a href="https://lens.google/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
+<p>Пошук за зображенням: допомагає знайти схожі фото та їхній контекст.<br><a href="https://lens.google/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
 </div>
 <div class="tool">
 <h3>TinEye</h3>
-<p>Пошук зображення та його попередніх публікацій.<br><a href="https://tineye.com/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
+<p>Зворотний пошук зображень: допомагає знайти попередні публікації фото.<br><a href="https://tineye.com/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
 </div>
-<div class="tool">
-<h3>InVID</h3>
-<p>Інструменти для аналізу відео та перевірки кадрів.<br><a href="https://www.invid-project.eu/tools-and-services/invid-verification-plugin/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
 </div>
-<div class="tool">
-<h3>Wayback Machine</h3>
-<p>Перегляд архівних версій вебсайтів.<br><a href="https://web.archive.org/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
-</div>
-<div class="tool">
-<h3>WHOIS</h3>
-<p>Інформація про реєстрацію доменів.<br><a href="https://who.is/" target="_blank" rel="noopener">Відкрити сервіс ↗</a></p>
-</div>
+<div class="highlight">
+<strong>Порада:</strong> для початку достатньо навчитися користуватися цими п'ятьма сервісами. Пам'ятай: жоден пошуковий інструмент сам по собі не встановлює істину — знайдену інформацію потрібно оцінювати й порівнювати.
 </div>
 </section>
 
@@ -341,6 +329,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 <div class="highlight">
 <strong>Головна думка:</strong> майбутнє не зводиться до того, які професії зникнуть. Важливо, як зміняться завдання та які навички стануть потрібними.
 </div>
+<p style="color:var(--muted);font-size:16px">Зверни увагу: перелік професій і напрямів — це можливі сценарії розвитку, а не точний прогноз того, яким буде ринок праці у 2030 році.</p>
 
 <h3 style="font-size:23px;color:var(--cyan)">Навички, які залишаються цінними</h3>
 <div class="grid">
@@ -380,6 +369,9 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 <button class="secondary" onclick="copyPlan()">Скопіювати план</button>
 </div>
 <div class="feedback" id="planOutput">Тут з'явиться твій особистий план.</div>
+<div class="warning">
+<strong>Не забудь зберегти результат!</strong> Після створення плану скопіюй його та встав у власний документ Google Docs або інше хмарне сховище. Не покладайся лише на відкриту вкладку браузера — після її закриття результат може зникнути.
+</div>
 </div>
 </section>
 
@@ -401,7 +393,7 @@ footer{border-top:1px solid var(--border);margin-top:40px;padding:27px 0;text-al
 <label class="option"><input type="radio" name="q2" value="c"> Stop</label>
 </div>
 <div class="quiz-question">
-<h3>3. Який сервіс спеціалізується на перевірці політичних тверджень в Україні?</h3>
+<h3>3. Який український проєкт займається фактчекінгом публічних заяв і тверджень?</h3>
 <label class="option"><input type="radio" name="q3" value="a"> TinEye</label>
 <label class="option"><input type="radio" name="q3" value="b"> VoxCheck</label>
 <label class="option"><input type="radio" name="q3" value="c"> Wayback Machine</label>
@@ -496,16 +488,20 @@ output.textContent=plan;
 }
 
 async function copyPlan(){
-const text=document.getElementById("planOutput").textContent;
+const output=document.getElementById("planOutput");
+const text=output.textContent;
 if(text==="Тут з'явиться твій особистий план."||text.startsWith("Заповни всі поля")){
 alert("Спочатку створи свій план.");
 return;
 }
 try{
+if(!navigator.clipboard||!navigator.clipboard.writeText){
+throw new Error("Clipboard API недоступний");
+}
 await navigator.clipboard.writeText(text);
-alert("План скопійовано! Збережи його у своєму навчальному документі.");
+alert("План скопійовано! Встав його у свій документ Google Docs або інше хмарне сховище.");
 }catch(e){
-alert("Не вдалося скопіювати автоматично. Виділи текст плану та скопіюй вручну.");
+alert("Не вдалося скопіювати автоматично. Виділи текст плану в блоці результату та скопіюй вручну.");
 }
 }
 
