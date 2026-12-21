@@ -1,4 +1,7 @@
-<!DOCTYPE html>\n<html lang="uk"><head>
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -11,18 +14,22 @@
 :root {
     --bg: #07111f;
     --card: #101e32;
-    --card-hover: #172a45;
+    --card-hover: #172d4b;
     --blue: #2389ff;
     --cyan: #43d5ff;
     --text: #edf5ff;
     --muted: #9aadc5;
-    --border: rgba(87, 158, 255, 0.17);
+    --border: rgba(87, 158, 255, 0.24);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -34,11 +41,119 @@ body {
     color: var(--text);
     min-height: 100vh;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 a {
     color: inherit;
     text-decoration: none;
+}
+
+/* СНІЖИНКИ */
+
+.snowfall {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: rgba(190, 230, 255, 0.65);
+    font-size: 13px;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px rgba(100,190,255,0.6);
+}
+
+.snowflake:nth-child(1) {
+    left: 5%;
+    animation-duration: 13s;
+    animation-delay: -2s;
+    font-size: 12px;
+}
+.snowflake:nth-child(2) {
+    left: 13%;
+    animation-duration: 17s;
+    animation-delay: -9s;
+    font-size: 17px;
+}
+.snowflake:nth-child(3) {
+    left: 22%;
+    animation-duration: 15s;
+    animation-delay: -5s;
+}
+.snowflake:nth-child(4) {
+    left: 31%;
+    animation-duration: 19s;
+    animation-delay: -12s;
+    font-size: 16px;
+}
+.snowflake:nth-child(5) {
+    left: 40%;
+    animation-duration: 14s;
+    animation-delay: -4s;
+}
+.snowflake:nth-child(6) {
+    left: 49%;
+    animation-duration: 18s;
+    animation-delay: -10s;
+    font-size: 17px;
+}
+.snowflake:nth-child(7) {
+    left: 58%;
+    animation-duration: 16s;
+    animation-delay: -7s;
+}
+.snowflake:nth-child(8) {
+    left: 67%;
+    animation-duration: 20s;
+    animation-delay: -14s;
+    font-size: 15px;
+}
+.snowflake:nth-child(9) {
+    left: 76%;
+    animation-duration: 14s;
+    animation-delay: -3s;
+}
+.snowflake:nth-child(10) {
+    left: 85%;
+    animation-duration: 18s;
+    animation-delay: -11s;
+    font-size: 17px;
+}
+.snowflake:nth-child(11) {
+    left: 94%;
+    animation-duration: 15s;
+    animation-delay: -6s;
+}
+.snowflake:nth-child(12) {
+    left: 28%;
+    animation-duration: 21s;
+    animation-delay: -16s;
+    font-size: 11px;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 /* HEADER */
@@ -49,8 +164,10 @@ header {
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--border);
-    background: rgba(7,17,31,0.85);
+    background: rgba(7,17,31,0.88);
     backdrop-filter: blur(12px);
+    position: relative;
+    z-index: 2;
 }
 
 .logo {
@@ -70,6 +187,16 @@ header {
     font-size: 23px;
     background: linear-gradient(135deg,#1269d9,#13b9e8);
     box-shadow: 0 0 22px rgba(35,137,255,0.4);
+    animation: logoGlow 4s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% {
+        box-shadow: 0 0 18px rgba(35,137,255,0.35);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(67,213,255,0.65);
+    }
 }
 
 .header-link {
@@ -89,18 +216,21 @@ header {
     margin: auto;
     padding: 75px 25px 55px;
     text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
 .hero-label {
     display: inline-block;
     padding: 7px 16px;
-    border: 1px solid rgba(67,213,255,0.3);
+    border: 1px solid rgba(67,213,255,0.4);
     border-radius: 30px;
     color: var(--cyan);
-    background: rgba(35,137,255,0.08);
+    background: rgba(35,137,255,0.12);
     font-size: 13px;
     letter-spacing: 1px;
     margin-bottom: 23px;
+    box-shadow: 0 0 20px rgba(35,137,255,0.12);
 }
 
 .hero h1 {
@@ -111,6 +241,7 @@ header {
     background: linear-gradient(90deg,#fff,#69caff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(67,180,255,0.13));
 }
 
 .hero p {
@@ -151,12 +282,13 @@ header {
 .btn-secondary {
     border: 1px solid var(--border);
     color: var(--text);
-    background: rgba(255,255,255,0.03);
+    background: rgba(255,255,255,0.04);
 }
 
 .btn-secondary:hover {
     border-color: var(--cyan);
     color: var(--cyan);
+    box-shadow: 0 0 18px rgba(67,213,255,0.12);
 }
 
 /* INFO */
@@ -168,14 +300,26 @@ header {
     display: grid;
     grid-template-columns: repeat(3,1fr);
     gap: 15px;
+    position: relative;
+    z-index: 1;
 }
 
 .info-item {
-    padding: 19px;
-    border: 1px solid var(--border);
+    padding: 21px;
+    border: 1px solid rgba(67, 180, 255, 0.28);
     border-radius: 14px;
-    background: rgba(16,30,50,0.7);
+    background: linear-gradient(145deg,rgba(19,44,73,0.94),rgba(12,27,47,0.94));
     text-align: center;
+    box-shadow:
+        0 5px 22px rgba(0,0,0,0.16),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+    transition: 0.3s;
+}
+
+.info-item:hover {
+    border-color: rgba(67,213,255,0.7);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 26px rgba(35,137,255,0.17);
 }
 
 .info-icon {
@@ -185,7 +329,8 @@ header {
 
 .info-item strong {
     display: block;
-    font-size: 16px;
+    font-size: 18px;
+    color: #ffffff;
 }
 
 .info-item span {
@@ -199,6 +344,8 @@ header {
     max-width: 1200px;
     margin: auto;
     padding: 0 25px 75px;
+    position: relative;
+    z-index: 1;
 }
 
 .section-heading {
@@ -209,6 +356,7 @@ header {
 .section-heading h2 {
     font-size: 29px;
     margin-bottom: 8px;
+    color: #f4f9ff;
 }
 
 .section-heading p {
@@ -227,35 +375,74 @@ header {
     min-height: 190px;
     padding: 22px;
     border-radius: 16px;
-    border: 1px solid var(--border);
-    background: linear-gradient(145deg,#12233a,#0d192b);
+    border: 1px solid rgba(87, 158, 255, 0.25);
+    background: linear-gradient(145deg,#142943,#0d192b);
     overflow: hidden;
-    transition: 0.3s;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
     display: flex;
     flex-direction: column;
+    isolation: isolate;
 }
+
+/* Декоративне світіння картки */
 
 .lesson-card::before {
     content: "";
     position: absolute;
-    width: 120px;
-    height: 120px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
-    background: rgba(35,137,255,0.08);
-    right: -45px;
-    bottom: -55px;
-    transition: 0.3s;
+    background: rgba(35,137,255,0.10);
+    right: -55px;
+    bottom: -65px;
+    transition: 0.35s;
+    z-index: -1;
+}
+
+.lesson-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(67,213,255,0.055) 50%,
+        transparent 80%
+    );
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+    z-index: -1;
 }
 
 .lesson-card:hover {
-    transform: translateY(-6px);
-    background: var(--card-hover);
-    border-color: rgba(67,213,255,0.65);
-    box-shadow: 0 8px 30px rgba(0,110,255,0.15);
+    transform: translateY(-7px);
+    background: linear-gradient(145deg,#1a3658,#112641);
+    border-color: rgba(67,213,255,0.8);
+    box-shadow:
+        0 10px 32px rgba(0,110,255,0.20),
+        0 0 18px rgba(67,213,255,0.12),
+        inset 0 0 18px rgba(67,213,255,0.035);
 }
 
 .lesson-card:hover::before {
-    background: rgba(35,137,255,0.2);
+    background: rgba(35,137,255,0.25);
+    transform: scale(1.2);
+}
+
+.lesson-card:hover::after {
+    opacity: 1;
+}
+
+.lesson-card:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 4px;
+    box-shadow: 0 0 24px rgba(67,213,255,0.25);
 }
 
 .lesson-number {
@@ -264,11 +451,20 @@ header {
     font-weight: 700;
     letter-spacing: 1px;
     margin-bottom: 13px;
+    position: relative;
+    z-index: 1;
 }
 
 .lesson-icon {
     font-size: 25px;
     margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s;
+}
+
+.lesson-card:hover .lesson-icon {
+    transform: scale(1.12);
 }
 
 .lesson-card h3 {
@@ -277,14 +473,16 @@ header {
     margin-bottom: 12px;
     position: relative;
     z-index: 1;
+    color: #f1f7ff;
 }
 
 .lesson-bottom {
     margin-top: auto;
-    color: var(--muted);
+    color: #aebfd5;
     font-size: 12px;
     position: relative;
     z-index: 1;
+    transition: 0.3s;
 }
 
 .lesson-card:hover .lesson-bottom {
@@ -299,6 +497,9 @@ footer {
     text-align: center;
     color: var(--muted);
     font-size: 13px;
+    position: relative;
+    z-index: 1;
+    background: rgba(7,17,31,0.5);
 }
 
 footer a {
@@ -367,10 +568,43 @@ footer a:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Налаштування для тих, хто вимкнув анімацію */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .snowfall {
+        display: none;
+    }
+}
 </style>
 </head>
 
 <body>
+
+<!-- АНІМАЦІЯ СНІЖИНОК -->
+<div class="snowfall" aria-hidden="true">
+    <span class="snowflake">❄</span>
+    <span class="snowflake">✦</span>
+    <span class="snowflake">❄</span>
+    <span class="snowflake">✧</span>
+    <span class="snowflake">❄</span>
+    <span class="snowflake">✦</span>
+    <span class="snowflake">❄</span>
+    <span class="snowflake">✧</span>
+    <span class="snowflake">❄</span>
+    <span class="snowflake">✦</span>
+    <span class="snowflake">❄</span>
+    <span class="snowflake">✧</span>
+</div>
 
 <header>
     <div class="logo">
@@ -416,7 +650,7 @@ footer a:hover {
 
     <div class="info-item">
         <div class="info-icon">📚</div>
-        <strong>16 уроків</strong>
+        <strong>17 уроків</strong>
         <span>Навчальний курс</span>
     </div>
 
@@ -457,7 +691,7 @@ footer a:hover {
             <div class="lesson-bottom">Перейти до уроку →</div>
         </a>
 
-        <a href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/lesson-03.html" class="lesson-card" style="">
+        <a href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/lesson-03.html" class="lesson-card">
             <div class="lesson-number">УРОК 03</div>
             <div class="lesson-icon">💬</div>
             <h3>Мистецтво промпту. Як розмовляти з ШІ на рівні профі</h3>
@@ -520,9 +754,9 @@ footer a:hover {
             <div class="lesson-bottom">Перейти до уроку →</div>
         </a>
 
-        <a href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/lesson-12.html" class="lesson-card" style="">
-            <div class="lesson-number" style="">УРОК 12</div>
-            <div class="lesson-icon" style="">🛡️</div>
+        <a href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/lesson-12.html" class="lesson-card">
+            <div class="lesson-number">УРОК 12</div>
+            <div class="lesson-icon">🛡️</div>
             <h3>Безпека та майбутнє</h3>
             <div class="lesson-bottom">Перейти до уроку →</div>
         </a>
@@ -544,18 +778,21 @@ footer a:hover {
         <a href="lesson-15.html" class="lesson-card">
             <div class="lesson-number">УРОК 15</div>
             <div class="lesson-icon">💻</div>
-            <h3>КіберЛаб  — цифрова безпека</h3>
+            <h3>КіберЛаб — цифрова безпека</h3>
             <div class="lesson-bottom">Перейти до уроку →</div>
         </a>
 
-        <!-- УРОК 16: Тестування  -->
+        <!-- УРОК 16: ТЕСТУВАННЯ -->
+
         <a href="lesson-16.html" class="lesson-card">
             <div class="lesson-number">УРОК 16</div>
             <div class="lesson-icon">❄️</div>
             <h3>Підсумковий практикум. Штучний інтелект у нашому житті</h3>
             <div class="lesson-bottom">Перейти до уроку →</div>
         </a>
-        <!-- УРОК 17: БЕЗПЕЧНИЙ СВІТ ШІ — Мій маніфест майбутнього  -->
+
+        <!-- УРОК 17: БЕЗПЕЧНИЙ СВІТ ШІ -->
+
         <a href="lesson-17.html" class="lesson-card">
             <div class="lesson-number">УРОК 17</div>
             <div class="lesson-icon">❄️</div>
@@ -583,6 +820,5 @@ footer a:hover {
     </p>
 </footer>
 
-
-
-</body></html>
+</body>
+</html>
