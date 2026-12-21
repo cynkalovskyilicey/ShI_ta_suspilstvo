@@ -168,6 +168,7 @@ label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}
 .option.selected{border-color:var(--cyan);background:#123a5c}
 .option.correct{border-color:var(--green);background:#123b31}
 .option.wrong{border-color:var(--red);background:#451b2b}
+.option:disabled{cursor:default;opacity:1}
 .feedback{margin-top:10px;font-weight:bold}
 .preview{
     width:100%;max-height:320px;object-fit:contain;
@@ -232,7 +233,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
     <a href="#quiz">Квіз</a>
 </nav>
 
-<!-- 1 -->
 <section class="section" id="diffusion">
 <div class="section-head">
     <div class="section-num">01</div>
@@ -270,7 +270,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
 </div>
 </section>
 
-<!-- 2 -->
 <section class="section" id="formula">
 <div class="section-head">
     <div class="section-num">02</div>
@@ -317,7 +316,7 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
     <button class="btn secondary" onclick="clearPrompt()">Очистити</button>
     <div class="result" id="promptResult">Тут з'явиться твій промпт.</div>
     <button class="btn green" onclick="copyPrompt()">Копіювати промпт</button>
-    <div id="promptStatus" class="small"></div>
+    <div id="promptStatus" class="small" aria-live="polite"></div>
 </div>
 
 <div class="highlight">
@@ -325,7 +324,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
 </div>
 </section>
 
-<!-- 3 -->
 <section class="section" id="experiment">
 <div class="section-head">
     <div class="section-num">03</div>
@@ -349,10 +347,12 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
         </div>
     </div>
     <label>Що найімовірніше зміниться?</label>
-    <button class="option" onclick="experimentAnswer(0)">Зміниться лише розмір зображення.</button>
-    <button class="option" onclick="experimentAnswer(1)">Зміняться атмосфера, кольори та тіні.</button>
-    <button class="option" onclick="experimentAnswer(2)">Об'єкт обов'язково зникне.</button>
-    <div id="experimentFeedback" class="feedback"></div>
+    <div id="experimentChoices">
+        <button class="option" onclick="experimentAnswer(0)">Зміниться лише розмір зображення.</button>
+        <button class="option" onclick="experimentAnswer(1)">Зміняться атмосфера, кольори та тіні.</button>
+        <button class="option" onclick="experimentAnswer(2)">Об'єкт обов'язково зникне.</button>
+    </div>
+    <div id="experimentFeedback" class="feedback" aria-live="polite"></div>
 </div>
 
 <div class="card">
@@ -380,6 +380,7 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
     <button class="btn" onclick="makeExperiment()">Підготувати план порівняння</button>
     <div class="result" id="experimentPlan">Тут з'явиться план експерименту.</div>
     <button class="btn green" onclick="copyExperiment()">Копіювати план</button>
+    <div id="experimentStatus" class="small" aria-live="polite"></div>
 </div>
 
 <div class="card">
@@ -390,14 +391,14 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
             <label>Зображення А</label>
             <div class="upload-box">
                 <input type="file" accept="image/*" onchange="previewFile(this,'previewA')">
-                <img id="previewA" class="preview" style="display:none">
+                <img id="previewA" class="preview" style="display:none" alt="Попередній перегляд зображення А">
             </div>
         </div>
         <div>
             <label>Зображення Б</label>
             <div class="upload-box">
                 <input type="file" accept="image/*" onchange="previewFile(this,'previewB')">
-                <img id="previewB" class="preview" style="display:none">
+                <img id="previewB" class="preview" style="display:none" alt="Попередній перегляд зображення Б">
             </div>
         </div>
     </div>
@@ -406,7 +407,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
 </div>
 </section>
 
-<!-- 4 -->
 <section class="section" id="sketch">
 <div class="section-head">
     <div class="section-num">04</div>
@@ -427,7 +427,7 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
     <div class="upload-box">
         <input type="file" accept="image/*" onchange="previewFile(this,'sketchPreview')">
         <p class="small">Вибери фотографію або файл зі своїм малюнком.</p>
-        <img id="sketchPreview" class="preview" style="display:none">
+        <img id="sketchPreview" class="preview" style="display:none" alt="Попередній перегляд ескізу">
     </div>
     <div class="highlight">
         <b>Важливо:</b> попередній перегляд тут не перетворює малюнок на готове зображення. Для генерації потрібно завантажити ескіз у сервіс, який підтримує Sketch to Image або Image-to-Image.
@@ -456,10 +456,11 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
     </div>
     <button class="btn" onclick="makeIterations()">Сформувати план</button>
     <div class="result" id="iterationResult">Тут з'явиться план трьох ітерацій.</div>
+    <button class="btn green" onclick="copyIterations()">Копіювати план</button>
+    <div id="iterationStatus" class="small" aria-live="polite"></div>
 </div>
 </section>
 
-<!-- 5 -->
 <section class="section" id="editing">
 <div class="section-head">
     <div class="section-num">05</div>
@@ -491,7 +492,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
 </div>
 </section>
 
-<!-- 6 -->
 <section class="section" id="ethics">
 <div class="section-head">
     <div class="section-num">06</div>
@@ -516,7 +516,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
 </div>
 </section>
 
-<!-- 7 -->
 <section class="section" id="project">
 <div class="section-head">
     <div class="section-num">07</div>
@@ -558,6 +557,7 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
     <div class="result" id="passportResult">Тут з'явиться паспорт твоєї роботи.</div>
     <button class="btn green" onclick="copyPassport()">Копіювати паспорт</button>
     <button class="btn secondary" onclick="downloadPassport()">Завантажити TXT</button>
+    <div id="passportStatus" class="small" aria-live="polite"></div>
 </div>
 
 <div class="highlight">
@@ -565,7 +565,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px}
 </div>
 </section>
 
-<!-- 8 -->
 <section class="section" id="quiz">
 <div class="section-head">
     <div class="section-num">08</div>
@@ -602,9 +601,10 @@ const diffCorrect=[
     'Готове зображення'
 ];
 let diffSelected=[];
+let diffLocked=false;
 
 function addDiff(value){
-    if(diffSelected.length>=4 || diffSelected.includes(value))return;
+    if(diffLocked || diffSelected.length>=4 || diffSelected.includes(value))return;
     diffSelected.push(value);
     renderDiff();
 }
@@ -615,15 +615,23 @@ function renderDiff(){
         : "Твоя послідовність з'явиться тут.";
 }
 function checkDiff(){
+    if(diffLocked)return;
     const ok=diffSelected.length===4 &&
         diffSelected.every((v,i)=>v===diffCorrect[i]);
     document.getElementById('diffFeedback').textContent=ok
         ?'✓ Правильно! Ти відновив послідовність.'
         :'Поки що не зовсім. Згадай: спочатку шум, а в кінці готове зображення.';
     document.getElementById('diffFeedback').style.color=ok?'#4ade80':'#facc15';
+
+    if(ok){
+        diffLocked=true;
+        document.querySelectorAll('#diffOptions button').forEach(b=>b.disabled=true);
+    }
 }
 function resetDiff(){
     diffSelected=[];
+    diffLocked=false;
+    document.querySelectorAll('#diffOptions button').forEach(b=>b.disabled=false);
     renderDiff();
     document.getElementById('diffFeedback').textContent='';
 }
@@ -654,66 +662,149 @@ function clearPrompt(){
     document.getElementById('promptResult').textContent='Тут з’явиться твій промпт.';
     document.getElementById('promptStatus').textContent='';
 }
+
+// Надійне копіювання з перевіркою результату
 async function copyText(text){
-    if(!text)return;
+    if(!text || !text.trim())return false;
+
     try{
-        await navigator.clipboard.writeText(text);
-        return true;
+        if(navigator.clipboard && window.isSecureContext){
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
     }catch(e){
-        const area=document.createElement('textarea');
-        area.value=text;
-        document.body.appendChild(area);
-        area.select();
-        const ok=document.execCommand('copy');
-        area.remove();
-        return ok;
+        // Переходимо до резервного способу
     }
+
+    const area=document.createElement('textarea');
+    area.value=text;
+    area.setAttribute('readonly','');
+    area.style.position='fixed';
+    area.style.left='-9999px';
+    area.style.top='0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0,area.value.length);
+
+    let ok=false;
+    try{
+        ok=document.execCommand('copy');
+    }catch(e){
+        ok=false;
+    }
+    area.remove();
+    return ok;
 }
+
 async function copyPrompt(){
-    if(!currentPrompt){buildPrompt();if(!currentPrompt)return;}
+    if(!currentPrompt){
+        buildPrompt();
+        if(!currentPrompt)return;
+    }
     const ok=await copyText(currentPrompt);
     document.getElementById('promptStatus').textContent=
-        ok?'Скопійовано! Можеш вставити опис у генератор зображень.':'Не вдалося скопіювати.';
+        ok?'Скопійовано! Можеш вставити опис у генератор зображень.':'Не вдалося скопіювати. Виділи текст і скопіюй його вручну.';
 }
 
 // --------------------------------------------------
 // 3. ЕКСПЕРИМЕНТ
 // --------------------------------------------------
+let experimentAnswered=false;
+
 function experimentAnswer(n){
+    if(experimentAnswered)return;
+    experimentAnswered=true;
+
     const f=document.getElementById('experimentFeedback');
+    const buttons=document.querySelectorAll('#experimentChoices button');
+
+    buttons.forEach((b,i)=>{
+        b.disabled=true;
+        if(i===1)b.classList.add('correct');
+    });
+
     if(n===1){
         f.textContent='✓ Правильно! Освітлення впливає на атмосферу, кольори, контраст і тіні.';
         f.style.color='#4ade80';
     }else{
+        buttons[n].classList.add('wrong');
         f.textContent='Не зовсім. Подумай, як ранкове та нічне світло змінюють вигляд тієї самої сцени.';
         f.style.color='#facc15';
     }
 }
+
 let experimentText='';
+
 function makeExperiment(){
     const obj=document.getElementById('experimentObject').value.trim();
     const par=document.getElementById('parameter').value;
     const a=document.getElementById('variantA').value.trim();
     const b=document.getElementById('variantB').value.trim();
+
     if(!obj||!par||!a||!b){
+        experimentText='';
         document.getElementById('experimentPlan').textContent='Заповни всі поля.';
+        document.getElementById('experimentStatus').textContent='';
         return;
     }
-    experimentText=`МІЙ ЕКСПЕРИМЕНТ\n\nОб'єкт: ${obj}\nПараметр для порівняння: ${par}\n\nВаріант А: ${a}\nВаріант Б: ${b}\n\nУмови: в обох генераціях залишаю незмінними об'єкт, основний сюжет та інші параметри. Змінюю лише ${par.toLowerCase()}.\n\nПісля генерації порівнюю композицію, кольори, деталі, атмосферу та відповідність початковому задуму.`;
-    document.getElementById('experimentPlan').textContent=experimentText;
-}
-function copyExperiment(){copyText(experimentText);}
 
+    experimentText=`МІЙ ЕКСПЕРИМЕНТ
+
+Об'єкт: ${obj}
+Параметр для порівняння: ${par}
+
+Варіант А: ${a}
+Варіант Б: ${b}
+
+Умови: в обох генераціях залишаю незмінними об'єкт, основний сюжет та інші параметри. Змінюю лише ${par.toLowerCase()}.
+
+Після генерації порівнюю композицію, кольори, деталі, атмосферу та відповідність початковому задуму.`;
+
+    document.getElementById('experimentPlan').textContent=experimentText;
+    document.getElementById('experimentStatus').textContent='План сформовано.';
+}
+
+async function copyExperiment(){
+    if(!experimentText){
+        document.getElementById('experimentStatus').textContent='Спочатку сформуй план експерименту.';
+        return;
+    }
+    const ok=await copyText(experimentText);
+    document.getElementById('experimentStatus').textContent=
+        ok?'План скопійовано.':'Не вдалося скопіювати. Спробуй виділити текст вручну.';
+}
+
+// Попередній перегляд файлів
 function previewFile(input,id){
+    const img=document.getElementById(id);
     const file=input.files && input.files[0];
+
+    // Прибираємо попереднє зображення перед новим завантаженням
+    img.removeAttribute('src');
+    img.style.display='none';
+
     if(!file)return;
-    if(!file.type.startsWith('image/'))return;
+
+    if(!file.type.startsWith('image/')){
+        alert('Будь ласка, вибери файл зображення.');
+        input.value='';
+        return;
+    }
+
     const reader=new FileReader();
+
     reader.onload=e=>{
-        const img=document.getElementById(id);
-        img.src=e.target.result;
-        img.style.display='block';
+        if(e.target && e.target.result){
+            img.src=e.target.result;
+            img.style.display='block';
+        }
     };
+
+    reader.onerror=()=>{
+        alert('Не вдалося прочитати файл. Спробуй вибрати інше зображення.');
+        input.value='';
+    };
+
     reader.readAsDataURL(file);
 }
 
@@ -721,16 +812,39 @@ function previewFile(input,id){
 // 4. SKETCH TO IMAGE
 // --------------------------------------------------
 let iterationText='';
+
 function makeIterations(){
     const a=document.getElementById('iteration1').value.trim();
     const b=document.getElementById('iteration2').value.trim();
     const c=document.getElementById('iteration3').value.trim();
+
     if(!a||!b||!c){
+        iterationText='';
         document.getElementById('iterationResult').textContent='Заповни всі три етапи.';
+        document.getElementById('iterationStatus').textContent='';
         return;
     }
-    iterationText=`ПЛАН РОБОТИ З ЕСКІЗОМ\n\n1. Перша генерація: перевіряю стиль — ${a}.\n2. Друга генерація: змінюю параметр — ${b}.\n3. Третя генерація: вдосконалюю — ${c}.\n\nПісля кожної генерації порівнюю результат з оригінальним ескізом. Фіксую, які елементи збережено, а які змінилися.`;
+
+    iterationText=`ПЛАН РОБОТИ З ЕСКІЗОМ
+
+1. Перша генерація: перевіряю стиль — ${a}.
+2. Друга генерація: змінюю параметр — ${b}.
+3. Третя генерація: вдосконалюю — ${c}.
+
+Після кожної генерації порівнюю результат з оригінальним ескізом. Фіксую, які елементи збережено, а які змінилися.`;
+
     document.getElementById('iterationResult').textContent=iterationText;
+    document.getElementById('iterationStatus').textContent='План сформовано.';
+}
+
+async function copyIterations(){
+    if(!iterationText){
+        document.getElementById('iterationStatus').textContent='Спочатку сформуй план.';
+        return;
+    }
+    const ok=await copyText(iterationText);
+    document.getElementById('iterationStatus').textContent=
+        ok?'План скопійовано.':'Не вдалося скопіювати текст.';
 }
 
 // --------------------------------------------------
@@ -768,7 +882,9 @@ const toolQuestions=[
         e:'Upscale може підвищити роздільну здатність і покращити вигляд деталей.'
     }
 ];
+
 let toolIndex=0,toolScore=0,toolAnswered=false;
+
 function renderTool(){
     const t=toolQuestions[toolIndex];
     document.getElementById('toolQuestion').textContent=t.q;
@@ -776,6 +892,7 @@ function renderTool(){
     document.getElementById('toolFeedback').textContent='';
     document.getElementById('toolNext').disabled=true;
     toolAnswered=false;
+
     t.a.forEach((v,i)=>{
         const b=document.createElement('button');
         b.className='option';
@@ -783,20 +900,26 @@ function renderTool(){
         b.onclick=()=>answerTool(i,b);
         document.getElementById('toolOptions').appendChild(b);
     });
+
     document.getElementById('toolTask').querySelector('.tag').textContent=
         `ЗАВДАННЯ ${toolIndex+1} / ${toolQuestions.length}`;
+
     document.getElementById('toolProgress').style.width=
         (toolIndex/toolQuestions.length*100)+'%';
 }
+
 function answerTool(i,button){
     if(toolAnswered)return;
     toolAnswered=true;
+
     const t=toolQuestions[toolIndex];
     const buttons=document.querySelectorAll('#toolOptions button');
+
     buttons.forEach((b,j)=>{
         b.disabled=true;
         if(j===t.c)b.classList.add('correct');
     });
+
     if(i===t.c){
         toolScore++;
         document.getElementById('toolFeedback').textContent='✓ Правильно! '+t.e;
@@ -806,29 +929,39 @@ function answerTool(i,button){
         document.getElementById('toolFeedback').textContent='Не зовсім. '+t.e;
         document.getElementById('toolFeedback').style.color='#facc15';
     }
+
     document.getElementById('toolScore').textContent=
         `Правильних відповідей: ${toolScore} із ${toolQuestions.length}`;
+
     document.getElementById('toolNext').disabled=false;
 }
+
 function nextTool(){
-    if(toolIndex<toolQuestions.length-1){toolIndex++;renderTool();}
-    else{
+    if(toolIndex<toolQuestions.length-1){
+        toolIndex++;
+        renderTool();
+    }else{
         document.getElementById('toolQuestion').textContent=
             `Майстерню завершено! Результат: ${toolScore} із ${toolQuestions.length}.`;
+
         document.getElementById('toolOptions').innerHTML='';
         document.getElementById('toolFeedback').textContent=
             toolScore===5?'Чудово! Ти правильно обираєш інструменти.':'Переглянь довідник і спробуй ще раз.';
+
         document.getElementById('toolNext').textContent='Пройти ще раз';
         document.getElementById('toolNext').disabled=false;
-        document.getElementById('toolNext').onclick=()=>{
-            toolIndex=0;toolScore=0;
-            document.getElementById('toolNext').textContent='Наступна ситуація →';
-            document.getElementById('toolNext').onclick=nextTool;
-            document.getElementById('toolScore').textContent='Правильних відповідей: 0';
-            renderTool();
-        };
+        document.getElementById('toolNext').onclick=restartTool;
         document.getElementById('toolProgress').style.width='100%';
     }
+}
+
+function restartTool(){
+    toolIndex=0;
+    toolScore=0;
+    document.getElementById('toolNext').textContent='Наступна ситуація →';
+    document.getElementById('toolNext').onclick=nextTool;
+    document.getElementById('toolScore').textContent='Правильних відповідей: 0';
+    renderTool();
 }
 
 // --------------------------------------------------
@@ -860,7 +993,9 @@ const ethicsQuestions=[
         e:'Генерація за допомогою ШІ не скасовує авторських прав, правил платформ та інших обмежень.'
     }
 ];
+
 let ethicsIndex=0,ethicsScore=0,ethicsAnswered=false;
+
 function renderEthics(){
     const t=ethicsQuestions[ethicsIndex];
     document.getElementById('ethicsQuestion').textContent=t.q;
@@ -868,26 +1003,34 @@ function renderEthics(){
     document.getElementById('ethicsFeedback').textContent='';
     document.getElementById('ethicsNext').disabled=true;
     ethicsAnswered=false;
+
     t.a.forEach((v,i)=>{
         const b=document.createElement('button');
-        b.className='option';b.textContent=v;
+        b.className='option';
+        b.textContent=v;
         b.onclick=()=>answerEthics(i,b);
         document.getElementById('ethicsOptions').appendChild(b);
     });
+
     document.getElementById('ethicsScenario').querySelector('.tag').textContent=
         `СИТУАЦІЯ ${ethicsIndex+1} / ${ethicsQuestions.length}`;
+
     document.getElementById('ethicsProgress').style.width=
         (ethicsIndex/ethicsQuestions.length*100)+'%';
 }
+
 function answerEthics(i,button){
     if(ethicsAnswered)return;
     ethicsAnswered=true;
+
     const t=ethicsQuestions[ethicsIndex];
     const buttons=document.querySelectorAll('#ethicsOptions button');
+
     buttons.forEach((b,j)=>{
         b.disabled=true;
         if(j===t.c)b.classList.add('correct');
     });
+
     if(i===t.c){
         ethicsScore++;
         document.getElementById('ethicsFeedback').textContent='✓ Правильне рішення. '+t.e;
@@ -897,67 +1040,123 @@ function answerEthics(i,button){
         document.getElementById('ethicsFeedback').textContent=t.e;
         document.getElementById('ethicsFeedback').style.color='#facc15';
     }
+
     document.getElementById('ethicsScore').textContent=
         `Правильних рішень: ${ethicsScore} із ${ethicsQuestions.length}`;
+
     document.getElementById('ethicsNext').disabled=false;
 }
+
 function nextEthics(){
-    if(ethicsIndex<ethicsQuestions.length-1){ethicsIndex++;renderEthics();}
-    else{
+    if(ethicsIndex<ethicsQuestions.length-1){
+        ethicsIndex++;
+        renderEthics();
+    }else{
         document.getElementById('ethicsQuestion').textContent=
             `Розслідування завершено! Результат: ${ethicsScore} із ${ethicsQuestions.length}.`;
+
         document.getElementById('ethicsOptions').innerHTML='';
         document.getElementById('ethicsFeedback').textContent=
             'Пам’ятай: чесність, прозорість і повага до авторства — основа відповідального використання ШІ.';
+
         document.getElementById('ethicsNext').textContent='Пройти ще раз';
         document.getElementById('ethicsNext').disabled=false;
-        document.getElementById('ethicsNext').onclick=()=>{
-            ethicsIndex=0;ethicsScore=0;
-            document.getElementById('ethicsNext').textContent='Наступна ситуація →';
-            document.getElementById('ethicsNext').onclick=nextEthics;
-            document.getElementById('ethicsScore').textContent='Правильних рішень: 0';
-            renderEthics();
-        };
+        document.getElementById('ethicsNext').onclick=restartEthics;
         document.getElementById('ethicsProgress').style.width='100%';
     }
+}
+
+function restartEthics(){
+    ethicsIndex=0;
+    ethicsScore=0;
+    document.getElementById('ethicsNext').textContent='Наступна ситуація →';
+    document.getElementById('ethicsNext').onclick=nextEthics;
+    document.getElementById('ethicsScore').textContent='Правильних рішень: 0';
+    renderEthics();
 }
 
 // --------------------------------------------------
 // 7. ПРАКТИЧНА РОБОТА
 // --------------------------------------------------
 const taskChecks=document.querySelectorAll('#project input[type="checkbox"]');
+
 taskChecks.forEach(c=>c.addEventListener('change',updateTaskProgress));
+
 function updateTaskProgress(){
     const done=[...taskChecks].filter(c=>c.checked).length;
     document.getElementById('taskProgress').style.width=(done/7*100)+'%';
     document.getElementById('taskProgressText').textContent=`Виконано: ${done} із 7`;
 }
+
 let passportText='';
+
 function makePassport(){
     const name=document.getElementById('workName').value.trim();
     const idea=document.getElementById('workIdea').value.trim();
     const service=document.getElementById('workService').value.trim();
     const changes=document.getElementById('workChanges').value.trim();
     const result=document.getElementById('workResult').value.trim();
+
     if(!name||!idea||!service||!changes||!result){
+        passportText='';
         document.getElementById('passportResult').textContent='Заповни всі поля паспорта роботи.';
+        document.getElementById('passportStatus').textContent='';
         return;
     }
-    passportText=`ПАСПОРТ ВІЗУАЛЬНОЇ РОБОТИ\n\nНазва: ${name}\n\nІдея та задум:\n${idea}\n\nВикористаний сервіс:\n${service}\n\nЗміни під час експериментів:\n${changes}\n\nОбґрунтування вибору результату:\n${result}\n\nПримітка: зображення створене за допомогою штучного інтелекту.`;
+
+    passportText=`ПАСПОРТ ВІЗУАЛЬНОЇ РОБОТИ
+
+Назва: ${name}
+
+Ідея та задум:
+${idea}
+
+Використаний сервіс:
+${service}
+
+Зміни під час експериментів:
+${changes}
+
+Обґрунтування вибору результату:
+${result}
+
+Примітка: зображення створене за допомогою штучного інтелекту.`;
+
     document.getElementById('passportResult').textContent=passportText;
+    document.getElementById('passportStatus').textContent='Паспорт сформовано.';
 }
-function copyPassport(){
-    if(!passportText){makePassport();if(!passportText)return;}
-    copyText(passportText);
+
+async function copyPassport(){
+    if(!passportText){
+        makePassport();
+        if(!passportText)return;
+    }
+
+    const ok=await copyText(passportText);
+    document.getElementById('passportStatus').textContent=
+        ok?'Паспорт скопійовано.':'Не вдалося скопіювати. Спробуй виділити текст вручну.';
 }
+
 function downloadPassport(){
-    if(!passportText){makePassport();if(!passportText)return;}
-    const blob=new Blob([passportText],{type:'text/plain;charset=utf-8'});
+    if(!passportText){
+        makePassport();
+        if(!passportText)return;
+    }
+
+    const blob=new Blob(['\uFEFF',passportText],{type:'text/plain;charset=utf-8'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
-    a.href=url;a.download='pasport-vizualnoi-roboty.txt';
+
+    a.href=url;
+    a.download='pasport-vizualnoi-roboty.txt';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+
+    // Даємо браузеру час розпочати завантаження
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+    document.getElementById('passportStatus').textContent='Файл підготовлено до завантаження.';
 }
 
 // --------------------------------------------------
@@ -995,36 +1194,49 @@ const quiz=[
         e:'Контрольований експеримент дозволяє побачити вплив саме того параметра, який ти змінив.'
     }
 ];
+
 let quizIndex=0,quizScore=0,quizAnswered=false;
+
 function renderQuiz(){
     const q=quiz[quizIndex];
+
     document.getElementById('quizQuestion').textContent=q.q;
     document.getElementById('quizCounter').textContent=
         `Запитання ${quizIndex+1} із ${quiz.length}`;
+
     document.getElementById('quizOptions').innerHTML='';
     document.getElementById('quizFeedback').textContent='';
     document.getElementById('quizNext').disabled=true;
     document.getElementById('quizNext').style.display='inline-block';
+    document.getElementById('quizNext').textContent='Наступне запитання →';
     document.getElementById('quizFinal').style.display='none';
+
     quizAnswered=false;
+
     q.a.forEach((v,i)=>{
         const b=document.createElement('button');
-        b.className='option';b.textContent=v;
+        b.className='option';
+        b.textContent=v;
         b.onclick=()=>answerQuiz(i,b);
         document.getElementById('quizOptions').appendChild(b);
     });
+
     document.getElementById('quizProgress').style.width=
         (quizIndex/quiz.length*100)+'%';
 }
+
 function answerQuiz(i,button){
     if(quizAnswered)return;
     quizAnswered=true;
+
     const q=quiz[quizIndex];
     const buttons=document.querySelectorAll('#quizOptions button');
+
     buttons.forEach((b,j)=>{
         b.disabled=true;
         if(j===q.c)b.classList.add('correct');
     });
+
     if(i===q.c){
         quizScore++;
         document.getElementById('quizFeedback').textContent='✓ Правильно! '+q.e;
@@ -1034,28 +1246,38 @@ function answerQuiz(i,button){
         document.getElementById('quizFeedback').textContent='Не зовсім. '+q.e;
         document.getElementById('quizFeedback').style.color='#facc15';
     }
+
     document.getElementById('quizNext').disabled=false;
     document.getElementById('quizNext').textContent=
         quizIndex===quiz.length-1?'Показати результат':'Наступне запитання →';
 }
+
 function nextQuiz(){
-    if(quizIndex<quiz.length-1){quizIndex++;renderQuiz();}
-    else{
+    if(quizIndex<quiz.length-1){
+        quizIndex++;
+        renderQuiz();
+    }else{
         document.getElementById('quizQuestion').textContent='Квіз завершено!';
         document.getElementById('quizOptions').innerHTML='';
         document.getElementById('quizFeedback').textContent='';
         document.getElementById('quizNext').style.display='none';
         document.getElementById('quizProgress').style.width='100%';
         document.getElementById('quizFinal').style.display='block';
-        document.getElementById('quizResult').textContent=`Твій результат: ${quizScore} / ${quiz.length}`;
+
+        document.getElementById('quizResult').textContent=
+            `Твій результат: ${quizScore} / ${quiz.length}`;
+
         document.getElementById('quizAdvice').textContent=
             quizScore===5?'Чудово! Ти добре засвоїв матеріал уроку.':
             quizScore>=3?'Непогано! Переглянь пояснення до помилкових відповідей.':
             'Раджу ще раз опрацювати матеріал і пройти квіз повторно.';
     }
 }
+
 function restartQuiz(){
-    quizIndex=0;quizScore=0;renderQuiz();
+    quizIndex=0;
+    quizScore=0;
+    renderQuiz();
 }
 
 // --------------------------------------------------
