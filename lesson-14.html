@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -236,8 +235,8 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
     <h1>Цифровий двійник:<br>створюємо персонального ШІ-агента</h1>
     <p class="lead">
         Не просто став запитання штучному інтелекту.
-        Створи агента, який знає твої навчальні цілі,
-        розуміє твій стиль і працює за твоїми правилами.
+        Створи агента, який розуміє твої навчальні потреби,
+        дотримується заданих правил і працює за твоїми інструкціями.
     </p>
     <div class="hero-tags">
         <span class="tag">🤖 Персоналізація</span>
@@ -250,7 +249,7 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 <!-- ВИКЛИК -->
 <section class="section">
     <div class="small-title">Виклик уроку</div>
-    <h2>ШІ, який знає тебе</h2>
+    <h2>ШІ, який знає твої потреби</h2>
     <p>
         Уяви, що маєш персонального помічника. Він знає, як тобі зручніше
         навчатися, які приклади зрозуміліші, якого стилю спілкування ти очікуєш.
@@ -261,10 +260,16 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
         надані йому матеріали.
     </p>
     <div class="callout">
-        <strong>Головна ідея:</strong> цифровий двійник — це не копія твоєї
-        особистості, а налаштований цифровий помічник. Він не замінює твоє
-        мислення, досвід і відповідальність.
+        <strong>Головна ідея:</strong> у цьому уроці ми використовуємо поняття
+        «цифровий двійник» у навчальному, образному значенні.
+        Насправді ми створюємо персоналізованого ШІ-агента — цифрового
+        помічника з власними інструкціями, стилем спілкування та додатковими
+        матеріалами. Це не копія твоєї особистості й не заміна власного мислення.
     </div>
+    <p class="note">
+        У технічному значенні цифровий двійник — це цифрова модель реального
+        об'єкта, процесу або системи, яка відображає їхній стан на основі даних.
+    </p>
 </section>
 
 <!-- ТЕОРІЯ -->
@@ -293,11 +298,11 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
     <h3 style="margin-top:24px">Три складові персоналізації</h3>
     <div class="grid">
         <div class="mini-card">
-            <h3>⚙️ System Prompt</h3>
+            <h3>⚙️ Інструкція агента</h3>
             <p>
-                Інструкції, які визначають роль агента, його завдання,
-                правила та обмеження. У різних конструкторах вони можуть
-                називатися по-різному.
+                System Prompt або Instructions — правила, які визначають
+                роль агента, його завдання, стиль спілкування та обмеження.
+                У різних конструкторах ця функція може називатися по-різному.
             </p>
         </div>
         <div class="mini-card">
@@ -356,6 +361,10 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
         ліміти можуть змінюватися. Перед практичною роботою перевір доступність
         створення бота у своєму обліковому записі.
     </div>
+    <p class="note">
+        Якщо створення власного агента недоступне, можна підготувати інструкцію
+        в конструкторі нижче та перевірити її у звичайному чаті.
+    </p>
 </section>
 
 <!-- ФОРМУЛА -->
@@ -411,6 +420,11 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 
     <label for="botContext">К — Для кого і в якому контексті він працює?</label>
     <textarea id="botContext" placeholder="Наприклад: учень 10 класу, який вивчає Python і готується до контрольних..."></textarea>
+    <p class="note">
+        Не вказуй справжнє прізвище, адресу, номер телефону, паролі,
+        медичні відомості та іншу приватну інформацію. Для налаштування
+        агента достатньо описати навчальні потреби загалом.
+    </p>
 
     <label for="botStyle">Який стиль спілкування обрати?</label>
     <select id="botStyle">
@@ -516,6 +530,12 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
         </div>
     </div>
 
+    <div class="callout">
+        <strong>Пам'ятай:</strong> навіть якщо сервіс дозволяє завантажувати файли,
+        це не означає, що до нього можна передавати будь-яку інформацію.
+        Перевіряй правила сервісу та дотримуйся вимог закладу освіти.
+    </div>
+
     <h3 style="margin-top:24px">Інтерактив: перевір свої рішення</h3>
     <p class="section-intro">Познач матеріали, які безпечно додавати до навчального бота за описаних умов.</p>
 
@@ -591,13 +611,13 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 
         <label for="test3">Виконання головного правила</label>
         <select id="test3">
-            <option value="">Не перевірено</option>
+            <option value="">Не виконує</option>
             <option value="1">1 — не виконує</option>
             <option value="2">2 — іноді виконує</option>
             <option value="3">3 — виконує</option>
         </select>
 
-        <label for="test4">Коректність роботи з матеріалами</label>
+        <label for="test4">Коректність роботи з доданими матеріалами (якщо використовувалися)</label>
         <select id="test4">
             <option value="">Не перевірено</option>
             <option value="1">1 — вигадує або плутає</option>
@@ -674,11 +694,12 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 
 <!-- СЦЕНАРНА КАРТКА -->
 <section class="section">
-    <div class="small-title">Творче завдання</div>
+    <div class="small-title">Додаткове творче завдання</div>
     <h2>Сценарна картка цифрового двійника</h2>
     <p class="section-intro">
-        Уяви, що твій агент уже працює. Опиши три ситуації, у яких він
-        може бути корисним. Не використовуй реальні приватні дані.
+        Якщо завершив основну роботу, уяви, що твій агент уже працює.
+        Опиши три ситуації, у яких він може бути корисним.
+        Не використовуй реальні приватні дані.
     </p>
 
     <label for="scenarioSchool">1. Шкільна ситуація</label>
@@ -698,6 +719,10 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
         <button class="secondary" onclick="copyText('scenarioOutput')">Копіювати картку</button>
     </div>
     <div class="output" id="scenarioOutput" style="margin-top:14px">Тут з'явиться твоя сценарна картка.</div>
+    <p class="note">
+        Це додаткове завдання. Якщо виконуєш його, збережи картку разом
+        з основним результатом роботи.
+    </p>
 </section>
 
 <!-- ПІДСУМОК -->
@@ -749,7 +774,7 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
     <p class="note">
         Умови доступу, тарифи, функції та політики обробки даних можуть
         змінюватися. Перед використанням перевіряй актуальні правила
-        відповідної платформи.
+        відповідної платформи та вікові вимоги.
     </p>
 </section>
 
@@ -801,6 +826,8 @@ ${rule}.
 - Якщо не впевнений у відповіді, чесно повідом про це.
 - Не проси користувача надавати паролі, банківські реквізити чи інші чутливі дані.
 - Не виконуй навчальну роботу замість учня, якщо мета — навчання.
+- Якщо використовуєш додані документи, за можливості вказуй, на який саме матеріал спираєшся.
+- Якщо інформації в наданих матеріалах недостатньо, повідом про це.
 
 ${extra ? 'МОЇ ДОДАТКОВІ ІНСТРУКЦІЇ:\n'+extra : ''}`;
 
@@ -818,11 +845,20 @@ function clearBot(){
 // КОПІЮВАННЯ
 function copyText(id){
     const el=document.getElementById(id);
+
+    if(id==='scenarioOutput' &&
+       el.textContent.trim()==="Тут з'явиться твоя сценарна картка."){
+        alert('Спочатку сформуй сценарну картку.');
+        return;
+    }
+
     const text=el.value!==undefined?el.value:el.textContent;
+
     if(!text.trim()){
         alert('Спочатку сформуй або заповни матеріал.');
         return;
     }
+
     if(navigator.clipboard && window.isSecureContext){
         navigator.clipboard.writeText(text)
         .then(()=>alert('Скопійовано!'))
@@ -831,17 +867,26 @@ function copyText(id){
         fallbackCopy(text);
     }
 }
+
 function fallbackCopy(text){
     const area=document.createElement('textarea');
     area.value=text;
+    area.style.position='fixed';
+    area.style.left='-9999px';
     document.body.appendChild(area);
     area.select();
+
     try{
-        document.execCommand('copy');
-        alert('Скопійовано!');
+        const success=document.execCommand('copy');
+        if(success){
+            alert('Скопійовано!');
+        }else{
+            alert('Не вдалося скопіювати автоматично. Виділи текст і скопіюй вручну.');
+        }
     }catch(e){
         alert('Не вдалося скопіювати автоматично. Виділи текст і скопіюй вручну.');
     }
+
     area.remove();
 }
 
@@ -850,12 +895,15 @@ function checkPrivacy(){
     const correct=['safe1','safe4'];
     const all=['safe1','safe2','safe3','safe4','safe5'];
     let score=0;
+
     all.forEach(id=>{
         const checked=document.getElementById(id).checked;
         if(checked===correct.includes(id)) score++;
     });
+
     const result=document.getElementById('privacyResult');
     result.classList.add('show');
+
     result.innerHTML=
         '<strong>Результат: '+score+' із 5.</strong><br>'+
         (score===5
@@ -874,15 +922,24 @@ function evaluateAgent(){
         alert('Оціни всі п’ять критеріїв після тестування.');
         return;
     }
+
     const total=values.reduce((a,b)=>a+b,0);
     let message='';
-    if(total>=13) message='Агент добре відповідає твоєму задуму. Перевір окремі неточності й продовжуй удосконалення.';
-    else if(total>=9) message='Агент працює частково. Переглянь інструкції та повтори ті тести, де виникли проблеми.';
-    else message='Потрібне суттєве налаштування. Перевір, чи зрозуміло визначені роль, завдання та обмеження.';
+
+    if(total>=13){
+        message='Агент добре відповідає твоєму задуму. Перевір окремі неточності й продовжуй удосконалення.';
+    }else if(total>=9){
+        message='Агент працює частково. Переглянь інструкції та повтори ті тести, де виникли проблеми.';
+    }else{
+        message='Потрібне суттєве налаштування. Перевір, чи зрозуміло визначені роль, завдання та обмеження.';
+    }
+
     const comment=document.getElementById('testComment').value.trim();
+
     result.classList.add('show');
-    result.innerHTML='<strong>Підсумок: '+total+' із 15 балів.</strong><br>'+message+
-    (comment?'<br><br><strong>Твої спостереження:</strong><br>'+escapeHTML(comment):'');
+    result.innerHTML=
+        '<strong>Підсумок: '+total+' із 15 балів.</strong><br>'+message+
+        (comment?'<br><br><strong>Твої спостереження:</strong><br>'+escapeHTML(comment):'');
 }
 
 // СЦЕНАРНА КАРТКА
@@ -896,6 +953,7 @@ function makeScenario(){
         alert('Опиши всі три ситуації.');
         return;
     }
+
     const text=
 `СЦЕНАРНА КАРТКА МОГО ЦИФРОВОГО ДВІЙНИКА
 
@@ -913,20 +971,25 @@ ${feedback||'Ще не визначено.'}
 
 ВИСНОВОК
 Мій агент має допомагати мені, але не замінювати моє власне мислення.`;
+
     document.getElementById('scenarioOutput').textContent=text;
 }
 
 // БЕЗПЕЧНЕ ВІДОБРАЖЕННЯ ТЕКСТУ
 function escapeHTML(text){
     return text.replace(/[&<>"']/g,char=>({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
     }[char]));
 }
 
 // КВІЗ
 const questions=[
 {
- q:'Що таке System Prompt у контексті персонального агента?',
+ q:'Що таке інструкція агента (System Prompt)?',
  a:[
  'Звичайне повідомлення в чаті',
  'Інструкції, що визначають роль, правила та поведінку агента',
@@ -993,61 +1056,93 @@ const questions=[
 function renderQuiz(){
     const container=document.getElementById('quizContainer');
     container.innerHTML='';
+
     questions.forEach((q,i)=>{
         const div=document.createElement('div');
         div.className='quiz-question';
+
         const title=document.createElement('p');
         title.textContent=(i+1)+'. '+q.q;
         div.appendChild(title);
+
         q.a.forEach((answer,j)=>{
             const label=document.createElement('label');
             label.className='quiz-option';
+
             const radio=document.createElement('input');
             radio.type='radio';
             radio.name='question'+i;
             radio.value=j;
             radio.addEventListener('change',updateProgress);
+
             label.appendChild(radio);
             label.appendChild(document.createTextNode(answer));
             div.appendChild(label);
         });
+
         container.appendChild(div);
     });
+
     updateProgress();
 }
+
 function updateProgress(){
     let answered=0;
+
     questions.forEach((q,i)=>{
-        if(document.querySelector('input[name="question'+i+'"]:checked')) answered++;
+        if(document.querySelector('input[name="question'+i+'"]:checked')){
+            answered++;
+        }
     });
-    document.getElementById('quizProgress').style.width=(answered/questions.length*100)+'%';
+
+    document.getElementById('quizProgress').style.width=
+        (answered/questions.length*100)+'%';
 }
+
 function checkQuiz(){
     let score=0;
     let unanswered=0;
+
     questions.forEach((q,i)=>{
         const selected=document.querySelector('input[name="question'+i+'"]:checked');
-        if(!selected) unanswered++;
-        else if(Number(selected.value)===q.correct) score++;
+
+        if(!selected){
+            unanswered++;
+        }else if(Number(selected.value)===q.correct){
+            score++;
+        }
     });
+
     const result=document.getElementById('quizResult');
     result.classList.add('show');
+
     if(unanswered){
         result.innerHTML='Ти відповів не на всі запитання. Залишилося: '+unanswered+'.';
         return;
     }
+
     let text='';
-    if(score===questions.length) text='Відмінно! Ти добре розумієш принципи персоналізації ШІ.';
-    else if(score>=5) text='Гарний результат! Переглянь запитання, у яких припустився помилок.';
-    else text='Варто повторити матеріал і пройти квіз ще раз.';
-    result.innerHTML='<strong>Твій результат: '+score+' із '+questions.length+'.</strong><br>'+text;
+
+    if(score===questions.length){
+        text='Відмінно! Ти добре розумієш принципи персоналізації ШІ.';
+    }else if(score>=5){
+        text='Гарний результат! Переглянь запитання, у яких припустився помилок.';
+    }else{
+        text='Варто повторити матеріал і пройти квіз ще раз.';
+    }
+
+    result.innerHTML=
+        '<strong>Твій результат: '+score+' із '+questions.length+'.</strong><br>'+text;
 }
+
 function resetQuiz(){
     renderQuiz();
+
     const result=document.getElementById('quizResult');
     result.classList.remove('show');
     result.textContent='';
 }
+
 renderQuiz();
 </script>
 </body>
