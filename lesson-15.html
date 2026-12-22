@@ -96,6 +96,7 @@ textarea.short{min-height:65px}
 .btn.secondary{background:#29435f;color:#e6f2ff}
 .btn.green{background:#168b68}
 .btn.yellow{background:#a66d18}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
 .actions .btn{flex:1}
 .step{display:none}
@@ -123,9 +124,24 @@ textarea.short{min-height:65px}
 .report p{color:#25384d}
 .report pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 .footer{max-width:1100px;margin:0 auto;padding:10px 16px 35px;color:#8da4bd;font-size:12px}
-.footer a{color:#9ed4ff;text-decoration:none}
-.footer a:hover{text-decoration:underline}
+.footer a{
+  color:#9ed4ff;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.footer a:hover{color:#c7e8ff}
 .hidden{display:none!important}
+
+/* Видимий фокус для клавіатурної навігації */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+  outline:3px solid var(--yellow);
+  outline-offset:3px;
+}
+
 @media(max-width:760px){
   .layout{grid-template-columns:1fr}
   .sidebar{position:static}
@@ -443,104 +459,231 @@ textarea.short{min-height:65px}
 const KEY="cyberlab_lesson09_v1";
 let data={};
 let current=0;
+
 const sections=[...document.querySelectorAll(".step")];
 const nav=[...document.querySelectorAll("#navigation button")];
 
-function load(){
- try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){data={}}
- document.querySelectorAll("[data-save]").forEach(el=>{
-  const k=el.dataset.save;
-  if(data[k]!==undefined)el.value=data[k];
-  el.addEventListener("input",()=>{
-   data[k]=el.value;save();updatePrompt();updateProgress();
-  });
- });
- updatePrompt();updateProgress();
-}
-function save(){
- localStorage.setItem(KEY,JSON.stringify(data));
-}
-function updateProgress(){
- let completed=sections.filter((s,i)=>{
-  if(i===0)return !!(data.name&&data.class&&data.goal);
-  return Object.keys(data).some(k=>data[k] && String(data[k]).trim().length>0 &&
-   sectionKeys[i].includes(k));
- }).length;
- const pct=Math.round(completed/sections.length*100);
- document.getElementById("progressBar").style.width=pct+"%";
- document.getElementById("progressText").textContent=pct+"%";
- nav.forEach((b,i)=>b.classList.toggle("done",i<completed));
-}
+/*
+  Обов'язкові поля кожного етапу.
+
+  Поля, яких тут немає, не впливають на прогрес.
+  Зокрема:
+  - тема дослідження має початкове значення;
+  - вибір сервісу ШІ є необов'язковим;
+  - формат та обмеження промпту є додатковими полями.
+*/
 const sectionKeys=[
  ["name","class","goal"],
- ["threatOwn","threatAI","threatConclusion"],
- ["prRole","prContext","prTask","prAnswer"],
- ["phishingSigns","phishingAI","phishingCompare"],
- ["deepfakeSigns","deepfakeAI","deepfakeConclusion"],
- ["privacyData","privacySafe","privacyRules"],
- ["injectionPart","injectionAI","injectionConclusion"],
+ ["threatOwn","threatPrompt","threatAI","threatConclusion"],
+ ["prRole","prContext","prTask","prAnswer","prCompare"],
+ ["phishingSigns","phishingAction","phishingAI","phishingCompare"],
+ ["deepfakeSigns","deepfakePrompt","deepfakeAI","deepfakeConclusion"],
+ ["privacyData","privacySafe","privacyAI","privacyRules"],
+ ["injectionPart","injectionRisk","injectionAI","injectionConclusion"],
  ["auditErrors","auditAI","auditConclusion"],
  ["finalThreats","finalHelp","finalTrust","finalRules","finalConclusion"]
 ];
+
+function load(){
+ try{
+  data=JSON.parse(localStorage.getItem(KEY)||"{}");
+  if(!data||typeof data!=="object"||Array.isArray(data))data={};
+ }catch(e){
+  data={};
+ }
+
+ document.querySelectorAll("[data-save]").forEach(el=>{
+  const k=el.dataset.save;
+
+  if(data[k]!==undefined){
+   el.value=data[k];
+  }else{
+   data[k]=el.value;
+  }
+
+  el.addEventListener("input",()=>{
+   data[k]=el.value;
+   save();
+   updatePrompt();
+   updateProgress();
+  });
+
+  el.addEventListener("change",()=>{
+   data[k]=el.value;
+   save();
+   updatePrompt();
+   updateProgress();
+  });
+ });
+
+ save();
+ updatePrompt();
+ updateProgress();
+}
+
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+ }catch(e){
+  console.warn("Не вдалося зберегти роботу в цьому браузері.",e);
+ }
+}
+
+function isSectionComplete(index){
+ const required=sectionKeys[index];
+
+ return required.every(key=>
+  typeof data[key]==="string"&&data[key].trim().length>0
+ );
+}
+
+function updateProgress(){
+ const completed=sections.filter((section,index)=>
+  isSectionComplete(index)
+ ).length;
+
+ const pct=Math.round(completed/sections.length*100);
+
+ document.getElementById("progressBar").style.width=pct+"%";
+ document.getElementById("progressText").textContent=pct+"%";
+
+ nav.forEach((button,index)=>{
+  button.classList.toggle("done",isSectionComplete(index));
+ });
+}
+
 function updatePrompt(){
  const val=k=>document.querySelector(`[data-save="${k}"]`)?.value.trim()||"";
- const p=[
-  "Роль: "+val("prRole"),
-  "Контекст: "+val("prContext"),
-  "Завдання: "+val("prTask"),
-  "Формат відповіді: "+val("prFormat"),
-  "Обмеження: "+val("prLimits")
- ].join("\n\n");
+
+ const parts=[
+  ["Роль",val("prRole")],
+  ["Контекст",val("prContext")],
+  ["Завдання",val("prTask")],
+  ["Формат відповіді",val("prFormat")],
+  ["Обмеження",val("prLimits")]
+ ];
+
+ const filled=parts
+  .filter(([,value])=>value)
+  .map(([title,value])=>title+": "+value);
+
  document.getElementById("builtPrompt").textContent=
-  [val("prRole"),val("prContext"),val("prTask"),val("prFormat"),val("prLimits")].some(Boolean)?p:"Заповни поля вище — тут з'явиться готовий запит.";
+  filled.length
+   ?filled.join("\n\n")
+   :"Заповни поля вище — тут з'явиться готовий запит.";
 }
+
 function copyBuiltPrompt(){
  const p=document.getElementById("builtPrompt").textContent;
- if(p.startsWith("Заповни поля"))return alert("Спочатку заповни складові промпту.");
+
+ if(p.startsWith("Заповни поля")){
+  return alert("Спочатку заповни складові промпту.");
+ }
+
  copyTextValue(p);
 }
+
 function copyTextValue(t){
  if(navigator.clipboard&&window.isSecureContext){
-  navigator.clipboard.writeText(t).then(()=>alert("Скопійовано!"))
-  .catch(()=>fallbackCopy(t));
- }else fallbackCopy(t);
+  navigator.clipboard.writeText(t)
+   .then(()=>alert("Скопійовано!"))
+   .catch(()=>fallbackCopy(t));
+ }else{
+  fallbackCopy(t);
+ }
 }
+
 function fallbackCopy(t){
  const area=document.createElement("textarea");
- area.value=t;document.body.appendChild(area);area.select();
- try{document.execCommand("copy");alert("Скопійовано!")}
- catch(e){alert("Не вдалося скопіювати. Виділи текст вручну.")}
+ area.value=t;
+ area.style.position="fixed";
+ area.style.left="-9999px";
+ document.body.appendChild(area);
+ area.select();
+
+ try{
+  const success=document.execCommand("copy");
+  if(success){
+   alert("Скопійовано!");
+  }else{
+   alert("Не вдалося скопіювати. Виділи текст вручну.");
+  }
+ }catch(e){
+  alert("Не вдалося скопіювати. Виділи текст вручну.");
+ }
+
  area.remove();
 }
+
 function copyText(id){
  copyTextValue(document.getElementById(id).textContent);
 }
+
 function showStep(n){
  current=Math.max(0,Math.min(8,n));
+
  document.getElementById("reportView").classList.add("hidden");
  document.getElementById("workArea").classList.remove("hidden");
- sections.forEach((s,i)=>s.classList.toggle("active",i===current));
- nav.forEach((b,i)=>b.classList.toggle("active",i===current));
+
+ sections.forEach((section,index)=>{
+  section.classList.toggle("active",index===current);
+ });
+
+ nav.forEach((button,index)=>{
+  button.classList.toggle("active",index===current);
+ });
+
  document.getElementById("prevBtn").disabled=current===0;
- document.getElementById("nextBtn").textContent=current===8?"Сформувати звіт →":"Зберегти та далі →";
+
+ document.getElementById("nextBtn").textContent=
+  current===8?"Сформувати звіт →":"Зберегти та далі →";
+
  document.getElementById("stepActions").classList.remove("hidden");
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function moveStep(dir){
- if(dir===1&&current===8){generateReport();return}
+ if(dir===1&&current===8){
+  generateReport();
+  return;
+ }
  showStep(current+dir);
 }
-nav.forEach(b=>b.addEventListener("click",()=>showStep(Number(b.dataset.step))));
-function get(k){return (data[k]||"").trim()}
-function esc(s){
- return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+nav.forEach(button=>{
+ button.addEventListener("click",()=>{
+  showStep(Number(button.dataset.step));
+ });
+});
+
+function get(k){
+ return String(data[k]||"").trim();
 }
+
+function esc(s){
+ return String(s||"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
 function block(title,key){
  return `<section><h3>${title}</h3><pre>${esc(get(key)||"Не заповнено")}</pre></section>`;
 }
+
 function generateReport(){
- document.querySelectorAll("[data-save]").forEach(el=>data[el.dataset.save]=el.value);
+ document.querySelectorAll("[data-save]").forEach(el=>{
+  data[el.dataset.save]=el.value;
+ });
+
  save();
+ updatePrompt();
+ updateProgress();
+
  const report=`
  <h2>ДОСЛІДЖЕННЯ: КІБЕРБЕЗПЕКА ТА РИЗИКИ ВИКОРИСТАННЯ ШІ</h2>
  <p><strong>Учень:</strong> ${esc(get("name"))}</p>
@@ -590,31 +733,63 @@ function generateReport(){
  <hr><p><strong>Дата формування:</strong> ${new Date().toLocaleDateString("uk-UA")}</p>
  <p><em>Практична робота з курсу «Штучний інтелект і суспільство».</em></p>
  `;
+
  document.getElementById("reportContent").innerHTML=report;
  document.getElementById("workArea").classList.add("hidden");
  document.getElementById("reportView").classList.remove("hidden");
  document.getElementById("stepActions").classList.add("hidden");
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function reportText(){
  return document.getElementById("reportContent").innerText;
 }
+
 function copyReport(){
  copyTextValue(reportText());
 }
+
 function downloadTxt(){
- const blob=new Blob(["\ufeff"+reportText()],{type:"text/plain;charset=utf-8"});
+ const blob=new Blob(["\ufeff"+reportText()],{
+  type:"text/plain;charset=utf-8"
+ });
+
  const a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
+ const url=URL.createObjectURL(blob);
+
+ a.href=url;
  a.download="Кібердослідження_"+(get("name").replace(/\s+/g,"_")||"учень")+".txt";
- a.click();URL.revokeObjectURL(a.href);
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
 function resetWork(){
  if(!confirm("Очистити всі відповіді та почати роботу спочатку?"))return;
- localStorage.removeItem(KEY);data={};
- document.querySelectorAll("[data-save]").forEach(el=>el.value="");
- updatePrompt();updateProgress();showStep(0);
+
+ localStorage.removeItem(KEY);
+ data={};
+
+ document.querySelectorAll("[data-save]").forEach(el=>{
+  /*
+    Відновлюємо початкові значення HTML.
+    Тема дослідження повертається до стандартного тексту,
+    а список ШІ — до першого пункту «Обери сервіс».
+  */
+  el.value=el.defaultValue;
+  data[el.dataset.save]=el.value;
+ });
+
+ save();
+ updatePrompt();
+ updateProgress();
+ showStep(0);
 }
+
 load();
 </script>
 </body>
