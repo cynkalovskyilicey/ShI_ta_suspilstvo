@@ -799,12 +799,15 @@ const STORAGE_KEY = "safe_ai_world_lesson_v2";
 
 function getData(){
   const result={};
+
   document.querySelectorAll("[data-field]").forEach(el=>{
     result[el.dataset.field]=el.value;
   });
+
   document.querySelectorAll("[data-check]").forEach(el=>{
     result[el.dataset.check]=el.checked;
   });
+
   return result;
 }
 
@@ -815,19 +818,27 @@ function saveData(){
   }catch(e){
     document.getElementById("saveStatus").textContent="Не вдалося зберегти дані браузера";
   }
+
   updateProgress();
 }
 
 function loadData(){
   try{
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+
     document.querySelectorAll("[data-field]").forEach(el=>{
-      if(saved[el.dataset.field]!==undefined) el.value=saved[el.dataset.field];
+      if(saved[el.dataset.field]!==undefined){
+        el.value=saved[el.dataset.field];
+      }
     });
+
     document.querySelectorAll("[data-check]").forEach(el=>{
-      if(saved[el.dataset.check]!==undefined) el.checked=saved[el.dataset.check];
+      if(saved[el.dataset.check]!==undefined){
+        el.checked=saved[el.dataset.check];
+      }
     });
   }catch(e){}
+
   updateProgress();
 }
 
@@ -836,19 +847,94 @@ document.querySelectorAll("[data-field],[data-check]").forEach(el=>{
   el.addEventListener("change",saveData);
 });
 
+/* =====================================================
+   ВИПРАВЛЕНИЙ ПІДРАХУНОК ПРОГРЕСУ
+
+   1. Ураховуються лише обов'язкові поля.
+   2. Необов'язкові промпти й анімація не враховуються.
+   3. Шість прапорців сфер застосування ШІ рахуються
+      як один змістовий блок.
+===================================================== */
+
 function updateProgress(){
-  const fields=[...document.querySelectorAll("[data-field]")];
-  const checks=[...document.querySelectorAll("[data-check]")];
-  const total=fields.length+checks.length;
-  const done=fields.filter(x=>x.value.trim()!=="").length+
-    checks.filter(x=>x.checked).length;
-  const percent=total?Math.round(done/total*100):0;
+
+  const requiredFields = [
+    // Етап 1
+    "student",
+    "class",
+    "initial",
+    "expectations",
+
+    // Етап 2
+    "useful",
+    "humanSkills",
+    "weekChallenge",
+
+    // Етап 3
+    "decision1",
+    "decision2",
+    "decision3",
+    "decision4",
+    "decision5",
+    "decisionExplain",
+
+    // Етап 4
+    "dilemma1",
+    "dilemma2",
+    "dilemma3",
+    "dilemmaConclusion",
+
+    // Етап 5
+    "rule1",
+    "rule2",
+    "rule3",
+    "rule4",
+    "rule5",
+    "mainRule",
+
+    // Етап 6
+    "futurePositive",
+    "futureRisk",
+    "futureConditions",
+    "futureHuman",
+
+    // Етап 7
+    "posterTitle",
+    "posterIdea",
+    "leonardoPrompt",
+    "posterLink",
+    "posterReflection",
+    "visualExplanation",
+
+    // Етап 8
+    "speechPlan",
+    "speechLink",
+    "finalReflection"
+  ];
+
+  const completedFields = requiredFields.filter(key=>{
+    const field=document.querySelector(`[data-field="${key}"]`);
+    return field && field.value.trim()!=="";
+  }).length;
+
+  // Усі позначки сфер застосування — один блок
+  const sphereCompleted = [
+    ...document.querySelectorAll("[data-check]")
+  ].some(check=>check.checked) ? 1 : 0;
+
+  const total = requiredFields.length + 1;
+  const done = completedFields + sphereCompleted;
+
+  const percent = Math.round(done / total * 100);
+
   document.getElementById("progressBar").style.width=percent+"%";
-  document.getElementById("progressText").textContent=percent+"% заповнено";
+  document.getElementById("progressText").textContent=
+    percent+"% виконано";
 }
 
 function copyExample(id){
   const text=document.getElementById(id).innerText;
+
   navigator.clipboard.writeText(text).then(()=>{
     alert("Приклад промпту скопійовано!");
   }).catch(()=>{
@@ -867,12 +953,16 @@ function linkLine(data,key){
 
 function generateReport(){
   saveData();
+
   const d=getData();
 
   const spheres=[
-    ["Освіта", "sphere1"],["Медицина","sphere2"],
-    ["Транспорт","sphere3"],["Наука","sphere4"],
-    ["Творчість","sphere5"],["Побут","sphere6"]
+    ["Освіта", "sphere1"],
+    ["Медицина","sphere2"],
+    ["Транспорт","sphere3"],
+    ["Наука","sphere4"],
+    ["Творчість","sphere5"],
+    ["Побут","sphere6"]
   ].filter(x=>d[x[1]]).map(x=>x[0]).join(", ")||"Не обрано";
 
   const sections=[
@@ -1032,7 +1122,9 @@ ${val(d,"finalReflection")}
 
 function copyReport(){
   generateReport();
+
   const text=document.getElementById("reportText").innerText;
+
   navigator.clipboard.writeText(text).then(()=>{
     alert("Звіт скопійовано!");
   }).catch(()=>{
@@ -1042,13 +1134,16 @@ function copyReport(){
 
 function downloadTXT(){
   generateReport();
+
   const text=document.getElementById("reportText").innerText;
   const blob=new Blob(["\uFEFF"+text],{type:"text/plain;charset=utf-8"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
+
   a.href=url;
   a.download="Bezpechnyi_svit_SHI_zvit.txt";
   a.click();
+
   URL.revokeObjectURL(url);
 }
 
