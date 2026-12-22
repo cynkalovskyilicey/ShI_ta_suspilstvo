@@ -5,104 +5,401 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Практикум | ШІ та суспільство</title>
+
 <style>
 :root {
-    --bg:#071225;--card:#102543;--border:#29476b;
-    --blue:#3b82f6;--cyan:#38bdf8;--text:#e7f0ff;
-    --muted:#a7b9d2;--green:#4ade80;--red:#fb7185;
+    --bg:#071225;
+    --card:#102543;
+    --border:#29476b;
+    --blue:#3b82f6;
+    --cyan:#38bdf8;
+    --text:#e7f0ff;
+    --muted:#a7b9d2;
+    --green:#4ade80;
+    --red:#fb7185;
 }
+
 *{box-sizing:border-box}
+
 body{
-    margin:0;font-family:"Segoe UI",Arial,sans-serif;
-    background:radial-gradient(circle at 15% 10%,#12315a,transparent 35%),var(--bg);
-    color:var(--text);line-height:1.55;
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:
+        radial-gradient(circle at 15% 10%,#12315a,transparent 35%),
+        var(--bg);
+    color:var(--text);
+    line-height:1.55;
 }
-.container{width:min(1000px,93%);margin:auto}
-header{padding:17px 0;background:#050f1f;border-bottom:1px solid var(--border)}
-header .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.container{
+    width:min(1000px,93%);
+    margin:auto;
+}
+
+header{
+    padding:17px 0;
+    background:#050f1f;
+    border-bottom:1px solid var(--border);
+}
+
+header .container{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
 header strong{font-size:18px}
-header a{color:var(--cyan);text-decoration:none}
-.hero{text-align:center;padding:42px 0 25px}
-.hero h1{font-size:clamp(28px,5vw,43px);margin:10px 0}
+
+header a{
+    color:var(--cyan);
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
+header a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+    outline:3px solid var(--cyan);
+    outline-offset:3px;
+}
+
+.hero{
+    text-align:center;
+    padding:42px 0 25px;
+}
+
+.hero h1{
+    font-size:clamp(28px,5vw,43px);
+    margin:10px 0;
+}
+
 .hero p{color:var(--muted)}
+
 .card{
-    background:rgba(16,37,67,.94);border:1px solid var(--border);
-    border-radius:14px;padding:22px;margin:20px 0;
+    background:rgba(16,37,67,.94);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:22px;
+    margin:20px 0;
 }
+
 h2{margin:0 0 8px}
-.muted{color:var(--muted);font-size:14px}
-.student-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-input[type=text],textarea,select{
-    width:100%;padding:11px;background:#071a32;color:white;
-    border:1px solid #45617f;border-radius:8px;font:inherit;
+
+.muted{
+    color:var(--muted);
+    font-size:14px;
 }
-textarea{min-height:90px;resize:vertical}
-label.field{display:block;font-size:13px;color:var(--muted)}
-label.field input,label.field select{margin-top:5px}
+
+.student-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+input[type=text],
+textarea,
+select{
+    width:100%;
+    padding:11px;
+    background:#071a32;
+    color:white;
+    border:1px solid #45617f;
+    border-radius:8px;
+    font:inherit;
+}
+
+textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+label.field{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+}
+
+label.field input,
+label.field select{
+    margin-top:5px;
+}
+
 .task{
-    background:rgba(5,18,38,.55);border:1px solid var(--border);
-    border-radius:12px;padding:18px;margin:15px 0;
+    background:rgba(5,18,38,.55);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    margin:15px 0;
 }
-.task h3{margin:0 0 8px;color:#c6e6ff;font-size:17px}
+
+.task h3{
+    margin:0 0 8px;
+    color:#c6e6ff;
+    font-size:17px;
+}
+
 .task p{margin:7px 0 12px}
-.task-number{color:var(--cyan);font-weight:bold;font-size:12px;letter-spacing:1px}
-.options{display:grid;gap:8px;margin:12px 0}
+
+.task-number{
+    color:var(--cyan);
+    font-weight:bold;
+    font-size:12px;
+    letter-spacing:1px;
+}
+
+.options{
+    display:grid;
+    gap:8px;
+    margin:12px 0;
+}
+
 .option{
-    display:flex;gap:9px;align-items:flex-start;padding:10px;
-    background:#102542;border:1px solid #29476b;border-radius:8px;
+    display:flex;
+    gap:9px;
+    align-items:flex-start;
+    padding:10px;
+    background:#102542;
+    border:1px solid #29476b;
+    border-radius:8px;
     cursor:pointer;
 }
+
 .option:hover{border-color:var(--cyan)}
-.option input{margin-top:5px;accent-color:var(--blue)}
-.option:has(input:disabled){cursor:default;opacity:.75}
-.order-select:disabled{opacity:.7;cursor:not-allowed}
+
+.option input{
+    margin-top:5px;
+    accent-color:var(--blue);
+}
+
+.option:has(input:disabled){
+    cursor:default;
+    opacity:.75;
+}
+
+.order-select:disabled{
+    opacity:.7;
+    cursor:not-allowed;
+}
+
 .btn{
-    border:0;border-radius:8px;padding:10px 17px;
+    border:0;
+    border-radius:8px;
+    padding:10px 17px;
     background:linear-gradient(135deg,#2563eb,#0891b2);
-    color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin:5px 5px 5px 0;
 }
+
 .btn.secondary{background:#29476b}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.feedback{display:none;margin-top:12px;padding:12px;border-radius:8px}
-.feedback.good{display:block;background:#123b31;color:#bbf7d0;border:1px solid #267653}
-.feedback.bad{display:block;background:#421d2b;color:#fecdd3;border:1px solid #8e344d}
-.feedback.neutral{display:block;background:#172f50;color:#dbeafe;border:1px solid #355b87}
-.progress-wrap{height:9px;background:#1c3454;border-radius:20px;overflow:hidden;margin:15px 0}
-.progress{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:.3s}
-.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#17365a;color:#8edcff;font-size:12px}
-.result{font-size:19px;font-weight:bold;color:var(--cyan)}
-.snowflake{
-    position:fixed;top:-20px;color:#d9f3ff;pointer-events:none;
-    z-index:1000;animation:fall linear forwards;opacity:.75;
+
+.btn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
 }
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
+
+.feedback{
+    display:none;
+    margin-top:12px;
+    padding:12px;
+    border-radius:8px;
+}
+
+.feedback.good{
+    display:block;
+    background:#123b31;
+    color:#bbf7d0;
+    border:1px solid #267653;
+}
+
+.feedback.bad{
+    display:block;
+    background:#421d2b;
+    color:#fecdd3;
+    border:1px solid #8e344d;
+}
+
+.feedback.neutral{
+    display:block;
+    background:#172f50;
+    color:#dbeafe;
+    border:1px solid #355b87;
+}
+
+.progress-wrap{
+    height:9px;
+    background:#1c3454;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#2563eb,#38bdf8);
+    transition:width .3s;
+}
+
+.tag{
+    display:inline-block;
+    padding:4px 9px;
+    border-radius:20px;
+    background:#17365a;
+    color:#8edcff;
+    font-size:12px;
+}
+
+.result{
+    font-size:19px;
+    font-weight:bold;
+    color:var(--cyan);
+}
+
+.snowflake{
+    position:fixed;
+    top:-20px;
+    color:#d9f3ff;
+    pointer-events:none;
+    z-index:1000;
+    animation:fall linear forwards;
+    opacity:.75;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:.1;
+    }
+}
 
 .registration-submit{
-    margin-top:17px;padding:12px 20px;width:100%;
-    border:0;border-radius:8px;
+    margin-top:17px;
+    padding:12px 20px;
+    width:100%;
+    border:0;
+    border-radius:8px;
     background:linear-gradient(135deg,#2563eb,#0891b2);
-    color:white;font-weight:bold;font-size:15px;cursor:pointer;
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
 }
+
 body:not(.started) #practiceCard,
-body:not(.started) #summaryCard{display:none}
-body.started #registrationCard{display:none}
+body:not(.started) #summaryCard{
+    display:none;
+}
+
+body.started #registrationCard{
+    display:none;
+}
 
 @media(max-width:650px){
     .student-grid{grid-template-columns:1fr}
     .card{padding:15px}
 }
+
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        scroll-behavior:auto!important;
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+    }
+}
+
+/* ДРУК ЛИШЕ ПІДСУМКОВОГО РЕЗУЛЬТАТУ */
+@media print{
+    @page{
+        size:A4;
+        margin:18mm;
+    }
+
+    body{
+        background:white!important;
+        color:#111!important;
+    }
+
+    body *{
+        visibility:hidden!important;
+    }
+
+    #summaryCard,
+    #summaryCard *{
+        visibility:visible!important;
+    }
+
+    #summaryCard{
+        position:absolute!important;
+        left:0!important;
+        top:0!important;
+        width:100%!important;
+        margin:0!important;
+        padding:0!important;
+        background:white!important;
+        color:#111!important;
+        border:0!important;
+        box-shadow:none!important;
+    }
+
+    #summaryCard > p,
+    #summaryCard > button,
+    #finalResult button{
+        display:none!important;
+    }
+
+    #summaryCard h2{
+        color:#111!important;
+        font-size:22pt;
+        margin-bottom:20px;
+    }
+
+    #finalResult{
+        display:block!important;
+        background:white!important;
+        color:#111!important;
+        border:1px solid #999!important;
+        padding:20px!important;
+        margin:0!important;
+    }
+
+    #finalResult .result{
+        color:#111!important;
+        font-size:20pt;
+    }
+
+    #finalResult p{
+        color:#111!important;
+        font-size:12pt;
+    }
+
+    .snowflake,
+    header,
+    .hero{
+        display:none!important;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="container">
     <strong>ШІ та суспільство</strong>
-    <a href="https://ai-mnp.fractal.partners/" target="_blank">Електронний посібник ↗</a>
+    <a href="https://ai-mnp.fractal.partners/" target="_blank" rel="noopener noreferrer">
+        Електронний посібник ↗
+    </a>
 </div>
 </header>
 
 <main class="container">
+
 <section class="hero">
     <span class="tag">ІНТЕРАКТИВНИЙ ПРАКТИКУМ · 24 ЗАВДАННЯ</span>
     <h1>Штучний інтелект у нашому житті</h1>
@@ -111,24 +408,35 @@ body.started #registrationCard{display:none}
 
 <section class="card" id="registrationCard">
     <h2>Дані учня</h2>
-    <p class="muted">Заповни перед початком роботи. Це демонстраційні поля — дані нікуди не надсилаються.</p>
+    <p class="muted">
+        Заповни перед початком роботи. Це демонстраційні поля — дані нікуди не надсилаються.
+    </p>
 
     <form id="studentForm" onsubmit="startLab(event)">
         <div class="student-grid">
-            <label class="field">Прізвище
-                <input type="text" id="surname" placeholder="Прізвище" required maxlength="60">
+
+            <label class="field">
+                Прізвище
+                <input type="text" id="surname"
+                       placeholder="Прізвище"
+                       required maxlength="60">
             </label>
 
-            <label class="field">Ім'я
-                <input type="text" id="firstname" placeholder="Ім'я" required maxlength="60">
+            <label class="field">
+                Ім'я
+                <input type="text" id="firstname"
+                       placeholder="Ім'я"
+                       required maxlength="60">
             </label>
 
-            <label class="field">Клас
+            <label class="field">
+                Клас
                 <select id="className" required>
                     <option value="">Оберіть клас</option>
                     <option value="10-Т/П">10-Т/П</option>
                 </select>
             </label>
+
         </div>
 
         <button class="registration-submit" type="submit">
@@ -139,6 +447,7 @@ body.started #registrationCard{display:none}
 
 <section class="card" id="practiceCard">
     <h2>Виконання практикуму</h2>
+
     <p class="muted">
         Увага! Кожне завдання можна перевірити лише один раз.
         Перед натисканням кнопки уважно перевір свій вибір.
@@ -157,21 +466,35 @@ body.started #registrationCard{display:none}
 
 <section class="card" id="summaryCard">
     <h2>Підсумок роботи</h2>
-    <p class="muted">Коли перевіриш усі завдання, натисни кнопку нижче, щоб побачити підсумок.</p>
 
-    <button class="btn" onclick="finishWork()">Завершити практикум</button>
-    <button class="btn secondary" onclick="resetWork()">Почати спочатку</button>
+    <p class="muted">
+        Коли перевіриш усі завдання, натисни кнопку нижче, щоб побачити підсумок.
+    </p>
 
-    <div id="finalResult" class="feedback"></div>
+    <button class="btn" onclick="finishWork()">
+        Завершити практикум
+    </button>
+
+    <button class="btn secondary" onclick="resetWork()">
+        Почати спочатку
+    </button>
+
+    <div id="finalResult" class="feedback" aria-live="polite"></div>
 </section>
 
 </main>
 
 <script>
+"use strict";
+
 const MAX_POINTS = 24;
 
 let student = null;
 let attemptFinished = false;
+
+let attempted = new Set();
+let points = 0;
+let answers = {};
 
 
 /* =====================================================
@@ -228,7 +551,13 @@ explain:"Аналіз медичних зображень є одним із п�
 type:"multi",
 title:"Визнач сигнали для алгоритму",
 text:"Користувач взаємодіє з відеоплатформою. Познач усі дії, які можуть допомогти алгоритму зрозуміти його інтереси.",
-options:["Перегляд відео до кінця","Пошук певної теми","Поширення відео друзям","Колір чохла смартфона","Пропуск відео"],
+options:[
+"Перегляд відео до кінця",
+"Пошук певної теми",
+"Поширення відео друзям",
+"Колір чохла смартфона",
+"Пропуск відео"
+],
 correct:[0,1,2,4],
 explain:"Перегляди, пошук, поширення та пропуски можуть бути сигналами для системи рекомендацій."
 },
@@ -237,7 +566,13 @@ explain:"Перегляди, пошук, поширення та пропуск�
 type:"remove",
 title:"Прибери зайві дані",
 text:"Алгоритм має визначити, які відео про спорт можуть зацікавити користувача. Познач дані, які НЕ допомагають визначити його інтереси в цій ситуації.",
-options:["Користувач переглянув 5 футбольних відео","Користувач підписався на спортивний канал","Користувач поставив вподобання спортивному відео","Колір шпалер у кімнаті користувача","Модель його шкільного рюкзака"],
+options:[
+"Користувач переглянув 5 футбольних відео",
+"Користувач підписався на спортивний канал",
+"Користувач поставив вподобання спортивному відео",
+"Колір шпалер у кімнаті користувача",
+"Модель його шкільного рюкзака"
+],
 correct:[3,4],
 explain:"Колір шпалер і модель рюкзака не стосуються перегляду спортивного контенту."
 },
@@ -246,7 +581,13 @@ explain:"Колір шпалер і модель рюкзака не стосу�
 type:"build",
 title:"Доповни промпт",
 text:"Потрібно попросити ШІ проаналізувати рекомендації відеоплатформи. Познач елементи, яких бракує для якісного запиту.",
-options:["Роль або завдання: проаналізуй рекомендації","Контекст: користувач переглядав футбол і гумор","Дані: перегляди, пошуки та вподобання","Вимога: поясни, чому з'являються такі рекомендації","Додай випадковий жарт про погоду"],
+options:[
+"Роль або завдання: проаналізуй рекомендації",
+"Контекст: користувач переглядав футбол і гумор",
+"Дані: перегляди, пошуки та вподобання",
+"Вимога: поясни, чому з'являються такі рекомендації",
+"Додай випадковий жарт про погоду"
+],
 correct:[0,1,2,3],
 explain:"Якісний запит має містити зрозуміле завдання, контекст, дані та очікуваний результат."
 },
@@ -299,7 +640,11 @@ explain:"Цифровий слід утворюється внаслідок д�
 type:"single",
 title:"Зроби висновок за даними",
 text:"Користувач часто переглядає відео про футбол і підписаний на спортивні канали. Яку тематику алгоритм може пропонувати частіше?",
-options:["Спортивні відео","Рецепти десертів","Відео про садівництво"],
+options:[
+"Спортивні відео",
+"Рецепти десертів",
+"Відео про садівництво"
+],
 correct:0,
 explain:"Алгоритм може припустити, що спортивний контент цікавий користувачу."
 },
@@ -446,7 +791,7 @@ explain:"Важливо надати фактичні дані, поставит
 
 {
 type:"multi",
-title:"Напиши власний промпт",
+title:"Визнач складові якісного промпту",
 text:"Уяви, що потрібно з'ясувати, чому відеоплатформа рекомендує певні ролики. Які складові потрібно включити до якісного промпту?",
 options:[
 "Чітко сформулювати завдання для ШІ",
@@ -493,17 +838,12 @@ explain:"Алгоритми аналізують цифровий слід і ф
 
 
 /* =====================================================
-   СТАН РОБОТИ
+   ПЕРЕВІРКА КІЛЬКОСТІ ЗАВДАНЬ
 ===================================================== */
 
-// attempted — завдання, для яких уже використано єдину спробу
-let attempted = new Set();
-
-// points — кількість правильних відповідей
-let points = 0;
-
-// answers — вибрані відповіді учня
-let answers = {};
+if(tasks.length!==MAX_POINTS){
+    console.error("Кількість завдань не відповідає максимальній кількості балів.");
+}
 
 
 /* =====================================================
@@ -514,21 +854,25 @@ function startLab(event){
     event.preventDefault();
 
     const form=document.getElementById("studentForm");
+
     if(!form.reportValidity())return;
 
-    student={
-        surname:document.getElementById("surname").value.trim(),
-        firstName:document.getElementById("firstname").value.trim(),
-        studentClass:document.getElementById("className").value
-    };
+    const surname=document.getElementById("surname").value.trim();
+    const firstName=document.getElementById("firstname").value.trim();
+    const studentClass=document.getElementById("className").value;
 
-    if(!student.surname||!student.firstName||!student.studentClass){
+    if(!surname||!firstName||!studentClass){
         alert("Заповни, будь ласка, усі поля.");
         return;
     }
 
-    attemptFinished=false;
+    student={
+        surname:surname,
+        firstName:firstName,
+        studentClass:studentClass
+    };
 
+    attemptFinished=false;
     attempted=new Set();
     points=0;
     answers={};
@@ -537,8 +881,15 @@ function startLab(event){
 
     renderTasks();
     updateProgress();
-    document.getElementById("practiceCard").scrollIntoView({behavior:"smooth"});
+
+    document.getElementById("finalResult").className="feedback";
+    document.getElementById("finalResult").textContent="";
+
+    document.getElementById("practiceCard").scrollIntoView({
+        behavior:"smooth"
+    });
 }
+
 
 /* =====================================================
    ВІДОБРАЖЕННЯ ЗАВДАНЬ
@@ -549,57 +900,104 @@ function renderTasks(){
     root.innerHTML="";
 
     tasks.forEach((t,i)=>{
+
         const isLocked=attempted.has(i);
 
-        let html=`<div class="task" id="task${i}">
-            <div class="task-number">ЗАВДАННЯ ${i+1} ІЗ 24</div>
-            <h3>${t.title}</h3>
-            <p>${t.text}</p>`;
+        let html=`
+        <div class="task" id="task${i}">
+            <div class="task-number">
+                ЗАВДАННЯ ${i+1} ІЗ ${tasks.length}
+            </div>
 
-        if(t.type==="single" || t.type==="multi" || t.type==="remove" || t.type==="build"){
+            <h3>${t.title}</h3>
+            <p>${t.text}</p>
+        `;
+
+        if(
+            t.type==="single"||
+            t.type==="multi"||
+            t.type==="remove"||
+            t.type==="build"
+        ){
+
             html+=`<div class="options">`;
 
             t.options.forEach((o,j)=>{
-                const checked=answers[i]?.includes(j)?"checked":"";
-                const inputType=t.type==="single"?"radio":"checkbox";
 
-                html+=`<label class="option">
-                    <input type="${inputType}" name="task${i}" value="${j}" ${checked} ${isLocked?"disabled":""}>
+                const checked=
+                    answers[i]?.includes(j)?"checked":"";
+
+                const inputType=
+                    t.type==="single"?"radio":"checkbox";
+
+                html+=`
+                <label class="option">
+                    <input
+                        type="${inputType}"
+                        name="task${i}"
+                        value="${j}"
+                        ${checked}
+                        ${isLocked?"disabled":""}
+                    >
                     <span>${o}</span>
-                </label>`;
+                </label>
+                `;
             });
 
             html+=`</div>`;
         }
 
         if(t.type==="order"){
+
             html+=`<div class="options">`;
 
             t.items.forEach((item,j)=>{
+
                 const selected=answers[i]?.[j]||"";
 
-                html+=`<label class="field">${item}
-                    <select class="order-select" data-index="${j}" ${isLocked?"disabled":""}>
+                html+=`
+                <label class="field">
+                    ${item}
+
+                    <select
+                        class="order-select"
+                        data-index="${j}"
+                        ${isLocked?"disabled":""}
+                    >
                         <option value="">Обери порядок</option>
+
                         ${t.items.map((_,n)=>
-                            `<option value="${n+1}" ${Number(selected)===n+1?"selected":""}>${n+1}</option>`
+                            `<option value="${n+1}"
+                                ${Number(selected)===n+1?"selected":""}>
+                                ${n+1}
+                            </option>`
                         ).join("")}
                     </select>
-                </label>`;
+                </label>
+                `;
             });
 
             html+=`</div>`;
         }
 
-        html+=`<button class="btn check-button"
-                    onclick="checkTask(${i})"
-                    ${isLocked?"disabled":""}>
-                    ${isLocked?"Перевірено":"Перевірити"}
-                </button>
-            <div class="feedback" id="feedback${i}"></div>
-        </div>`;
+        html+=`
+            <button
+                class="btn check-button"
+                onclick="checkTask(${i})"
+                ${isLocked?"disabled":""}
+            >
+                ${isLocked?"Перевірено":"Перевірити"}
+            </button>
 
-        root.innerHTML+=html;
+            <div
+                class="feedback"
+                id="feedback${i}"
+                aria-live="polite"
+            ></div>
+        </div>
+        `;
+
+        root.insertAdjacentHTML("beforeend",html);
     });
 }
 
@@ -609,12 +1007,21 @@ function renderTasks(){
 ===================================================== */
 
 function getSelected(i){
-    return [...document.querySelectorAll(`input[name="task${i}"]:checked`)]
-        .map(x=>Number(x.value)).sort((a,b)=>a-b);
+
+    return [
+        ...document.querySelectorAll(
+            `input[name="task${i}"]:checked`
+        )
+    ]
+    .map(x=>Number(x.value))
+    .sort((a,b)=>a-b);
 }
 
+
 function sameArray(a,b){
-    return a.length===b.length && a.every((v,i)=>v===b[i]);
+
+    return a.length===b.length &&
+        a.every((v,i)=>v===b[i]);
 }
 
 
@@ -623,6 +1030,7 @@ function sameArray(a,b){
 ===================================================== */
 
 function lockTask(i){
+
     const taskElement=document.getElementById("task"+i);
 
     taskElement.querySelectorAll("input, select").forEach(element=>{
@@ -643,9 +1051,9 @@ function lockTask(i){
 ===================================================== */
 
 function checkTask(i){
+
     if(!student||attemptFinished)return;
 
-    // Якщо спробу вже використано — повторна перевірка заборонена
     if(attempted.has(i))return;
 
     const t=tasks[i];
@@ -654,23 +1062,34 @@ function checkTask(i){
     let correct=false;
     let selected=[];
 
-    if(t.type==="single" || t.type==="multi" ||
-       t.type==="remove" || t.type==="build"){
+    if(
+        t.type==="single"||
+        t.type==="multi"||
+        t.type==="remove"||
+        t.type==="build"
+    ){
 
         selected=getSelected(i);
 
         // Порожня відповідь не витрачає спробу
         if(selected.length===0){
+
             box.className="feedback neutral";
             box.textContent="Спочатку обери відповідь.";
+
             return;
         }
 
         answers[i]=selected;
 
         if(t.type==="single"){
-            correct=selected.length===1 && selected[0]===t.correct;
+
+            correct=
+                selected.length===1&&
+                selected[0]===t.correct;
+
         }else{
+
             correct=sameArray(
                 selected,
                 [...t.correct].sort((a,b)=>a-b)
@@ -679,21 +1098,27 @@ function checkTask(i){
     }
 
     if(t.type==="order"){
+
         const values=[
-            ...document.querySelectorAll(`#task${i} .order-select`)
+            ...document.querySelectorAll(
+                `#task${i} .order-select`
+            )
         ].map(x=>Number(x.value));
 
         // Якщо не всі позиції заповнені — спроба не витрачається
         if(values.some(v=>v===0)){
+
             box.className="feedback neutral";
-            box.textContent="Заповни всі позиції, перш ніж перевіряти відповідь.";
+            box.textContent=
+                "Заповни всі позиції, перш ніж перевіряти відповідь.";
+
             return;
         }
 
         answers[i]=values;
 
         correct=
-            new Set(values).size===values.length &&
+            new Set(values).size===values.length&&
             sameArray(values,t.correct);
     }
 
@@ -702,21 +1127,21 @@ function checkTask(i){
 
     // Нараховуємо бал лише за правильну відповідь
     if(correct){
+
         points++;
 
         box.className="feedback good";
         box.textContent="Правильно! "+t.explain;
+
     }else{
-        // Не показуємо правильну відповідь і підказки
+
         box.className="feedback bad";
-        box.textContent="Відповідь не зараховано. Повторна спроба для цього завдання недоступна.";
+        box.textContent=
+            "Відповідь не зараховано. Повторна спроба для цього завдання недоступна.";
     }
 
-    // Блокуємо всі елементи завдання
     lockTask(i);
-
     updateProgress();
-
 }
 
 
@@ -725,13 +1150,18 @@ function checkTask(i){
 ===================================================== */
 
 function updateProgress(){
+
     const count=attempted.size;
 
+    const percent=Math.round(
+        count/tasks.length*100
+    );
+
     document.getElementById("progress").style.width=
-        (count/tasks.length*100)+"%";
+        percent+"%";
 
     document.getElementById("progressText").textContent=
-        `Перевірено: ${count} із 24 · Правильних відповідей: ${points} із ${MAX_POINTS} балів`;
+        `Перевірено: ${count} із ${tasks.length} · Правильних відповідей: ${points} із ${MAX_POINTS} балів`;
 }
 
 
@@ -740,36 +1170,83 @@ function updateProgress(){
 ===================================================== */
 
 function finishWork(){
+
     const result=document.getElementById("finalResult");
 
     if(!student){
+
         result.className="feedback bad";
         result.textContent="Спочатку зареєструйся.";
+
         return;
     }
 
     if(attempted.size<tasks.length){
+
         result.className="feedback bad";
+
         result.textContent=
-            `Ти перевірив(ла) ${attempted.size} із 24 завдань. Перевір решту завдань.`;
+            `Ти перевірив(ла) ${attempted.size} із ${tasks.length} завдань. Перевір решту завдань.`;
 
         result.scrollIntoView({behavior:"smooth"});
+
         return;
     }
 
     attemptFinished=true;
 
+    /*
+       Формуємо лише статичну HTML-структуру.
+       Дані учня вставляємо через textContent,
+       а не через innerHTML.
+    */
+
     result.className="feedback good";
 
     result.innerHTML=`
         <div class="result">Практикум завершено!</div>
-        <p><b>${student.surname} ${student.firstName}</b>, ${student.studentClass}</p>
-        <p>Перевірено завдань: ${attempted.size} із 24</p>
-        <p>Правильних відповідей: ${points} із 24</p>
-        <p>Результат: ${points} балів із ${MAX_POINTS}</p>
-        <p>Результат сформовано лише на цій сторінці. Дані нікуди не надсилаються.</p>
-        <button class="btn" onclick="window.print()">Зберегти результат / Друк</button>
+
+        <p>
+            <b id="finalStudentName"></b>,
+            <span id="finalStudentClass"></span>
+        </p>
+
+        <p>
+            Перевірено завдань:
+            <strong>${attempted.size} із ${tasks.length}</strong>
+        </p>
+
+        <p>
+            Правильних відповідей:
+            <strong>${points} із ${MAX_POINTS}</strong>
+        </p>
+
+        <p>
+            Результат:
+            <strong>${points} балів із ${MAX_POINTS}</strong>
+        </p>
+
+        <p>
+            Результат сформовано лише на цій сторінці.
+            Дані нікуди не надсилаються.
+        </p>
+
+        <button class="btn" id="printResultButton">
+            Зберегти результат / Друк
+        </button>
     `;
+
+    // Безпечне відображення введених учнем даних
+    document.getElementById("finalStudentName").textContent=
+        student.surname+" "+student.firstName;
+
+    document.getElementById("finalStudentClass").textContent=
+        student.studentClass;
+
+    document.getElementById("printResultButton").addEventListener(
+        "click",
+        ()=>window.print()
+    );
 
     result.scrollIntoView({behavior:"smooth"});
 }
@@ -780,7 +1257,10 @@ function finishWork(){
 ===================================================== */
 
 function resetWork(){
-    if(!confirm("Очистити всі відповіді та почати спочатку?"))return;
+
+    if(!confirm("Очистити всі відповіді та почати спочатку?")){
+        return;
+    }
 
     attempted=new Set();
     points=0;
@@ -791,10 +1271,14 @@ function resetWork(){
     renderTasks();
     updateProgress();
 
-    document.getElementById("finalResult").className="feedback";
-    document.getElementById("finalResult").innerHTML="";
+    const result=document.getElementById("finalResult");
 
-    document.getElementById("practiceCard").scrollIntoView({behavior:"smooth"});
+    result.className="feedback";
+    result.textContent="";
+
+    document.getElementById("practiceCard").scrollIntoView({
+        behavior:"smooth"
+    });
 }
 
 
@@ -810,22 +1294,42 @@ updateProgress();
    СНІЖИНКИ
 ===================================================== */
 
+const reducedMotion=window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let snowInterval=null;
+
 function makeSnow(){
+
+    // Не створюємо сніжинки після завершення практикуму
+    if(attemptFinished)return;
+
     const snow=document.createElement("div");
 
     snow.className="snowflake";
     snow.textContent="❄";
+
     snow.style.left=Math.random()*100+"vw";
     snow.style.fontSize=(10+Math.random()*15)+"px";
     snow.style.animationDuration=(7+Math.random()*9)+"s";
 
     document.body.appendChild(snow);
 
-    setTimeout(()=>snow.remove(),17000);
+    setTimeout(()=>{
+        snow.remove();
+    },17000);
 }
 
-setInterval(makeSnow,450);
+if(!reducedMotion){
+
+    snowInterval=setInterval(makeSnow,450);
+}
+
+// Під час друку сніжинки приховуються через CSS.
+// Після завершення практикуму нові сніжинки більше не створюються.
 
 </script>
+
 </body>
 </html>
