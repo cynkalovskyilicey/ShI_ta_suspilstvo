@@ -27,6 +27,19 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,18,37,.95);backdrop-fi
 .navlinks{display:flex;gap:16px;flex-wrap:wrap}
 .navlinks a{font-size:14px;color:var(--muted)}
 .navlinks a:hover{color:var(--gold)}
+
+/* Постійне повернення до каталогу курсу */
+.home-link{
+flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
+gap:7px;padding:9px 13px;border:1px solid var(--border);
+border-radius:10px;background:#142e50;color:var(--gold);
+font-size:14px;font-weight:800;white-space:nowrap;
+transition:.2s;
+}
+.home-link:hover{
+background:#1b3b60;border-color:var(--gold);
+color:var(--gold);text-decoration:none;transform:translateY(-1px);
+}
 .hero{min-height:550px;display:flex;align-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 10%,rgba(56,189,248,.16),transparent 45%),radial-gradient(ellipse at 80% 80%,rgba(245,196,81,.1),transparent 35%)}
 .hero-content{max-width:850px;margin:auto;padding:75px 0}
 .hero-icon{font-size:65px;margin-bottom:10px;filter:drop-shadow(0 0 20px #f5c45155)}
@@ -114,13 +127,23 @@ footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:v
 .module-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .small-note{font-size:14px;color:var(--muted)}
 footer span{color:var(--cyan)}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}}
+.footer-home{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800}
+.footer-home:hover{color:var(--gold2)}
+@media(max-width:800px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.navlinks{display:none}
+}
 @media(max-width:600px){
-body{font-size:16px}section{padding:45px 0}
+body{font-size:16px}
+section{padding:45px 0}
 .grid,.grid.two,.steps,.gallery-list,.choice-grid{grid-template-columns:1fr}
-.card{padding:18px}.hero-content{padding:60px 0}
+.card{padding:18px}
+.hero-content{padding:60px 0}
 .result-item{align-items:flex-start;flex-direction:column}
 .rubric th,.rubric td{padding:9px 6px;font-size:14px}
+.nav{gap:8px}
+.logo{font-size:14px}
+.home-link{font-size:12px;padding:8px 9px}
 }
 </style>
 </head>
@@ -137,6 +160,7 @@ body{font-size:16px}section{padding:45px 0}
 <a href="#lesson2">Урок 2</a>
 <a href="#passport">Паспорт</a>
 </nav>
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← На головну</a>
 </div>
 </header>
 
@@ -496,7 +520,8 @@ body{font-size:16px}section{padding:45px 0}
 
 <footer>
 Ліцей імені Олександра Цинкаловського<br>
-<span>Навчальний проєкт «Штучний інтелект і суспільство» · 2026</span>
+<span>Навчальний проєкт «Штучний інтелект і суспільство» · 2026</span><br>
+<a class="footer-home" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← Повернутися до головної сторінки курсу</a>
 </footer>
 
 <script>
