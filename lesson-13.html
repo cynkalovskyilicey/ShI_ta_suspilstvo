@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -13,7 +14,7 @@
 --muted:#a9bdd5;--green:#34d399;--red:#fb7185;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.6}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
@@ -48,7 +49,6 @@ background:#1b3b60;border-color:var(--gold);
 color:var(--gold);text-decoration:none;transform:translateY(-1px)
 }
 
-/* Мобільна навігація */
 .nav-toggle{
 display:none;align-items:center;justify-content:center;gap:8px;
 padding:9px 12px;border:1px solid var(--border);
@@ -56,9 +56,12 @@ border-radius:10px;background:#142e50;color:var(--text);
 font-weight:800
 }
 .nav-toggle:hover{border-color:var(--gold);color:var(--gold)}
-.nav-toggle:focus-visible,.home-link:focus-visible,
-a:focus-visible,button:focus-visible{
-outline:3px solid var(--cyan);outline-offset:3px
+
+a:focus-visible,button:focus-visible,
+input:focus-visible,textarea:focus-visible,
+select:focus-visible{
+outline:3px solid var(--cyan);
+outline-offset:3px
 }
 
 .hero{
@@ -89,7 +92,7 @@ color:white;font-weight:800;transition:.2s
 .btn.secondary{background:#1b3657;border:1px solid var(--border);color:var(--text)}
 .btn.danger{background:#7f263c;color:white}
 .btn.small{padding:8px 13px;font-size:14px}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
 
 section{padding:65px 0;scroll-margin-top:85px}
 .section-head{text-align:center;margin-bottom:34px}
@@ -116,6 +119,8 @@ padding:15px 18px;border-radius:0 12px 12px 0;
 color:var(--muted);margin:20px 0
 }
 .note strong{color:var(--gold)}
+.note.warning{border-left-color:var(--red);background:#fb718512}
+.note.warning strong{color:#fda4af}
 .panel{background:#0c1d35;border:1px solid var(--border);border-radius:20px;padding:24px;margin:20px 0}
 
 label{display:block;font-weight:700;margin:12px 0 7px}
@@ -180,7 +185,7 @@ color:var(--gold);font-weight:900;font-size:20px
 
 .checklist{display:grid;gap:10px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:12px;background:#142c49;border-radius:11px}
-.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--gold)}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--gold);flex:0 0 20px}
 .check span{flex:1}
 
 .tool-link{
@@ -220,7 +225,6 @@ max-width:90%;text-align:center
 .footer-home{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800}
 .footer-home:hover{color:var(--gold2)}
 
-/* Друк: показуємо лише актуальні результати жеребкування */
 @media print{
 body{background:white!important;color:black!important}
 body *{visibility:hidden!important}
@@ -241,7 +245,6 @@ border:1px solid #999!important;break-inside:avoid
 #drawResults .actions,#drawResults .note{display:none!important}
 }
 
-/* Планшети */
 @media(max-width:800px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .nav{padding:9px 0}
@@ -256,7 +259,6 @@ padding:8px 0 12px;border-top:1px solid var(--border)
 .home-link{margin-left:auto}
 }
 
-/* Телефони */
 @media(max-width:600px){
 body{font-size:16px}
 section{padding:45px 0}
@@ -342,7 +344,6 @@ onclick="toggleNavigation()">
 </div>
 </section>
 
-<!-- TEACHER PANEL -->
 <section id="teacher" style="background:#09182c">
 <div class="container">
 <div class="section-head">
@@ -354,6 +355,11 @@ onclick="toggleNavigation()">
 <div class="panel">
 <h3>👩‍🏫 Реєстрація учасників</h3>
 <p class="muted">Введіть імена учнів — кожне з нового рядка. Перевірте список перед жеребкуванням.</p>
+
+<div class="note warning">
+<strong>Увага! Панель не захищена паролем.</strong>
+Ця сторінка є загальнодоступною. Учні, які відкриють цей розділ, зможуть побачити список учасників і результати жеребкування. Проводьте жеребкування лише на пристрої вчителя та не демонструйте цей розділ на загальному екрані. Для справжнього захисту потрібна окрема система авторизації або приватний інструмент.
+</div>
 
 <label for="names">Список учасників</label>
 <textarea id="names" placeholder="Марія&#10;Андрій&#10;Олена&#10;Максим"></textarea>
@@ -369,7 +375,7 @@ onclick="toggleNavigation()">
 <button class="btn secondary" type="button" onclick="clearDraw()">Очистити</button>
 </div>
 
-<div id="drawMessage" class="note hidden" role="status"></div>
+<div id="drawMessage" class="note hidden" role="status" aria-live="polite"></div>
 
 <div id="drawResults" class="hidden">
 <h3 style="margin-top:25px">🔐 Результати жеребкування</h3>
@@ -378,19 +384,18 @@ onclick="toggleNavigation()">
 <div id="resultList" class="result-list"></div>
 
 <div class="actions">
-<button class="btn gold" type="button" id="downloadResultsButton" onclick="downloadResults()">⬇ Завантажити приватний список</button>
-<button class="btn secondary" type="button" id="printResultsButton" onclick="printResults()">🖨 Друкувати</button>
+<button class="btn gold" type="button" id="downloadResultsButton" onclick="downloadResults()" disabled>⬇ Завантажити приватний список</button>
+<button class="btn secondary" type="button" id="printResultsButton" onclick="printResults()" disabled>🖨 Друкувати</button>
 </div>
 
 <div class="note"><strong>Після жеребкування:</strong> збережіть файл у приватному місці. Надішліть кожному учню тільки його власне призначення. Не завантажуйте загальний список у відкритий доступ.</div>
 </div>
 </div>
 
-<div class="note"><strong>Технічна примітка:</strong> сторінка не має системи входу чи серверної бази. Це локальний інструмент для вчителя, а не захищений кабінет. Не залишайте панель із результатами відкритою для учнів.</div>
+<div class="note"><strong>Технічна примітка:</strong> сторінка не має системи входу чи серверної бази. Результати зберігаються лише в оперативній пам'яті відкритої сторінки. Після перезавантаження сторінки їх потрібно створити повторно. Не використовуйте цю панель як захищений кабінет.</div>
 </div>
 </section>
 
-<!-- MISSION -->
 <section id="mission">
 <div class="container">
 <div class="section-head">
@@ -422,7 +427,6 @@ onclick="toggleNavigation()">
 </div>
 </section>
 
-<!-- PROGRESS -->
 <section id="progressSection" style="padding-top:0">
 <div class="container">
 <div class="panel">
@@ -439,7 +443,6 @@ onclick="toggleNavigation()">
 </div>
 </section>
 
-<!-- LESSON 1 -->
 <section id="lesson1" style="background:#09182c">
 <div class="container">
 
@@ -496,10 +499,10 @@ onclick="toggleNavigation()">
 <textarea id="sources" data-progress placeholder="Посилання на сайти, дослідження, статті..."></textarea>
 
 <p class="small-note">Корисні ресурси:</p>
-<a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT ↗</a>
-<a class="tool-link" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini ↗</a>
-<a class="tool-link" href="https://www.weforum.org/reports/" target="_blank" rel="noopener">World Economic Forum ↗</a>
-<a class="tool-link" href="https://www.onetonline.org/" target="_blank" rel="noopener">O*NET ↗</a>
+<a class="tool-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>
+<a class="tool-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini ↗</a>
+<a class="tool-link" href="https://www.weforum.org/reports/" target="_blank" rel="noopener noreferrer">World Economic Forum ↗</a>
+<a class="tool-link" href="https://www.onetonline.org/" target="_blank" rel="noopener noreferrer">O*NET ↗</a>
 </div>
 
 <div class="panel" id="humanAI">
@@ -561,7 +564,6 @@ onclick="toggleNavigation()">
 </div>
 </section>
 
-<!-- LESSON 2 -->
 <section id="lesson2">
 <div class="container">
 
@@ -615,8 +617,8 @@ onclick="toggleNavigation()">
 <p>Створи одну цифрову листівку або мініпостер. Дизайн, кольори та оформлення обирай самостійно.</p>
 
 <div class="grid two">
-<div class="card"><div class="card-icon">🎨</div><h3>Canva</h3><p>Створи дизайн із власним зображенням, текстом та елементами оформлення.</p><a href="https://www.canva.com/" target="_blank" rel="noopener">Відкрити Canva ↗</a></div>
-<div class="card"><div class="card-icon">📊</div><h3>Google Презентації</h3><p>Створи одну виразну сторінку-презентацію з усіма складовими подарунка.</p><a href="https://slides.google.com/" target="_blank" rel="noopener">Відкрити Google Презентації ↗</a></div>
+<div class="card"><div class="card-icon">🎨</div><h3>Canva</h3><p>Створи дизайн із власним зображенням, текстом та елементами оформлення.</p><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Відкрити Canva ↗</a></div>
+<div class="card"><div class="card-icon">📊</div><h3>Google Презентації</h3><p>Створи одну виразну сторінку-презентацію з усіма складовими подарунка.</p><a href="https://slides.google.com/" target="_blank" rel="noopener noreferrer">Відкрити Google Презентації ↗</a></div>
 </div>
 
 <h3 style="margin-top:22px">Обов'язковий зміст листівки</h3>
@@ -680,7 +682,6 @@ onclick="toggleNavigation()">
 </div>
 </section>
 
-<!-- PASSPORT -->
 <section id="passport" style="background:#09182c">
 <div class="container">
 
@@ -754,6 +755,7 @@ if(old)old.remove();
 
 const el=document.createElement("div");
 el.className="toast";
+el.setAttribute("role","status");
 el.textContent=message;
 document.body.appendChild(el);
 
@@ -847,13 +849,15 @@ button.textContent="☰ Меню";
 });
 
 // ======================================================
-// TEACHER PANEL — БЕЗПЕЧНЕ ЖЕРЕБКУВАННЯ
+// TEACHER PANEL — АКТУАЛЬНЕ ЖЕРЕБКУВАННЯ
 // ======================================================
 
 let assignments=[];
 let drawnNamesSignature="";
 
 const namesArea=document.getElementById("names");
+const downloadResultsButton=document.getElementById("downloadResultsButton");
+const printResultsButton=document.getElementById("printResultsButton");
 
 function getNames(){
 return namesArea.value
@@ -874,9 +878,15 @@ drawnNamesSignature!==""&&
 drawnNamesSignature===namesSignature();
 }
 
+function setExportAvailability(enabled){
+downloadResultsButton.disabled=!enabled;
+printResultsButton.disabled=!enabled;
+}
+
 function hideDrawResults(){
 document.getElementById("drawResults").classList.add("hidden");
 document.getElementById("resultList").innerHTML="";
+setExportAvailability(false);
 }
 
 function invalidateDraw(message){
@@ -928,7 +938,7 @@ validation.style.color="var(--green)";
 return true;
 }
 
-// Будь-яка зміна списку скасовує попередні призначення.
+// Зміна списку завжди скасовує старі призначення.
 namesArea.addEventListener("input",()=>{
 invalidateDraw(
 "Список учасників змінено. Старе жеребкування скасовано. Проведіть нове жеребкування."
@@ -958,7 +968,6 @@ return;
 }
 
 const names=getNames();
-
 let shuffled=[];
 let attempts=0;
 
@@ -983,7 +992,6 @@ giver,
 receiver:shuffled[i]
 }));
 
-// Фіксуємо саме той список, для якого проведено жеребкування.
 drawnNamesSignature=namesSignature(names);
 
 const resultList=document.getElementById("resultList");
@@ -1007,6 +1015,7 @@ resultList.appendChild(div);
 });
 
 document.getElementById("drawResults").classList.remove("hidden");
+setExportAvailability(true);
 
 const msg=document.getElementById("drawMessage");
 msg.classList.remove("hidden");
@@ -1031,24 +1040,24 @@ document.getElementById("validation").textContent=
 
 document.getElementById("validation").style.color="var(--muted)";
 
-// Повторно оновлюємо лічильник після очищення.
 checkNames();
-
 showToast("Результати жеребкування очищено");
 }
 
 function downloadResults(){
 if(!hasCurrentDraw()){
-showToast("Список змінився або жеребкування відсутнє. Проведіть нове жеребкування.");
 invalidateDraw("Немає актуального жеребкування. Проведіть його повторно.");
+showToast("Спочатку проведіть нове жеребкування.");
 return;
 }
+
+const currentAssignments=[...assignments];
 
 const lines=[
 "SECRET SANTA AI — ПРИВАТНИЙ СПИСОК ПРИЗНАЧЕНЬ",
 "Зберігати конфіденційно. Не публікувати.",
 "",
-...assignments.map(x=>x.giver+" → "+x.receiver)
+...currentAssignments.map(x=>x.giver+" → "+x.receiver)
 ];
 
 downloadFile(
@@ -1060,8 +1069,8 @@ lines.join("\n"),
 
 function printResults(){
 if(!hasCurrentDraw()){
-showToast("Немає актуального жеребкування для друку.");
 invalidateDraw("Немає актуального жеребкування. Проведіть його повторно.");
+showToast("Немає актуального жеребкування для друку.");
 return;
 }
 
@@ -1070,7 +1079,6 @@ window.print();
 
 // ======================================================
 // ТАЄМНА МІСІЯ
-// ЄДИНЕ ДЖЕРЕЛО ІМЕНІ — ПОЛЕ recipient
 // ======================================================
 
 let missionText="";
@@ -1113,11 +1121,8 @@ block:"center"
 updateProgress();
 }
 
-// Якщо учень змінює ім'я після відкриття місії,
-// місія та її текст для копіювання змінюються разом.
 document.getElementById("recipient").addEventListener("input",()=>{
 const recipient=document.getElementById("recipient").value.trim();
-
 const mission=document.getElementById("missionResult");
 
 if(!mission.classList.contains("hidden")){
@@ -1197,7 +1202,6 @@ let answered=0;
 
 sortTasks.forEach((task,i)=>{
 const value=document.getElementById("sort"+i).value;
-
 if(value)answered++;
 if(value===task.answer)correct++;
 });
@@ -1223,8 +1227,6 @@ document.getElementById("sort"+i).value="";
 });
 
 document.getElementById("sortFeedback").classList.add("hidden");
-
-// Лічильник одразу враховує очищені відповіді.
 updateProgress();
 }
 
@@ -1267,6 +1269,11 @@ const el=document.getElementById(id);
 return !!el&&el.value.trim().length>0;
 }
 
+function allChecked(selector){
+const items=[...document.querySelectorAll(selector)];
+return items.length>0&&items.every(el=>el.checked);
+}
+
 function updateProgress(){
 const missionVisible=
 !document.getElementById("missionResult").classList.contains("hidden");
@@ -1278,7 +1285,10 @@ filled("interests")&&
 filled("career1")&&
 filled("career2")&&
 filled("career3")&&
-filled("profession"),
+filled("profession")&&
+filled("careerReason")&&
+filled("choiceReason")&&
+allChecked(".lesson-check"),
 
 filled("duties")&&
 filled("aiTasks")&&
@@ -1296,8 +1306,9 @@ filled("imageTool"),
 
 filled("giftLink")&&
 filled("wish")&&
-document.querySelectorAll(".gift-check:checked").length===7,
+allChecked(".gift-check"),
 
+allChecked(".quality-check")&&
 filled("delivery")&&
 filled("reflection1")&&
 filled("reflection2")&&
@@ -1327,7 +1338,7 @@ document.getElementById("passportStatus").textContent=
 percent===100?"Готово до передачі":"Робота триває";
 }
 
-document.querySelectorAll("[data-progress],.gift-check").forEach(el=>{
+document.querySelectorAll("[data-progress],.gift-check,.lesson-check,.quality-check").forEach(el=>{
 el.addEventListener("input",updateProgress);
 el.addEventListener("change",updateProgress);
 });
@@ -1347,6 +1358,14 @@ function checkedSkills(){
 return skillChecks.filter(x=>x.checked).map(x=>x.value);
 }
 
+function checklistText(selector){
+return [...document.querySelectorAll(selector)].map((el,i)=>{
+const label=el.closest("label");
+const description=label?label.querySelector("span").textContent.trim():"Пункт "+(i+1);
+return (el.checked?"[✓] ":"[ ] ")+description;
+});
+}
+
 function passportText(){
 const recipient=val("recipient")||"Не вказано";
 
@@ -1363,6 +1382,9 @@ return [
 "Чому ці професії: "+val("careerReason"),
 "Остаточний вибір: "+val("profession"),
 "Обґрунтування: "+val("choiceReason"),
+"",
+"ПІДСУМОК ПЕРШОГО УРОКУ",
+...checklistText(".lesson-check"),
 "",
 "ЕТАП 2. ДОСЛІДЖЕННЯ",
 "Чим займається фахівець: "+val("duties"),
@@ -1391,7 +1413,13 @@ return [
 "Посилання на листівку: "+val("giftLink"),
 "Побажання: "+val("wish"),
 "",
-"ЕТАП 7. ПЕРЕДАЧА",
+"ЧЕКЛІСТ ЛИСТІВКИ",
+...checklistText(".gift-check"),
+"",
+"ЕТАП 7. КОНТРОЛЬ ЯКОСТІ",
+...checklistText(".quality-check"),
+"",
+"ЕТАП 8. ПЕРЕДАЧА",
 "Посилання на роботу: "+val("delivery"),
 "",
 "РЕФЛЕКСІЯ",
@@ -1420,22 +1448,15 @@ copyText(passportText());
 }
 
 // ======================================================
-// ЧЕКЛІСТИ
-// ======================================================
-
-document.querySelectorAll(
-".lesson-check,.gift-check,.quality-check"
-).forEach(el=>{
-el.addEventListener("change",updateProgress);
-});
-
-// ======================================================
 // ПОПЕРЕДЖЕННЯ ПЕРЕД ЗАКРИТТЯМ
 // ======================================================
 
 window.addEventListener("beforeunload",function(e){
 const hasData=[...document.querySelectorAll("input,textarea")]
-.some(el=>el.value.trim().length>0);
+.some(el=>{
+if(el.type==="checkbox")return el.checked;
+return el.value.trim().length>0;
+});
 
 if(hasData){
 e.preventDefault();
@@ -1445,6 +1466,7 @@ e.returnValue="";
 
 // Початкове оновлення лічильників
 updateParticipantCount();
+setExportAvailability(false);
 updateProgress();
 
 </script>
