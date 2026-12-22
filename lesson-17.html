@@ -172,7 +172,11 @@ textarea{
   resize:vertical;
 }
 textarea.large{min-height:170px}
-textarea.prompt{min-height:190px;font-family:Consolas,monospace;font-size:14px}
+textarea.prompt{
+  min-height:190px;
+  font-family:Consolas,monospace;
+  font-size:14px;
+}
 .hint{
   background:#0a1c31;
   border-left:3px solid var(--blue);
@@ -206,7 +210,14 @@ button{
   cursor:pointer;
   transition:.2s;
 }
-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button:hover{
+  filter:brightness(1.12);
+  transform:translateY(-1px);
+}
+button:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
 .primary{
   background:linear-gradient(100deg,#2588df,#28bfc6);
   color:white;
@@ -220,6 +231,13 @@ button:hover{filter:brightness(1.12);transform:translateY(-1px)}
   background:#15563f;
   color:#c6ffe5;
   border:1px solid #2c946b;
+}
+.danger{
+  width:100%;
+  margin-top:12px;
+  background:#542b36;
+  color:#ffdadd;
+  border:1px solid #a94e5b;
 }
 .btnrow{
   display:flex;
@@ -276,7 +294,10 @@ button:hover{filter:brightness(1.12);transform:translateY(-1px)}
   padding-top:16px;
   border-top:1px solid var(--line);
 }
-.small{font-size:13px;color:var(--muted)}
+.small{
+  font-size:13px;
+  color:var(--muted);
+}
 footer{
   text-align:center;
   padding:25px;
@@ -292,6 +313,7 @@ footer{
   max-height:400px;
   overflow:auto;
   font-size:13px;
+  overflow-wrap:anywhere;
 }
 .status{
   color:var(--green);
@@ -300,8 +322,15 @@ footer{
 }
 @media(max-width:850px){
   .layout{grid-template-columns:1fr}
-  .sidebar{position:relative;top:0}
-  .nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+  .sidebar{
+    position:relative;
+    top:0;
+  }
+  .nav{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3px;
+  }
 }
 @media(max-width:550px){
   .grid2{grid-template-columns:1fr}
@@ -310,9 +339,15 @@ footer{
   .stage-footer{flex-direction:column}
 }
 @media print{
-  body{background:white!important;color:#111!important}
+  body{
+    background:white!important;
+    color:#111!important;
+  }
   header,.sidebar,.no-print,footer{display:none!important}
-  .container{max-width:none;padding:0}
+  .container{
+    max-width:none;
+    padding:0;
+  }
   .layout{display:block}
   .card{
     background:white!important;
@@ -333,9 +368,18 @@ footer{
     white-space:pre-wrap;
     font-size:11pt;
   }
-  #report .hint{color:#333!important;background:#f2f5f8!important}
-  a{color:#111!important;text-decoration:none!important}
-  @page{size:A4;margin:17mm}
+  #report .hint{
+    color:#333!important;
+    background:#f2f5f8!important;
+  }
+  a{
+    color:#111!important;
+    text-decoration:none!important;
+  }
+  @page{
+    size:A4;
+    margin:17mm;
+  }
 }
 </style>
 </head>
@@ -353,6 +397,7 @@ footer{
 
 <aside class="sidebar no-print">
   <h3>НАВІГАЦІЯ ПРОЄКТУ</h3>
+
   <nav class="nav">
     <a href="#stage1">01 · Паспорт</a>
     <a href="#stage2">02 · Мій світ із ШІ</a>
@@ -364,12 +409,28 @@ footer{
     <a href="#stage8">08 · Відеозвернення</a>
     <a href="#report">Підсумковий звіт</a>
   </nav>
+
   <div class="progress-wrap">
     <strong>Мій прогрес</strong>
-    <div class="progress-line"><div id="progressBar"></div></div>
+    <div class="progress-line">
+      <div id="progressBar"></div>
+    </div>
     <div class="small" id="progressText">0% виконано</div>
   </div>
+
   <p class="small" id="saveStatus">Автозбереження активне</p>
+
+  <button
+    type="button"
+    class="danger"
+    onclick="resetData()"
+  >
+    Очистити мої дані
+  </button>
+
+  <p class="small">
+    Після збереження своєї роботи натисни цю кнопку, щоб видалити відповіді з браузера на шкільному комп'ютері.
+  </p>
 </aside>
 
 <main>
@@ -377,10 +438,12 @@ footer{
 <section class="card" id="intro">
   <h2>Твоя місія</h2>
   <p class="subtitle">Не просто користуватися штучним інтелектом, а визначити, яким має бути майбутнє з ним.</p>
+
   <div class="callout">
     <strong>Головне питання проєкту:</strong>
     <p>Як зробити так, щоб штучний інтелект допомагав людству, але не позбавляв людину відповідальності, свободи вибору та власного мислення?</p>
   </div>
+
   <p>Упродовж роботи ти дослідиш вплив ШІ на суспільство, проаналізуєш складні ситуації, створиш власний кодекс правил, спроєктуєш майбутнє та підготуєш візуальний маніфест.</p>
   <p><strong>Результат:</strong> заповнений звіт, авторський плакат і відеозвернення.</p>
 </section>
@@ -419,12 +482,31 @@ footer{
   <p class="subtitle">Подумай, як штучний інтелект уже змінює повсякденне життя людини.</p>
 
   <label>У яких сферах ШІ може бути корисним?</label>
-  <div class="choice"><input type="checkbox" data-check="sphere1"><label>Освіта та навчання</label></div>
-  <div class="choice"><input type="checkbox" data-check="sphere2"><label>Медицина та здоров'я</label></div>
-  <div class="choice"><input type="checkbox" data-check="sphere3"><label>Транспорт і міська інфраструктура</label></div>
-  <div class="choice"><input type="checkbox" data-check="sphere4"><label>Наука та дослідження</label></div>
-  <div class="choice"><input type="checkbox" data-check="sphere5"><label>Творчість та мистецтво</label></div>
-  <div class="choice"><input type="checkbox" data-check="sphere6"><label>Побут і повсякденні справи</label></div>
+
+  <div class="choice">
+    <input type="checkbox" data-check="sphere1" id="sphere1">
+    <label for="sphere1">Освіта та навчання</label>
+  </div>
+  <div class="choice">
+    <input type="checkbox" data-check="sphere2" id="sphere2">
+    <label for="sphere2">Медицина та здоров'я</label>
+  </div>
+  <div class="choice">
+    <input type="checkbox" data-check="sphere3" id="sphere3">
+    <label for="sphere3">Транспорт і міська інфраструктура</label>
+  </div>
+  <div class="choice">
+    <input type="checkbox" data-check="sphere4" id="sphere4">
+    <label for="sphere4">Наука та дослідження</label>
+  </div>
+  <div class="choice">
+    <input type="checkbox" data-check="sphere5" id="sphere5">
+    <label for="sphere5">Творчість та мистецтво</label>
+  </div>
+  <div class="choice">
+    <input type="checkbox" data-check="sphere6" id="sphere6">
+    <label for="sphere6">Побут і повсякденні справи</label>
+  </div>
 
   <label>Наведи власний приклад корисного застосування ШІ</label>
   <textarea data-field="useful" placeholder="Опиши конкретну ситуацію, у якій ШІ допомагає людині."></textarea>
@@ -436,6 +518,7 @@ footer{
     <strong>Міні-виклик «Тиждень без ШІ»</strong>
     <p>Уяви, що протягом тижня ти не можеш користуватися генеративним ШІ. Що стане складнішим? Що, навпаки, ти зможеш робити самостійно?</p>
   </div>
+
   <label>Мої висновки</label>
   <textarea data-field="weekChallenge" placeholder="Опиши, від яких можливостей довелося б відмовитися і які власні навички стали б у пригоді."></textarea>
 
@@ -579,6 +662,7 @@ footer{
       <label>Яким буде це майбутнє?</label>
       <textarea data-field="futurePositive" placeholder="Опиши світ 2035 року..."></textarea>
     </div>
+
     <div class="rule">
       <strong>Ризикований сценарій</strong>
       <p>Люди надмірно покладаються на алгоритми, втрачають контроль над рішеннями та довіру одне до одного.</p>
@@ -610,6 +694,7 @@ footer{
   </div>
 
   <h3>Крок 1. Сформулюй ідею плаката</h3>
+
   <label>Мій заголовок або гасло</label>
   <input data-field="posterTitle" placeholder="Наприклад: Технології служать людині">
 
@@ -620,6 +705,7 @@ footer{
   <p>Скористайся прикладом промпту. Зміни його відповідно до власної ідеї. Не обов'язково копіювати текст дослівно.</p>
 
   <div class="example-title">ПРИКЛАД ПРОМПТУ ДЛЯ LEONARDO AI</div>
+
   <div class="example" id="leonardoExample">Create a sophisticated futuristic educational poster illustration about a safe and responsible world of artificial intelligence in 2035.
 
 Show a human standing at the center of a modern futuristic city, interacting with a luminous abstract artificial intelligence presence. The human remains the main decision-maker, while AI supports creativity, science, education and everyday life.
@@ -653,6 +739,7 @@ No text, no letters, no logos, no watermark.</div>
   <p>Якщо твій відеосервіс підтримує Image-to-Video, можеш використати готовий плакат або зображення з Leonardo AI як основу для короткої анімації.</p>
 
   <div class="example-title">ПРИКЛАД ПРОМПТУ ДЛЯ АНІМАЦІЇ ЗОБРАЖЕННЯ</div>
+
   <div class="example" id="animationExample">Animate the uploaded image into a cinematic 10–15 second video about a safe future of artificial intelligence.
 
 Keep the original composition, characters, colors and visual identity consistent.
@@ -681,6 +768,7 @@ Do not change the main characters or objects. Do not add new people. No random t
   <input data-field="animationLink" placeholder="Встав посилання, якщо створював анімацію">
 
   <h3>Крок 4. Поясни свій творчий результат</h3>
+
   <label>Чому я обрав саме таке зображення та ідею?</label>
   <textarea data-field="visualExplanation" placeholder="Поясни зв'язок між плакатом і твоїм баченням безпечного світу ШІ."></textarea>
 
@@ -711,6 +799,7 @@ Do not change the main characters or objects. Do not add new people. No random t
   </div>
 
   <h3>План відеозвернення</h3>
+
   <div class="rule">
     <p><strong>1. Де ШІ допомагає?</strong><br>Назви сфери, у яких технології приносять найбільшу користь.</p>
     <p><strong>2. Чому не можна передавати ШІ всю відповідальність?</strong><br>Наведи власний аргумент або приклад.</p>
@@ -719,6 +808,7 @@ Do not change the main characters or objects. Do not add new people. No random t
   </div>
 
   <h3>Приклад промпту для підготовки сценарію</h3>
+
   <div class="example" id="speechExample">Допоможи мені підготувати план відеозвернення на тему «Яким я хочу бачити безпечний світ штучного інтелекту у 2035 році?».
 
 Тривалість відео: 45–90 секунд.
@@ -789,7 +879,8 @@ Do not change the main characters or objects. Do not add new people. No random t
 
 <footer>
   Ліцей імені Олександра Цинкаловського · Штучний інтелект і суспільство
-  <br><a href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html" style="color:#75c9ff">← Повернутися до головної сторінки </a>
+  <br>
+  <a href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html" style="color:#75c9ff">← Повернутися до головної сторінки</a>
 </footer>
 
 <script>
@@ -797,50 +888,127 @@ Do not change the main characters or objects. Do not add new people. No random t
 
 const STORAGE_KEY = "safe_ai_world_lesson_v2";
 
+/* =====================================================
+   ОТРИМАННЯ ДАНИХ
+===================================================== */
+
 function getData(){
-  const result={};
+  const result = {};
 
   document.querySelectorAll("[data-field]").forEach(el=>{
-    result[el.dataset.field]=el.value;
+    result[el.dataset.field] = el.value;
   });
 
   document.querySelectorAll("[data-check]").forEach(el=>{
-    result[el.dataset.check]=el.checked;
+    result[el.dataset.check] = el.checked;
   });
 
   return result;
 }
 
+/* =====================================================
+   АВТОЗБЕРЕЖЕННЯ
+===================================================== */
+
 function saveData(){
   try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(getData()));
-    document.getElementById("saveStatus").textContent="✓ Дані збережено автоматично";
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(getData())
+    );
+
+    document.getElementById("saveStatus").textContent =
+      "✓ Дані збережено автоматично";
   }catch(e){
-    document.getElementById("saveStatus").textContent="Не вдалося зберегти дані браузера";
+    document.getElementById("saveStatus").textContent =
+      "Не вдалося зберегти дані браузера";
   }
 
   updateProgress();
 }
 
+/* =====================================================
+   ВІДНОВЛЕННЯ ЗБЕРЕЖЕНИХ ДАНИХ
+===================================================== */
+
 function loadData(){
   try{
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "{}"
+    );
 
     document.querySelectorAll("[data-field]").forEach(el=>{
-      if(saved[el.dataset.field]!==undefined){
-        el.value=saved[el.dataset.field];
+      if(saved[el.dataset.field] !== undefined){
+        el.value = saved[el.dataset.field];
       }
     });
 
     document.querySelectorAll("[data-check]").forEach(el=>{
-      if(saved[el.dataset.check]!==undefined){
-        el.checked=saved[el.dataset.check];
+      if(saved[el.dataset.check] !== undefined){
+        el.checked = saved[el.dataset.check];
       }
     });
-  }catch(e){}
+
+  }catch(e){
+    console.warn("Не вдалося відновити збережені дані.",e);
+  }
 
   updateProgress();
 }
+
+/* =====================================================
+   ОЧИЩЕННЯ ДАНИХ
+===================================================== */
+
+function resetData(){
+
+  const confirmed = confirm(
+    "Ти справді хочеш очистити всі свої відповіді?\n\n" +
+    "Усі заповнені поля та позначки буде видалено з цього браузера.\n\n" +
+    "Якщо хочеш зберегти роботу, спочатку завантаж звіт у форматі TXT або PDF."
+  );
+
+  if(!confirmed){
+    return;
+  }
+
+  // Видаляємо збережені дані браузера
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+  }catch(e){
+    console.warn("Не вдалося очистити локальне сховище.",e);
+  }
+
+  // Очищаємо всі текстові поля та списки
+  document.querySelectorAll("[data-field]").forEach(el=>{
+    el.value = "";
+  });
+
+  // Знімаємо всі позначки
+  document.querySelectorAll("[data-check]").forEach(el=>{
+    el.checked = false;
+  });
+
+  // Повертаємо початковий текст звіту
+  document.getElementById("reportText").textContent =
+    "Натисни «Оновити звіт», щоб сформувати документ.";
+
+  // Оновлюємо прогрес
+  updateProgress();
+
+  // Оновлюємо статус
+  document.getElementById("saveStatus").textContent =
+    "✓ Дані очищено. Можна починати нову роботу.";
+
+  // Повертаємо учня на початок сторінки
+  document.getElementById("intro").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+/* =====================================================
+   АВТОЗБЕРЕЖЕННЯ ПРИ ВВЕДЕННІ ДАНИХ
+===================================================== */
 
 document.querySelectorAll("[data-field],[data-check]").forEach(el=>{
   el.addEventListener("input",saveData);
@@ -848,7 +1016,7 @@ document.querySelectorAll("[data-field],[data-check]").forEach(el=>{
 });
 
 /* =====================================================
-   ВИПРАВЛЕНИЙ ПІДРАХУНОК ПРОГРЕСУ
+   ПІДРАХУНОК ПРОГРЕСУ
 
    1. Ураховуються лише обов'язкові поля.
    2. Необов'язкові промпти й анімація не враховуються.
@@ -859,6 +1027,7 @@ document.querySelectorAll("[data-field],[data-check]").forEach(el=>{
 function updateProgress(){
 
   const requiredFields = [
+
     // Етап 1
     "student",
     "class",
@@ -912,9 +1081,13 @@ function updateProgress(){
     "finalReflection"
   ];
 
+  // Рахуємо заповнені обов'язкові поля
   const completedFields = requiredFields.filter(key=>{
-    const field=document.querySelector(`[data-field="${key}"]`);
-    return field && field.value.trim()!=="";
+    const field = document.querySelector(
+      `[data-field="${key}"]`
+    );
+
+    return field && field.value.trim() !== "";
   }).length;
 
   // Усі позначки сфер застосування — один блок
@@ -927,13 +1100,21 @@ function updateProgress(){
 
   const percent = Math.round(done / total * 100);
 
-  document.getElementById("progressBar").style.width=percent+"%";
-  document.getElementById("progressText").textContent=
-    percent+"% виконано";
+  document.getElementById("progressBar").style.width =
+    percent + "%";
+
+  document.getElementById("progressText").textContent =
+    percent + "% виконано";
 }
 
+/* =====================================================
+   КОПІЮВАННЯ ПРИКЛАДІВ ПРОМПТІВ
+===================================================== */
+
 function copyExample(id){
-  const text=document.getElementById(id).innerText;
+
+  const element = document.getElementById(id);
+  const text = element.innerText;
 
   navigator.clipboard.writeText(text).then(()=>{
     alert("Приклад промпту скопійовано!");
@@ -942,31 +1123,42 @@ function copyExample(id){
   });
 }
 
+/* =====================================================
+   ДОПОМІЖНІ ФУНКЦІЇ ДЛЯ ЗВІТУ
+===================================================== */
+
 function val(data,key){
-  return (data[key]||"").trim() || "Не заповнено";
+  return (data[key] || "").trim() || "Не заповнено";
 }
 
 function linkLine(data,key){
-  const v=val(data,key);
-  return v==="Не заповнено" ? v : v;
+  const value = val(data,key);
+  return value;
 }
 
+/* =====================================================
+   ФОРМУВАННЯ ПІДСУМКОВОГО ЗВІТУ
+===================================================== */
+
 function generateReport(){
+
   saveData();
 
-  const d=getData();
+  const d = getData();
 
-  const spheres=[
-    ["Освіта", "sphere1"],
+  const spheres = [
+    ["Освіта","sphere1"],
     ["Медицина","sphere2"],
     ["Транспорт","sphere3"],
     ["Наука","sphere4"],
     ["Творчість","sphere5"],
     ["Побут","sphere6"]
-  ].filter(x=>d[x[1]]).map(x=>x[0]).join(", ")||"Не обрано";
+  ]
+  .filter(x=>d[x[1]])
+  .map(x=>x[0])
+  .join(", ") || "Не обрано";
 
-  const sections=[
-`ПІДСУМКОВИЙ ПРОЄКТ
+  const report = `ПІДСУМКОВИЙ ПРОЄКТ
 «БЕЗПЕЧНИЙ СВІТ ШІ — МІЙ МАНІФЕСТ МАЙБУТНЬОГО»
 
 Учень: ${val(d,"student")}
@@ -1113,17 +1305,24 @@ ${val(d,"finalReflection")}
 КІНЕЦЬ ЗВІТУ
 ==================================================
 
-«Безпечне майбутнє ШІ починається з відповідальних рішень людини».`
-  ];
+«Безпечне майбутнє ШІ починається з відповідальних рішень людини».`;
 
-  document.getElementById("reportText").textContent=sections.join("\n\n");
-  document.getElementById("report").scrollIntoView({behavior:"smooth"});
+  document.getElementById("reportText").textContent = report;
+
+  document.getElementById("report").scrollIntoView({
+    behavior:"smooth"
+  });
 }
 
+/* =====================================================
+   КОПІЮВАННЯ ЗВІТУ
+===================================================== */
+
 function copyReport(){
+
   generateReport();
 
-  const text=document.getElementById("reportText").innerText;
+  const text = document.getElementById("reportText").innerText;
 
   navigator.clipboard.writeText(text).then(()=>{
     alert("Звіт скопійовано!");
@@ -1132,27 +1331,53 @@ function copyReport(){
   });
 }
 
+/* =====================================================
+   ЗАВАНТАЖЕННЯ ЗВІТУ У TXT
+===================================================== */
+
 function downloadTXT(){
+
   generateReport();
 
-  const text=document.getElementById("reportText").innerText;
-  const blob=new Blob(["\uFEFF"+text],{type:"text/plain;charset=utf-8"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
+  const text = document.getElementById("reportText").innerText;
 
-  a.href=url;
-  a.download="Bezpechnyi_svit_SHI_zvit.txt";
+  const blob = new Blob(
+    ["\uFEFF" + text],
+    {type:"text/plain;charset=utf-8"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "Bezpechnyi_svit_SHI_zvit.txt";
+
+  document.body.appendChild(a);
   a.click();
+  a.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(()=>{
+    URL.revokeObjectURL(url);
+  },1000);
 }
 
+/* =====================================================
+   ДРУК / ЗБЕРЕЖЕННЯ PDF
+===================================================== */
+
 function printReport(){
+
   generateReport();
+
   window.print();
 }
 
+/* =====================================================
+   ЗАПУСК СТОРІНКИ
+===================================================== */
+
 loadData();
+
 </script>
 </body>
 </html>
