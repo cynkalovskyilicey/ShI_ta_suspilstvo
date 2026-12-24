@@ -203,7 +203,8 @@ textarea.prompt{
   font-weight:bold;
   margin-bottom:8px;
 }
-button{
+button,
+.button-link{
   border:0;
   border-radius:9px;
   padding:11px 17px;
@@ -212,11 +213,17 @@ button{
   cursor:pointer;
   transition:.2s;
 }
-button:hover{
+.button-link{
+  display:inline-block;
+  text-decoration:none;
+}
+button:hover,
+.button-link:hover{
   filter:brightness(1.12);
   transform:translateY(-1px);
 }
-button:focus-visible{
+button:focus-visible,
+.button-link:focus-visible{
   outline:2px solid var(--cyan);
   outline-offset:3px;
 }
@@ -475,7 +482,7 @@ footer{
 
   <div class="stage-footer">
     <span class="small">Етап 1 із 8</span>
-    <a href="#stage2"><button class="primary">Наступний етап →</button></a>
+    <a class="button-link primary" href="#stage2">Наступний етап →</a>
   </div>
 </section>
 
@@ -527,7 +534,7 @@ footer{
 
   <div class="stage-footer">
     <span class="small">Етап 2 із 8</span>
-    <a href="#stage3"><button class="primary">Наступний етап →</button></a>
+    <a class="button-link primary" href="#stage3">Наступний етап →</a>
   </div>
 </section>
 
@@ -583,7 +590,7 @@ footer{
 
   <div class="stage-footer">
     <span class="small">Етап 3 із 8</span>
-    <a href="#stage4"><button class="primary">Наступний етап →</button></a>
+    <a class="button-link primary" href="#stage4">Наступний етап →</a>
   </div>
 </section>
 
@@ -618,7 +625,7 @@ footer{
 
   <div class="stage-footer">
     <span class="small">Етап 4 із 8</span>
-    <a href="#stage5"><button class="primary">Наступний етап →</button></a>
+    <a class="button-link primary" href="#stage5">Наступний етап →</a>
   </div>
 </section>
 
@@ -649,7 +656,7 @@ footer{
 
   <div class="stage-footer">
     <span class="small">Етап 5 із 8</span>
-    <a href="#stage6"><button class="primary">Наступний етап →</button></a>
+    <a class="button-link primary" href="#stage6">Наступний етап →</a>
   </div>
 </section>
 
@@ -682,7 +689,7 @@ footer{
 
   <div class="stage-footer">
     <span class="small">Етап 6 із 8</span>
-    <a href="#stage7"><button class="primary">Наступний етап →</button></a>
+    <a class="button-link primary" href="#stage7">Наступний етап →</a>
   </div>
 </section>
 
@@ -787,7 +794,7 @@ Do not change the main characters or objects. Do not add new people. No random t
 
   <div class="stage-footer">
     <span class="small">Етап 7 із 8</span>
-    <a href="#stage8"><button class="primary">Наступний етап →</button></a>
+    <a class="button-link primary" href="#stage8">Наступний етап →</a>
   </div>
 </section>
 
@@ -846,7 +853,7 @@ Do not change the main characters or objects. Do not add new people. No random t
 
   <div class="stage-footer">
     <span class="small">Етап 8 із 8</span>
-    <a href="#report"><button class="primary">Перейти до звіту →</button></a>
+    <a class="button-link primary" href="#report">Перейти до звіту →</a>
   </div>
 </section>
 
