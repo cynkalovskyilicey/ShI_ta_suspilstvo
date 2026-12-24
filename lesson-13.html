@@ -39,15 +39,23 @@ justify-content:space-between;gap:15px;flex-wrap:wrap
 .navlinks a:hover{color:var(--gold)}
 
 .home-link{
-flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
-gap:7px;padding:9px 13px;border:1px solid var(--border);
-border-radius:10px;background:#142e50;color:var(--gold);
-font-size:14px;font-weight:800;white-space:nowrap;transition:.2s
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:22px;
+    padding:10px 18px;
+    border:1px solid var(--cyan);
+    border-radius:10px;
+    color:#7dd3fc;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.2s;
 }
 .home-link:hover{
-background:#1b3b60;border-color:var(--gold);
-color:var(--gold);text-decoration:none;transform:translateY(-1px)
+    background:#1e3a5f;
+    color:white;
 }
+
 
 .nav-toggle{
 display:none;align-items:center;justify-content:center;gap:8px;
@@ -222,9 +230,6 @@ max-width:90%;text-align:center
 }
 .module-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .small-note{font-size:14px;color:var(--muted)}
-.footer-home{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800}
-.footer-home:hover{color:var(--gold2)}
-
 @media print{
 body{background:white!important;color:black!important}
 body *{visibility:hidden!important}
@@ -256,7 +261,7 @@ padding:8px 0 12px;border-top:1px solid var(--border)
 }
 .navlinks.open{display:flex}
 .navlinks a{padding:10px 5px;font-size:15px}
-.home-link{margin-left:auto}
+
 }
 
 @media(max-width:600px){
@@ -269,10 +274,12 @@ section{padding:45px 0}
 .rubric th,.rubric td{padding:9px 6px;font-size:14px}
 .nav{gap:8px}
 .logo{font-size:14px}
-.home-link{font-size:12px;padding:8px 9px}
+
 .nav-toggle{font-size:13px;padding:8px 10px}
 .panel{padding:17px}
 }
+footer .home-link{margin-top:10px;}
+
 </style>
 </head>
 
@@ -741,7 +748,7 @@ onclick="toggleNavigation()">
 <footer>
 Ліцей імені Олександра Цинкаловського<br>
 <span>Навчальний проєкт «Штучний інтелект і суспільство» · 2026</span><br>
-<a class="footer-home" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← Повернутися до головної сторінки курсу</a>
+<a class="home-link" href="https://cynkalovskyilicey.github.io/ShI_ta_suspilstvo/index.html">← Повернутися до головної сторінки курсу</a>
 </footer>
 
 <script>
