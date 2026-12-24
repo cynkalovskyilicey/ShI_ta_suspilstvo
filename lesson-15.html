@@ -775,12 +775,15 @@ function resetWork(){
  data={};
 
  document.querySelectorAll("[data-save]").forEach(el=>{
-  /*
-    Відновлюємо початкові значення HTML.
-    Тема дослідження повертається до стандартного тексту,
-    а список ШІ — до першого пункту «Обери сервіс».
-  */
-  el.value=el.defaultValue;
+  if(el.tagName==="SELECT"){
+   const defaultIndex=Array.from(el.options)
+    .findIndex(option=>option.defaultSelected);
+
+   el.selectedIndex=defaultIndex>=0?defaultIndex:0;
+  }else{
+   el.value=el.defaultValue;
+  }
+
   data[el.dataset.save]=el.value;
  });
 
