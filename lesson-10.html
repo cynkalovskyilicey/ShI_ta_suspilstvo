@@ -221,13 +221,23 @@ td{background:#0c2039}
 .correct{color:var(--green)}
 .incorrect{color:var(--red)}
 .home-link{
-    display:inline-block;
-    color:var(--cyan);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:22px;
+    padding:10px 18px;
+    border:1px solid var(--cyan);
+    border-radius:10px;
+    color:#7dd3fc;
     text-decoration:none;
     font-weight:bold;
-    margin:12px 0;
+    transition:.2s;
 }
-.home-link:hover{text-decoration:underline}
+.home-link:hover{
+    background:#1e3a5f;
+    color:white;
+}
+
 .footer{
     text-align:center;
     color:var(--muted);
