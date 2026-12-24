@@ -440,6 +440,10 @@ footer{text-align:center;color:var(--muted);padding:25px}
  <p class="muted">Обери одну правильну відповідь у кожному запитанні.</p>
  <div id="quiz"></div>
  <button onclick="finishQuiz()">Перевірити відповіді</button>
+ <button class="secondary" id="resetQuizButton"
+         onclick="resetQuiz()" style="display:none;margin-top:10px">
+  Пройти тест ще раз
+ </button>
  <div class="result" id="quizResult">Тут з'явиться результат.</div>
 </section>
 
@@ -867,14 +871,27 @@ function finishQuiz(){
  quizFinished=true;
 
  document.getElementById('quizResult').textContent=
- `Твій результат: ${score} із ${questions.length} правильних відповідей.\n`+
+ `Твій результат: ${score} із ${questions.length} правильних відповідей.\\n`+
  (score===questions.length
   ?'Чудова робота! Ти впевнено орієнтуєшся в темі.'
   :score>=5
    ?'Гарний результат! Переглянь питання, де помилився.'
    :'Повернися до матеріалу та спробуй ще раз.');
+
+ document.getElementById('resetQuizButton').style.display='inline-block';
 }
 
+function resetQuiz(){
+ answers={};
+ quizFinished=false;
+
+ document.getElementById('quizResult').textContent=
+ 'Тут з\'явиться результат.';
+
+ document.getElementById('resetQuizButton').style.display='none';
+
+ renderQuiz();
+}
 renderQuiz();
 updateProject();
 countWords();
