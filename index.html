@@ -371,7 +371,7 @@ footer a:hover {
     }
 }
 
-/* СТРИМАНА АНІМАЦІЯ НЕЙРОННОЇ МЕРЕЖІ */
+/* ПОМІТНІША, АЛЕ СТРИМАНА АНІМАЦІЯ НЕЙРОННОЇ МЕРЕЖІ */
 
 .hero {
     position: relative;
@@ -389,7 +389,7 @@ footer a:hover {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.19;
+    opacity: 0.34;
     overflow: hidden;
     mask-image: radial-gradient(ellipse at center, transparent 8%, rgba(0,0,0,0.35) 42%, #000 100%);
 }
@@ -401,46 +401,51 @@ footer a:hover {
 }
 
 .neural-network line {
-    stroke: #43d5ff;
-    stroke-width: 1.2;
-    opacity: 0.48;
-    animation: line-pulse 8s ease-in-out infinite alternate;
+    stroke: #62e2ff;
+    stroke-width: 1.6;
+    opacity: 0.72;
+    animation: line-pulse 5s ease-in-out infinite alternate;
 }
 
 .neural-network circle {
-    fill: #69caff;
+    fill: #8be7ff;
+    filter: drop-shadow(0 0 5px rgba(67,213,255,0.9));
     transform-box: fill-box;
     transform-origin: center;
-    animation: node-pulse 6s ease-in-out infinite;
+    animation: node-pulse 4.5s ease-in-out infinite;
 }
 
 .neural-network circle:nth-of-type(2n) {
-    animation-delay: -2s;
+    animation-delay: -1.5s;
 }
 
 .neural-network circle:nth-of-type(3n) {
-    animation-delay: -4s;
+    animation-delay: -3s;
 }
 
 @keyframes node-pulse {
     0%, 100% {
-        opacity: 0.48;
-        transform: scale(0.85);
+        opacity: 0.68;
+        transform: scale(0.9);
     }
     50% {
         opacity: 1;
-        transform: scale(1.18);
+        transform: scale(1.4);
     }
 }
 
 @keyframes line-pulse {
-    from { opacity: 0.25; }
-    to { opacity: 0.62; }
+    from { opacity: 0.42; }
+    to { opacity: 0.95; }
 }
 
 @media (max-width: 650px) {
     .neural-network {
-        opacity: 0.12;
+        opacity: 0.23;
+    }
+
+    .neural-network circle {
+        filter: drop-shadow(0 0 4px rgba(67,213,255,0.8));
     }
 }
 
