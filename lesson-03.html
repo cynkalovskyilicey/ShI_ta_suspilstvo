@@ -619,11 +619,18 @@ footer {
 }
 </style>
 
-<style>.school-emblem-wrap{display:flex;justify-content:center;align-items:center;padding:12px 12px 0;margin:0 auto -8px;position:relative;z-index:2;pointer-events:none}.school-emblem{display:block;width:46px;height:auto;max-width:28vw;filter:drop-shadow(0 0 9px rgba(44,190,255,.32))}@media(max-width:480px){.school-emblem-wrap{padding-top:9px}.school-emblem{width:42px}}</style>
+<style>
+.school-emblem-wrap{width:min(1120px,92%);margin:0 auto;padding:13px 0;display:flex;align-items:center;justify-content:flex-start;gap:14px;position:relative;z-index:5;border-bottom:1px solid rgba(87,158,255,.18)}
+.school-emblem{display:block;flex:0 0 auto;width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 9px rgba(44,190,255,.32))}
+.school-brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.school-brand-copy strong{font-size:18px;line-height:1.25;font-weight:800;letter-spacing:.01em;color:#edf5ff}
+.school-brand-copy span{font-size:12px;line-height:1.35;color:#9aadc5}
+@media(max-width:480px){.school-emblem-wrap{padding:9px 0;gap:10px}.school-emblem{width:44px;height:44px}.school-brand-copy strong{font-size:15px}.school-brand-copy span{font-size:11px}}
+</style>
 </head>
 
 <body>
-<div class="school-emblem-wrap"><img class="school-emblem" src="assets/lyceum-emblem.webp" alt="Емблема ліцею"></div>
+<div class="school-emblem-wrap"><img class="school-emblem" src="assets/lyceum-emblem.webp" alt="Емблема ліцею"><div class="school-brand-copy"><strong>ШІ та суспільство</strong><span>Ліцей імені Олександра Цинкаловського</span></div></div>
 
 <header>
 <div class="container topline">
