@@ -294,6 +294,19 @@ header {
     color: var(--cyan);
 }
 
+
+/* ПОШУК НАВЧАЛЬНИХ МОДУЛІВ */
+.lesson-search{max-width:620px;margin:0 auto 25px;position:relative}
+.lesson-search input{width:100%;padding:14px 48px 14px 18px;border:1px solid rgba(87,158,255,.35);border-radius:12px;background:rgba(16,30,50,.88);color:var(--text);font:inherit;font-size:15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.lesson-search input::placeholder{color:var(--muted)}
+.lesson-search input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(67,213,255,.12)}
+.lesson-search-icon{position:absolute;right:17px;top:50%;transform:translateY(-50%);color:var(--cyan);font-size:20px;pointer-events:none}
+.lesson-search-status{text-align:center;min-height:22px;margin:-13px 0 18px;color:var(--muted);font-size:13px}
+.lesson-card[hidden]{display:none!important}
+.lesson-empty{display:none;grid-column:1/-1;padding:28px 18px;text-align:center;border:1px dashed var(--border);border-radius:14px;color:var(--muted);background:rgba(16,30,50,.45)}
+.lesson-empty.visible{display:block}
+@media(max-width:650px){.lesson-search{margin-bottom:20px}.lesson-search input{font-size:14px;padding:12px 44px 12px 14px}}
+
 /* FOOTER */
 
 footer {
@@ -575,6 +588,12 @@ footer a:hover {
         <p>Обирай урок та переходь до навчання</p>
     </div>
 
+    <div class="lesson-search">
+        <input type="search" id="lessonSearch" placeholder="Знайти урок: промпт, зображення, безпека..." aria-label="Пошук навчальних модулів" autocomplete="off">
+        <span class="lesson-search-icon" aria-hidden="true">⌕</span>
+    </div>
+    <p class="lesson-search-status" id="lessonSearchStatus" aria-live="polite"></p>
+
     <div class="lesson-grid">
 
         <a href="demonstratsiia.html" class="lesson-card">
@@ -704,8 +723,7 @@ footer a:hover {
             <h3>Мініпроєкт. Яким має бути світ, у якому людина та штучний інтелект співіснують відповідально</h3>
             <div class="lesson-bottom">Перейти до уроку →</div>
         </a>
-
-
+        <div class="lesson-empty" id="lessonSearchEmpty">За вашим запитом нічого не знайдено. Спробуйте інше ключове слово.</div>
 
     </div>
 
@@ -726,6 +744,33 @@ footer a:hover {
         © 2026 Кабінет інформатики
     </p>
 </footer>
+
+
+<script>
+(function(){
+    const searchInput = document.getElementById('lessonSearch');
+    const cards = Array.from(document.querySelectorAll('.lesson-grid .lesson-card'));
+    const status = document.getElementById('lessonSearchStatus');
+    const emptyMessage = document.getElementById('lessonSearchEmpty');
+
+    if (!searchInput || !cards.length || !status || !emptyMessage) return;
+
+    searchInput.addEventListener('input', function(){
+        const query = this.value.trim().toLocaleLowerCase('uk-UA');
+        let visibleCount = 0;
+
+        cards.forEach(function(card){
+            const searchableText = card.textContent.toLocaleLowerCase('uk-UA');
+            const matches = !query || searchableText.includes(query);
+            card.hidden = !matches;
+            if (matches) visibleCount++;
+        });
+
+        emptyMessage.classList.toggle('visible', visibleCount === 0);
+        status.textContent = query ? 'Знайдено модулів: ' + visibleCount : '';
+    });
+})();
+</script>
 
 </body>
 </html>
