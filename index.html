@@ -472,29 +472,129 @@ footer a:hover {
 </style>
 
 <style>
-.school-emblem-wrap{width:min(1120px,92%);margin:0 auto;padding:13px 0;display:flex;align-items:center;justify-content:flex-start;gap:14px;position:relative;z-index:5;border-bottom:1px solid rgba(87,158,255,.18)}
-.school-emblem{display:block;flex:0 0 auto;width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 0 9px rgba(44,190,255,.32))}
-.school-brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
-.school-brand-copy strong{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:.01em;color:#edf5ff}
-.school-brand-copy span{font-size:12px;line-height:1.35;color:#9aadc5}
-@media(max-width:480px){.school-emblem-wrap{padding:9px 0;gap:10px}.school-emblem{width:60px;height:60px}.school-brand-copy strong{font-size:15px}.school-brand-copy span{font-size:11px}}
+/* ЄДИНА ШАПКА ГОЛОВНОЇ СТОРІНКИ */
+.school-header {
+    width: 100%;
+    padding: 12px max(5%, calc((100% - 1120px)/2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.school-emblem-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+}
+
+.school-emblem {
+    display: block;
+    flex: 0 0 auto;
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 9px rgba(44,190,255,.32));
+}
+
+.school-brand-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.school-brand-copy strong {
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: .01em;
+    color: var(--text);
+}
+
+.school-brand-copy span {
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+.school-header .header-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.school-header .header-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+@media(max-width:650px) {
+    .school-header {
+        padding: 10px 5%;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .school-emblem-wrap {
+        flex: 1 1 100%;
+        gap: 10px;
+    }
+
+    .school-emblem {
+        width: 60px;
+        height: 60px;
+    }
+
+    .school-brand-copy strong {
+        font-size: 16px;
+    }
+
+    .school-brand-copy span {
+        font-size: 11px;
+    }
+
+    .school-header .header-link {
+        margin-left: auto;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
 </style>
 </head>
 
 <body>
-<div class="school-emblem-wrap"><img class="school-emblem" src="assets/lyceum-emblem.webp" alt="Емблема ліцею"><div class="school-brand-copy"><strong>ШІ та суспільство</strong><span>Ліцей імені Олександра Цинкаловського</span></div></div>
+<header class="school-header">
 
-<header>
-    <div class="logo">
-        <div class="logo-icon">✦</div>
-        <span>ШІ та суспільство</span>
+    <div class="school-emblem-wrap">
+        <img
+            class="school-emblem"
+            src="assets/lyceum-emblem.webp"
+            alt="Емблема ліцею"
+        >
+
+        <div class="school-brand-copy">
+            <strong>ШІ та суспільство</strong>
+            <span>Ліцей імені Олександра Цинкаловського</span>
+        </div>
     </div>
 
-    <a class="header-link" href="https://ai-mnp.fractal.partners/" target="_blank" rel="noopener">
+    <a
+        class="header-link"
+        href="https://ai-mnp.fractal.partners/"
+        target="_blank"
+        rel="noopener"
+    >
         Електронний посібник ↗
     </a>
-</header>
 
+</header>
 <main>
 
 <section class="hero">
